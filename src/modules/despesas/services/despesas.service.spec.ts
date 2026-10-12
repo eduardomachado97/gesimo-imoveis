@@ -177,9 +177,13 @@ describe('DespesasService - liquidarDespesa', () => {
         service = new DespesasService(prisma);
     });
 
-    it('exige o arquivo do comprovante', async () => {
-        await expect(service.liquidarDespesa(1, new Date(), undefined as any)).rejects.toThrow('comprovante é obrigatório');
-        expect(prisma.despesa.findUnique).not.toHaveBeenCalled();
+    it('permite liquidar sem comprovante (arquivo é opcional, decisão do usuário)', async () => {
+        prisma.despesa.findUnique.mockResolvedValue({ id: BigInt(1), status: 'EM_ABERTO', comprovantePagamento: null });
+
+        const resultado = await service.liquidarDespesa(1, new Date('2026-03-08'), undefined);
+
+        expect(resultado.status).toBe('PAGA');
+        expect(prisma.despesa.update.mock.calls[0][0].data).not.toHaveProperty('comprovantePagamento');
     });
 
     it('404 quando a despesa não existe', async () => {

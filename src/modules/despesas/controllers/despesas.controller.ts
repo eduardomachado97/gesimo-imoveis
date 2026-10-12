@@ -69,7 +69,7 @@ export class DespesasController {
                 file: {
                     type: 'string',
                     format: 'binary',
-                    description: 'Arquivo do comprovante'
+                    description: 'Arquivo do comprovante (opcional)'
                 },
                 dataPagamento: {
                     type: 'string',
@@ -77,7 +77,7 @@ export class DespesasController {
                     description: 'Data exata em que o pagamento foi efetuado'
                 }
             },
-            required: ['file', 'dataPagamento']
+            required: ['dataPagamento']
         }
     })
     @ApiResponse({ status: 200, description: 'Baixa financeira realizada com sucesso.' })

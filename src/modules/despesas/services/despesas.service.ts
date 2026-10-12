@@ -104,13 +104,10 @@ export class DespesasService {
         return despesasCriadas.map((despesa) => this.formatarDespesa(despesa));
     }
 
-    async liquidarDespesa(id: number, dataPagamento: Date, arquivo: Express.Multer.File) {
-        //Primeiro a "trava de segurança" do arquivo
-        if (!arquivo) {
-            throw new BadRequestException('O envio do comprovante é obrigatório para a baixa financeira');
-        }
-
-        //Depois buscamos a despesa
+    //O comprovante é opcional (decisão do usuário, 12/10/2026): a baixa financeira não pode ficar
+    //bloqueada por falta de arquivo. O risco de marcar como paga sem comprovante é sinalizado para o
+    //usuário na tela do imóvel (badge "Paga, falta comprovante" + banner de alerta), não impedido aqui.
+    async liquidarDespesa(id: number, dataPagamento: Date, arquivo?: Express.Multer.File) {
         const despesa = await this.prisma.despesa.findUnique({
             where: { id: BigInt(id) }
         });
@@ -119,20 +116,21 @@ export class DespesasService {
             throw new NotFoundException(`Despesa com ID ${id} não encontrada.`);
         }
 
-        //Bloqueia só quando já está PAGA *e com comprovante* — uma despesa PAGA sem comprovante (dado
-        //importado/editado por fora, sem ter passado por este método) precisa poder anexar o arquivo
-        //que falta, e não ficar travada para sempre sem conseguir corrigir a pendência.
+        //Bloqueia só quando já está PAGA *e com comprovante* — uma despesa PAGA sem comprovante (seja
+        //porque foi liquidada sem arquivo, seja por dado importado/editado por fora) precisa poder
+        //anexar o arquivo que falta, e não ficar travada para sempre sem conseguir corrigir a pendência.
         if (despesa.status === 'PAGA' && despesa.comprovantePagamento) {
             throw new BadRequestException(`Esta despesa já foi liquidada anteriormente.`);
         }
 
-        //Agora iremos executar um update triplo (status, data e arquivo)
+        //comprovantePagamento só entra no update quando um arquivo é enviado — omitir a chave (em vez
+        //de atribuir undefined/null) evita apagar um comprovante já existente numa nova chamada sem arquivo.
         const despesaAtualizada = await this.prisma.despesa.update({
             where: { id: BigInt(id) },
             data: {
-                status: 'PAGA', //atualiza o status
-                dataPagamento: dataPagamento, //registra o dia do pagamento
-                comprovantePagamento: arquivo.buffer as any//salva o arquivo PDF/IMG
+                status: 'PAGA',
+                dataPagamento: dataPagamento,
+                ...(arquivo && { comprovantePagamento: arquivo.buffer as any }),
             }
         });
 
