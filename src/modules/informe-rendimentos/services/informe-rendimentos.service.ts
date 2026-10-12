@@ -3,8 +3,10 @@ import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
 import { MemoriaCalculoService } from '../../memoria-calculo/services/memoria-calculo.service';
+import { IrrfService } from '../../irrf/services/irrf.service';
+import { montarRateio } from '../../memoria-calculo/calculo/montar-rateio';
 import { montarLinhasAnuais, encontrarContratoMaisRecente, ItemMemoriaParaInforme } from '../calculo/montar-linhas-anuais';
-import { filtrarItensComAluguelConfirmado, DespesaAluguelPaga } from '../calculo/filtrar-meses-confirmados';
+import { lerDataIso } from '../../irrf/calculo/datas';
 import { gerarPdfInformeRendimentos, DadosPdfInforme } from '../pdf/gerar-pdf';
 
 export interface PessoaExibicao {
@@ -29,18 +31,24 @@ export class InformeRendimentosService {
         private readonly contratosService: ContratosService,
         private readonly despesasService: DespesasService,
         private readonly memoriaCalculoService: MemoriaCalculoService,
+        private readonly irrfService: IrrfService,
     ) {}
 
-    //Monta o informe anual (todos os meses, mesmo os sem memória gerada) de UM locador, em UM imóvel,
-    //para UM ano-calendário — a partir das Memórias de Cálculo já persistidas desse imóvel. Não soma
-    //dados "inventados": um mês sem memória gerada, OU sem o aluguel confirmado como recebido (ver
-    //abaixo), aparece com os valores zerados.
+    //Monta o informe anual (todos os meses, mesmo os sem despesa confirmada) de UM locador, em UM
+    //imóvel, para UM ano-calendário. Não soma dados "inventados": um mês sem o aluguel confirmado como
+    //recebido (ver abaixo) aparece com os valores zerados.
     async montarInforme(idImovel: number, idLocador: number, ano: number) {
         const imovel = await this.imoveisService.buscarPorId(idImovel);
         const memorias = await this.memoriaCalculoService.listarPorImovel(idImovel);
 
         const idLocadorStr = String(idLocador);
-        const itensDoAno: ItemMemoriaParaInforme[] = [];
+
+        //A Memória de Cálculo é só um documento INFORMATIVO (a cobrança enviada ao locatário) — ela NÃO
+        //decide se o mês entra no informe (decisão do usuário, 12/10/2026). Quando existe uma memória
+        //para o mês confirmado como pago (ver abaixo), seus valores são reaproveitados por já trazerem o
+        //rateio entre locadores, descontos/reembolsos e o IRRF calculados; por isso ainda é indexada aqui.
+        const itensMemoriaDoAno: ItemMemoriaParaInforme[] = [];
+        const itemMemoriaPorContratoMes = new Map<string, ItemMemoriaParaInforme>();
 
         for (const memoria of memorias) {
             if (!memoria.competencia.startsWith(`${ano}-`)) continue;
@@ -48,46 +56,95 @@ export class InformeRendimentosService {
             const item = memoria.itens.find((i: any) => i.idLocador === idLocadorStr);
             if (!item) continue; //este locador não participou desta memória específica
 
-            itensDoAno.push({
+            const itemFormatado: ItemMemoriaParaInforme = {
                 idContrato: memoria.idContrato,
                 competencia: memoria.competencia,
                 valorAluguel: item.valorAluguel,
                 baseCalculoIrrf: item.baseCalculoIrrf,
                 valorIrrf: item.valorIrrf,
-            });
+            };
+            itensMemoriaDoAno.push(itemFormatado);
+            itemMemoriaPorContratoMes.set(`${memoria.idContrato}|${memoria.competencia.slice(0, 7)}`, itemFormatado);
         }
 
-        //Gerar a Memória de Cálculo é só a COBRANÇA enviada ao locatário — não prova de que o aluguel
-        //foi recebido. A confirmação é uma despesa tipo ALUGUEL, do mesmo contrato e mês, com status
-        //PAGA (decisão do usuário, 12/10/2026: o comprovante NÃO é exigido para essa confirmação, só a
-        //baixa do status). Meses "cobrados" mas sem essa confirmação não entram no informe.
+        //O FATOR DECISIVO para um mês entrar no informe é a despesa tipo ALUGUEL, do mesmo contrato e
+        //mês, estar com status PAGA (decisão do usuário, 12/10/2026 — o comprovante não é exigido, só a
+        //baixa do status) — independente de existir ou não uma Memória de Cálculo gerada para esse mês.
         const despesasDoImovel = await this.despesasService.listarPorImovel(idImovel);
-        const aluguelPagoPorMes: DespesaAluguelPaga[] = despesasDoImovel
+        const despesasAluguelPagasDoAno = despesasDoImovel
             .filter((d: any) => d.tipo === 'ALUGUEL' && d.status === 'PAGA')
             .map((d: any) => ({
                 idContratoLocacao: String(d.idContratoLocacao),
                 anoMes: new Date(d.dataVencimento).toISOString().slice(0, 7),
-            }));
+                valor: Number(d.valor),
+            }))
+            .filter((d) => d.anoMes.startsWith(`${ano}-`));
 
-        const itensConfirmados = filtrarItensComAluguelConfirmado(itensDoAno, aluguelPagoPorMes);
+        //% de participação deste locador neste imóvel (posse partilhada) — só é usado no mês confirmado
+        //SEM memória, para ratear o valor da despesa (que é o aluguel cheio, sem distinguir locadores).
+        const percentualParticipacao = (imovel.propriedadeimovel ?? []).find(
+            (p: any) => String(p.idLocador) === idLocadorStr,
+        )?.percentualParticipacao;
 
-        //Decisão do usuário (12/10/2026): não bloquear a emissão quando não há memória gerada ou nenhum
-        //mês com o aluguel confirmado como recebido — isso travava o fluxo de trabalho. O informe sai
-        //com os meses sem confirmação zerados; o alerta de despesas sem comprovante, na tela do imóvel,
-        //continua cobrindo a ciência do risco pelo usuário.
+        const itensConfirmados: ItemMemoriaParaInforme[] = [];
+        const mesesJaProcessados = new Set<string>();
+
+        for (const despesa of despesasAluguelPagasDoAno) {
+            const chave = `${despesa.idContratoLocacao}|${despesa.anoMes}`;
+            if (mesesJaProcessados.has(chave)) continue; //2 despesas ALUGUEL pagas no mesmo mês/contrato: usa só a 1ª
+            mesesJaProcessados.add(chave);
+
+            const itemMemoria = itemMemoriaPorContratoMes.get(chave);
+            if (itemMemoria) {
+                itensConfirmados.push(itemMemoria);
+                continue;
+            }
+
+            if (percentualParticipacao === undefined) continue; //este locador não é proprietário deste imóvel
+
+            //Sem Memória para ratear: usa o próprio valor da despesa (aluguel cheio) e calcula o IRRF na
+            //hora, com a tabela vigente na competência do mês — reaproveita a mesma função pura de
+            //rateio da Memória de Cálculo para não duplicar essa matemática.
+            const [rateio] = montarRateio([{ idLocador: idLocadorStr, percentualParticipacao: Number(percentualParticipacao) }], despesa.valor);
+            const competenciaDoMes = `${despesa.anoMes}-01`;
+
+            let valorIrrf = 0;
+            const dataCompetencia = lerDataIso(competenciaDoMes);
+            if (dataCompetencia) {
+                try {
+                    const resultado = await this.irrfService.calcular({
+                        baseCalculo: rateio.baseCalculoIrrf,
+                        dataCompetencia,
+                        numeroDependentes: 0,
+                    });
+                    valorIrrf = resultado.valorIrrf;
+                } catch {
+                    //Sem tabela IRRF vigente para essa competência: não bloqueia a emissão (mesma decisão
+                    //já tomada para a ausência de Memória) — o mês entra com o IRRF zerado.
+                }
+            }
+
+            itensConfirmados.push({
+                idContrato: despesa.idContratoLocacao,
+                competencia: competenciaDoMes,
+                valorAluguel: rateio.valorAluguel,
+                baseCalculoIrrf: rateio.baseCalculoIrrf,
+                valorIrrf,
+            });
+        }
 
         //Comissão de cada contrato envolvido no ano (normalmente só um; mais de um só se o imóvel
         //trocou de contrato no meio do ano) — cada mês usa a comissão do SEU próprio contrato. Busca
-        //pelos contratos de TODO o ano (itensDoAno), não só dos meses confirmados: o cabeçalho (Número
-        //do Contrato, Fonte Pagadora) precisa identificar o locatário mesmo num ano sem nenhum mês
-        //confirmado como pago — isso é cadastro, não depende de o aluguel ter sido recebido.
-        const idsContratos = [...new Set(itensDoAno.map((i) => i.idContrato))];
+        //pelos contratos de toda Memória OU despesa confirmada do ano: o cabeçalho (Número do Contrato,
+        //Fonte Pagadora) precisa identificar o locatário mesmo num ano sem nenhum mês confirmado — isso
+        //é cadastro, não depende de o aluguel ter sido recebido.
+        const idsContratos = [...new Set([...itensMemoriaDoAno.map((i) => i.idContrato), ...itensConfirmados.map((i) => i.idContrato)])];
         const contratos = await Promise.all(idsContratos.map((id) => this.contratosService.buscarPorId(Number(id))));
         const comissaoPorContrato = new Map(contratos.map((c: any) => [c.id, Number(c.comissao)]));
         const contratoPorId = new Map(contratos.map((c: any) => [c.id, c]));
 
         const { linhas, totais } = montarLinhasAnuais(itensConfirmados, comissaoPorContrato);
-        const idContratoMaisRecente = encontrarContratoMaisRecente(itensDoAno);
+        const idContratoMaisRecente = encontrarContratoMaisRecente([...itensMemoriaDoAno, ...itensConfirmados]);
         const contratoRepresentativo = idContratoMaisRecente ? contratoPorId.get(idContratoMaisRecente) : null;
 
         return {
