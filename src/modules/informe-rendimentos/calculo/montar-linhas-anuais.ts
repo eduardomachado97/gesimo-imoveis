@@ -26,6 +26,26 @@ export interface InformeAnualAgregado {
 const arredondar = (valor: number) => Math.round(valor * 100) / 100;
 
 /**
+ * Entre os itens dados, qual contrato é o de competência mais recente — usado para resolver os dados
+ * de cabeçalho (Número do Contrato, Fonte Pagadora/Locatário). Recebe os itens de memória do ANO
+ * INTEIRO (não só os com aluguel confirmado como recebido): identificar o locatário/contrato é uma
+ * questão de CADASTRO, não de pagamento — um mês sem confirmação ainda tem um inquilino de registro.
+ */
+export function encontrarContratoMaisRecente(itens: ItemMemoriaParaInforme[]): string | null {
+    let idContratoMaisRecente: string | null = null;
+    let competenciaMaisRecente = '';
+
+    for (const item of itens) {
+        if (item.competencia > competenciaMaisRecente) {
+            competenciaMaisRecente = item.competencia;
+            idContratoMaisRecente = item.idContrato;
+        }
+    }
+
+    return idContratoMaisRecente;
+}
+
+/**
  * "itensDoAno": um item por mês em que esse locador teve uma memória de cálculo gerada, já filtrado
  * para o ano pedido (pode ter menos de 12, se algum mês não teve memória gerada — vira linha zerada).
  * "comissaoPorContrato": a comissão (decimal, ex.: 0.05) de cada contrato envolvido, pela mesma razão
@@ -39,18 +59,13 @@ export function montarLinhasAnuais(
     comissaoPorContrato: Map<string, number>,
 ): InformeAnualAgregado {
     const porMes = new Map<number, ItemMemoriaParaInforme>();
-    let idContratoMaisRecente: string | null = null;
-    let competenciaMaisRecente = '';
 
     for (const item of itensDoAno) {
         const mes = Number(item.competencia.slice(5, 7));
         if (!porMes.has(mes)) porMes.set(mes, item);
-
-        if (item.competencia > competenciaMaisRecente) {
-            competenciaMaisRecente = item.competencia;
-            idContratoMaisRecente = item.idContrato;
-        }
     }
+
+    const idContratoMaisRecente = encontrarContratoMaisRecente(itensDoAno);
 
     const linhas: LinhaMensalInforme[] = Array.from({ length: 12 }, (_, indice) => {
         const mes = indice + 1;

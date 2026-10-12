@@ -3,7 +3,7 @@ import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
 import { MemoriaCalculoService } from '../../memoria-calculo/services/memoria-calculo.service';
-import { montarLinhasAnuais, ItemMemoriaParaInforme } from '../calculo/montar-linhas-anuais';
+import { montarLinhasAnuais, encontrarContratoMaisRecente, ItemMemoriaParaInforme } from '../calculo/montar-linhas-anuais';
 import { filtrarItensComAluguelConfirmado, DespesaAluguelPaga } from '../calculo/filtrar-meses-confirmados';
 import { gerarPdfInformeRendimentos, DadosPdfInforme } from '../pdf/gerar-pdf';
 
@@ -77,13 +77,17 @@ export class InformeRendimentosService {
         //continua cobrindo a ciência do risco pelo usuário.
 
         //Comissão de cada contrato envolvido no ano (normalmente só um; mais de um só se o imóvel
-        //trocou de contrato no meio do ano) — cada mês usa a comissão do SEU próprio contrato.
-        const idsContratos = [...new Set(itensConfirmados.map((i) => i.idContrato))];
+        //trocou de contrato no meio do ano) — cada mês usa a comissão do SEU próprio contrato. Busca
+        //pelos contratos de TODO o ano (itensDoAno), não só dos meses confirmados: o cabeçalho (Número
+        //do Contrato, Fonte Pagadora) precisa identificar o locatário mesmo num ano sem nenhum mês
+        //confirmado como pago — isso é cadastro, não depende de o aluguel ter sido recebido.
+        const idsContratos = [...new Set(itensDoAno.map((i) => i.idContrato))];
         const contratos = await Promise.all(idsContratos.map((id) => this.contratosService.buscarPorId(Number(id))));
         const comissaoPorContrato = new Map(contratos.map((c: any) => [c.id, Number(c.comissao)]));
         const contratoPorId = new Map(contratos.map((c: any) => [c.id, c]));
 
-        const { linhas, totais, idContratoMaisRecente } = montarLinhasAnuais(itensConfirmados, comissaoPorContrato);
+        const { linhas, totais } = montarLinhasAnuais(itensConfirmados, comissaoPorContrato);
+        const idContratoMaisRecente = encontrarContratoMaisRecente(itensDoAno);
         const contratoRepresentativo = idContratoMaisRecente ? contratoPorId.get(idContratoMaisRecente) : null;
 
         return {

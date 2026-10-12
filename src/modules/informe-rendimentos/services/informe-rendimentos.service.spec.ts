@@ -61,14 +61,16 @@ describe('InformeRendimentosService', () => {
         expect(resultado.contrato).toBeNull();
     });
 
-    it('não bloqueia quando há memórias no ano, mas NENHUM mês tem o aluguel confirmado como recebido — sai zerado (decisão do usuário)', async () => {
+    it('não bloqueia quando há memórias no ano, mas NENHUM mês tem o aluguel confirmado como recebido — sai zerado, mas identifica o contrato/locatário (decisão do usuário)', async () => {
         memoriaCalculoService.listarPorImovel.mockResolvedValue([memoria('2026-09-01', '10')]);
         despesasService.listarPorImovel.mockResolvedValue([]); // nenhuma despesa ALUGUEL/PAGA
 
         const resultado = await service.montarInforme(1, 10, 2026);
 
         expect(resultado.linhas[8]).toMatchObject({ mes: 9, rendimentoBruto: 0 });
-        expect(resultado.contrato).toBeNull();
+        // O cabeçalho (Fonte Pagadora/Locatário) identifica o contrato mesmo sem confirmação de
+        // pagamento — isso é cadastro (quem é o inquilino), não depende de o aluguel ter sido recebido.
+        expect(resultado.contrato).toMatchObject({ id: '5' });
     });
 
     it('só conta o mês em que existe despesa ALUGUEL/PAGA do mesmo contrato e mês — o resto fica fora', async () => {
