@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
@@ -57,14 +57,6 @@ export class InformeRendimentosService {
             });
         }
 
-        const totalMemoriasDoAno = itensDoAno.length;
-
-        if (totalMemoriasDoAno === 0) {
-            throw new NotFoundException(
-                `Nenhuma Memória de Cálculo foi gerada para este locador neste imóvel em ${ano}. Gere as memórias dos meses em que houve aluguel antes de emitir o informe.`,
-            );
-        }
-
         //Gerar a Memória de Cálculo é só a COBRANÇA enviada ao locatário — não prova de que o aluguel
         //foi recebido. A confirmação é uma despesa tipo ALUGUEL, do mesmo contrato e mês, com status
         //PAGA (decisão do usuário, 12/10/2026: o comprovante NÃO é exigido para essa confirmação, só a
@@ -79,11 +71,10 @@ export class InformeRendimentosService {
 
         const itensConfirmados = filtrarItensComAluguelConfirmado(itensDoAno, aluguelPagoPorMes);
 
-        if (itensConfirmados.length === 0) {
-            throw new NotFoundException(
-                `Em ${ano}, este imóvel teve ${totalMemoriasDoAno} Memória(s) de Cálculo gerada(s), mas nenhum mês tem o aluguel confirmado como recebido — lance (ou marque como paga) a despesa tipo "Aluguel" do mês correspondente antes de emitir o informe.`,
-            );
-        }
+        //Decisão do usuário (12/10/2026): não bloquear a emissão quando não há memória gerada ou nenhum
+        //mês com o aluguel confirmado como recebido — isso travava o fluxo de trabalho. O informe sai
+        //com os meses sem confirmação zerados; o alerta de despesas sem comprovante, na tela do imóvel,
+        //continua cobrindo a ciência do risco pelo usuário.
 
         //Comissão de cada contrato envolvido no ano (normalmente só um; mais de um só se o imóvel
         //trocou de contrato no meio do ano) — cada mês usa a comissão do SEU próprio contrato.

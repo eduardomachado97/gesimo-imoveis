@@ -1,4 +1,3 @@
-import { NotFoundException } from '@nestjs/common';
 import { InformeRendimentosService } from './informe-rendimentos.service';
 
 describe('InformeRendimentosService', () => {
@@ -53,17 +52,23 @@ describe('InformeRendimentosService', () => {
         service = new InformeRendimentosService(imoveisService, contratosService, despesasService, memoriaCalculoService);
     });
 
-    it('rejeita quando não há nenhuma memória de cálculo do locador/imóvel naquele ano', async () => {
+    it('não bloqueia quando não há nenhuma memória de cálculo do locador/imóvel naquele ano — sai tudo zerado (decisão do usuário)', async () => {
         memoriaCalculoService.listarPorImovel.mockResolvedValue([memoria('2025-01-01', '10')]); // ano diferente
 
-        await expect(service.montarInforme(1, 10, 2026)).rejects.toThrow(NotFoundException);
+        const resultado = await service.montarInforme(1, 10, 2026);
+
+        expect(resultado.linhas.every((linha) => linha.rendimentoBruto === 0)).toBe(true);
+        expect(resultado.contrato).toBeNull();
     });
 
-    it('rejeita quando há memórias no ano, mas NENHUM mês tem o aluguel confirmado como recebido', async () => {
+    it('não bloqueia quando há memórias no ano, mas NENHUM mês tem o aluguel confirmado como recebido — sai zerado (decisão do usuário)', async () => {
         memoriaCalculoService.listarPorImovel.mockResolvedValue([memoria('2026-09-01', '10')]);
         despesasService.listarPorImovel.mockResolvedValue([]); // nenhuma despesa ALUGUEL/PAGA
 
-        await expect(service.montarInforme(1, 10, 2026)).rejects.toThrow('confirmado como recebido');
+        const resultado = await service.montarInforme(1, 10, 2026);
+
+        expect(resultado.linhas[8]).toMatchObject({ mes: 9, rendimentoBruto: 0 });
+        expect(resultado.contrato).toBeNull();
     });
 
     it('só conta o mês em que existe despesa ALUGUEL/PAGA do mesmo contrato e mês — o resto fica fora', async () => {
@@ -88,13 +93,15 @@ describe('InformeRendimentosService', () => {
         expect(resultado.linhas[8].rendimentoBruto).toBe(1000);
     });
 
-    it('ignora despesa ALUGUEL ainda EM_ABERTO (cobrada, mas não paga)', async () => {
+    it('ignora despesa ALUGUEL ainda EM_ABERTO (cobrada, mas não paga) — mês sai zerado, sem bloquear', async () => {
         memoriaCalculoService.listarPorImovel.mockResolvedValue([memoria('2026-09-01', '10')]);
         despesasService.listarPorImovel.mockResolvedValue([
             { tipo: 'ALUGUEL', status: 'EM_ABERTO', idContratoLocacao: '5', dataVencimento: '2026-09-10', comprovantePagamento: null },
         ]);
 
-        await expect(service.montarInforme(1, 10, 2026)).rejects.toThrow(NotFoundException);
+        const resultado = await service.montarInforme(1, 10, 2026);
+
+        expect(resultado.linhas[8]).toMatchObject({ mes: 9, rendimentoBruto: 0 });
     });
 
     it('ignora memórias de OUTRO locador (posse partilhada) e de outros anos', async () => {
