@@ -290,3 +290,30 @@ model faixairrf {
 
   @@unique([idTabela, ordem], map: "uq_faixairrf_tabela_ordem")
 }
+
+enum tipo_indice_enum {
+  IGPM
+  IPCA
+}
+
+enum origem_indice_enum {
+  MANUAL
+  API_BCB
+}
+
+model indiceeconomico {
+  // Cada registro é a variação ACUMULADA DE 12 MESES de um índice (IGP-M ou IPCA), na competência
+  // informada — é esse valor (e não a variação de um único mês) que normalmente se usa para reajustar
+  // um contrato de aluguel anualmente. "origem" só documenta se foi digitado à mão ou buscado na API
+  // do Banco Central (ver IndicesService.buscarValorExterno) — nunca muda o cálculo nem a validação.
+  id                    Int                @id @default(autoincrement())
+  tipo                  tipo_indice_enum
+  dataReferencia        DateTime           @db.Date
+  valorAcumulado12Meses Decimal            @db.Decimal(7, 4)
+  origem                origem_indice_enum @default(MANUAL)
+  criadoEm              DateTime           @default(now()) @db.DateTime(0)
+  atualizadoEm          DateTime           @default(now()) @updatedAt @db.DateTime(0)
+
+  @@unique([tipo, dataReferencia], map: "uq_indiceeconomico_tipo_dataReferencia")
+  @@index([tipo], map: "idx_indiceeconomico_tipo")
+}

@@ -165,6 +165,35 @@ npx prisma db execute --file prisma/sql/2026-irrf-tabelas.sql
 npx prisma generate
 ```
 
+### Índices econômicos (IGP-M/IPCA, para reajuste de contrato)
+
+Mesmo banco (`db_imoveis`), tabela própria (`indiceeconomico`) — decisão do usuário, 19/10/2026. Usado para sugerir o percentual ao aplicar `PATCH /contratos/:id/reajuste` (`indice: IGPM|IPCA`).
+
+| Método | Endpoint | Perfil | Descrição |
+| --- | --- | --- | --- |
+| GET | `/indices?tipo=IGPM\|IPCA` | USER/ADMIN | Lista (mais recente primeiro); `tipo` opcional |
+| GET | `/indices/:tipo/ultimo` | USER/ADMIN | Último valor salvo daquele tipo, ou `null` |
+| GET | `/indices/:tipo/externo` | USER/ADMIN | Busca o valor mais recente na API pública do Banco Central (SGS) — **não salva nada** |
+| GET | `/indices/:id` | USER/ADMIN | Um índice por ID |
+| POST | `/indices` | **USER/ADMIN** | Cadastra um novo índice — liberado também a USER, para registrar no próprio ato do reajuste |
+| PATCH | `/indices/:id` | ADMIN | Edita (só pela tela de gerenciamento) |
+| DELETE | `/indices/:id` | ADMIN | Exclui (só pela tela de gerenciamento) |
+
+**Como funciona**
+
+* O valor guardado é a **variação ACUMULADA dos últimos 12 meses** (não o valor de um único mês) — é o que normalmente se usa numa cláusula de reajuste de aluguel anual.
+* `GET /indices/:tipo/externo` chama `https://api.bcb.gov.br/dados/serie/bcdata.sgs.{189|433}/dados/ultimos/13?formato=json` (série 189 = IGP-M, 433 = IPCA — API pública do Banco Central, sem autenticação), usa os 12 meses mais recentes e compõe o acumulado por produtório (`calculo/calcular-acumulado.ts`, função pura). Devolve o resultado para revisão — só é gravado se o usuário confirmar com `POST /indices`.
+* `ContratosService.aplicarReajuste` **recusa** (`400`) um reajuste por `IGPM`/`IPCA` com variação zero ou negativa — regra que não vale para `INCC`/`OUTRO` (continuam livres) nem para o caminho `valorNovo` (correção manual explícita).
+* Falha ao contatar a API do Banco Central (ou dados insuficientes) nunca bloqueia o reajuste: vira um erro amigável (`502`) e o front permite cadastrar o valor manualmente.
+
+**Criar a tabela no banco.** Aplique uma vez, no `db_imoveis`:
+
+```bash
+npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script > prisma/sql/2026-indices-economicos.sql
+npx prisma db execute --file prisma/sql/2026-indices-economicos.sql
+npx prisma generate
+```
+
 ---
 
 ## 💻 Execução e Deploy

@@ -170,10 +170,34 @@ describe('ContratosService - reajuste', () => {
         );
     });
 
-    it('rejeita valorNovo menor ou igual a zero', async () => {
+    it('rejeita valorNovo menor ou igual a zero (índice OUTRO, sem a trava de variação positiva)', async () => {
         await expect(
-            service.aplicarReajuste(5, { indice: IndiceReajuste.IGPM, percentual: -100 } as any),
+            service.aplicarReajuste(5, { indice: IndiceReajuste.OUTRO, percentual: -100 } as any),
         ).rejects.toThrow(BadRequestException);
+    });
+
+    it('rejeita reajuste por IGPM com variação negativa, mesmo que o valor novo ainda seja positivo', async () => {
+        await expect(
+            service.aplicarReajuste(5, { indice: IndiceReajuste.IGPM, percentual: -1 } as any),
+        ).rejects.toThrow('variação do IGPM informada (-1%) é zero ou negativa');
+    });
+
+    it('rejeita reajuste por IPCA com variação zero', async () => {
+        await expect(
+            service.aplicarReajuste(5, { indice: IndiceReajuste.IPCA, percentual: 0 } as any),
+        ).rejects.toThrow(BadRequestException);
+    });
+
+    it('NÃO bloqueia índice OUTRO/INCC com percentual negativo (continua permitido, como antes)', async () => {
+        const resultado = await service.aplicarReajuste(5, { indice: IndiceReajuste.OUTRO, percentual: -2 } as any);
+
+        expect(resultado.reajuste.valorNovo).toBe(11760); // 12000 * 0.98
+    });
+
+    it('não bloqueia IGPM/IPCA aplicado via valorNovo (correção manual explícita), mesmo equivalente a uma queda', async () => {
+        const resultado = await service.aplicarReajuste(5, { indice: IndiceReajuste.IGPM, valorNovo: 11000 } as any);
+
+        expect(resultado.contrato.valorAluguel).toBe(11000);
     });
 
     it('listarReajustes devolve o histórico ordenado do mais recente ao mais antigo', async () => {

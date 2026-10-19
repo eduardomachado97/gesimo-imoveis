@@ -253,6 +253,16 @@ exports.Prisma.FaixairrfScalarFieldEnum = {
   parcelaADeduzir: 'parcelaADeduzir'
 };
 
+exports.Prisma.IndiceeconomicoScalarFieldEnum = {
+  id: 'id',
+  tipo: 'tipo',
+  dataReferencia: 'dataReferencia',
+  valorAcumulado12Meses: 'valorAcumulado12Meses',
+  origem: 'origem',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -377,6 +387,16 @@ exports.status_despesa_enum = exports.$Enums.status_despesa_enum = {
   EM_ABERTO: 'EM_ABERTO'
 };
 
+exports.tipo_indice_enum = exports.$Enums.tipo_indice_enum = {
+  IGPM: 'IGPM',
+  IPCA: 'IPCA'
+};
+
+exports.origem_indice_enum = exports.$Enums.origem_indice_enum = {
+  MANUAL: 'MANUAL',
+  API_BCB: 'API_BCB'
+};
+
 exports.Prisma.ModelName = {
   endereco: 'endereco',
   imovel: 'imovel',
@@ -387,7 +407,8 @@ exports.Prisma.ModelName = {
   memoriacalculoitem: 'memoriacalculoitem',
   despesa: 'despesa',
   tabelairrf: 'tabelairrf',
-  faixairrf: 'faixairrf'
+  faixairrf: 'faixairrf',
+  indiceeconomico: 'indiceeconomico'
 };
 
 /**

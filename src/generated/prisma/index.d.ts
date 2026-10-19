@@ -63,6 +63,11 @@ export type tabelairrf = $Result.DefaultSelection<Prisma.$tabelairrfPayload>
  * 
  */
 export type faixairrf = $Result.DefaultSelection<Prisma.$faixairrfPayload>
+/**
+ * Model indiceeconomico
+ * 
+ */
+export type indiceeconomico = $Result.DefaultSelection<Prisma.$indiceeconomicoPayload>
 
 /**
  * Enums
@@ -139,6 +144,22 @@ export const indice_reajuste_enum: {
 
 export type indice_reajuste_enum = (typeof indice_reajuste_enum)[keyof typeof indice_reajuste_enum]
 
+
+export const tipo_indice_enum: {
+  IGPM: 'IGPM',
+  IPCA: 'IPCA'
+};
+
+export type tipo_indice_enum = (typeof tipo_indice_enum)[keyof typeof tipo_indice_enum]
+
+
+export const origem_indice_enum: {
+  MANUAL: 'MANUAL',
+  API_BCB: 'API_BCB'
+};
+
+export type origem_indice_enum = (typeof origem_indice_enum)[keyof typeof origem_indice_enum]
+
 }
 
 export type classificacao_enum = $Enums.classificacao_enum
@@ -168,6 +189,14 @@ export const status_despesa_enum: typeof $Enums.status_despesa_enum
 export type indice_reajuste_enum = $Enums.indice_reajuste_enum
 
 export const indice_reajuste_enum: typeof $Enums.indice_reajuste_enum
+
+export type tipo_indice_enum = $Enums.tipo_indice_enum
+
+export const tipo_indice_enum: typeof $Enums.tipo_indice_enum
+
+export type origem_indice_enum = $Enums.origem_indice_enum
+
+export const origem_indice_enum: typeof $Enums.origem_indice_enum
 
 /**
  * ##  Prisma Client ʲˢ
@@ -389,6 +418,16 @@ export class PrismaClient<
     * ```
     */
   get faixairrf(): Prisma.faixairrfDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.indiceeconomico`: Exposes CRUD operations for the **indiceeconomico** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Indiceeconomicos
+    * const indiceeconomicos = await prisma.indiceeconomico.findMany()
+    * ```
+    */
+  get indiceeconomico(): Prisma.indiceeconomicoDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -832,7 +871,8 @@ export namespace Prisma {
     memoriacalculoitem: 'memoriacalculoitem',
     despesa: 'despesa',
     tabelairrf: 'tabelairrf',
-    faixairrf: 'faixairrf'
+    faixairrf: 'faixairrf',
+    indiceeconomico: 'indiceeconomico'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -848,7 +888,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "endereco" | "imovel" | "propriedadeimovel" | "contratolocacao" | "reajustecontrato" | "memoriacalculo" | "memoriacalculoitem" | "despesa" | "tabelairrf" | "faixairrf"
+      modelProps: "endereco" | "imovel" | "propriedadeimovel" | "contratolocacao" | "reajustecontrato" | "memoriacalculo" | "memoriacalculoitem" | "despesa" | "tabelairrf" | "faixairrf" | "indiceeconomico"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1512,6 +1552,72 @@ export namespace Prisma {
           }
         }
       }
+      indiceeconomico: {
+        payload: Prisma.$indiceeconomicoPayload<ExtArgs>
+        fields: Prisma.indiceeconomicoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.indiceeconomicoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.indiceeconomicoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload>
+          }
+          findFirst: {
+            args: Prisma.indiceeconomicoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.indiceeconomicoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload>
+          }
+          findMany: {
+            args: Prisma.indiceeconomicoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload>[]
+          }
+          create: {
+            args: Prisma.indiceeconomicoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload>
+          }
+          createMany: {
+            args: Prisma.indiceeconomicoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.indiceeconomicoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload>
+          }
+          update: {
+            args: Prisma.indiceeconomicoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload>
+          }
+          deleteMany: {
+            args: Prisma.indiceeconomicoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.indiceeconomicoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.indiceeconomicoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$indiceeconomicoPayload>
+          }
+          aggregate: {
+            args: Prisma.IndiceeconomicoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIndiceeconomico>
+          }
+          groupBy: {
+            args: Prisma.indiceeconomicoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IndiceeconomicoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.indiceeconomicoCountArgs<ExtArgs>
+            result: $Utils.Optional<IndiceeconomicoCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1630,6 +1736,7 @@ export namespace Prisma {
     despesa?: despesaOmit
     tabelairrf?: tabelairrfOmit
     faixairrf?: faixairrfOmit
+    indiceeconomico?: indiceeconomicoOmit
   }
 
   /* Types for Logging */
@@ -12598,6 +12705,953 @@ export namespace Prisma {
 
 
   /**
+   * Model indiceeconomico
+   */
+
+  export type AggregateIndiceeconomico = {
+    _count: IndiceeconomicoCountAggregateOutputType | null
+    _avg: IndiceeconomicoAvgAggregateOutputType | null
+    _sum: IndiceeconomicoSumAggregateOutputType | null
+    _min: IndiceeconomicoMinAggregateOutputType | null
+    _max: IndiceeconomicoMaxAggregateOutputType | null
+  }
+
+  export type IndiceeconomicoAvgAggregateOutputType = {
+    id: number | null
+    valorAcumulado12Meses: Decimal | null
+  }
+
+  export type IndiceeconomicoSumAggregateOutputType = {
+    id: number | null
+    valorAcumulado12Meses: Decimal | null
+  }
+
+  export type IndiceeconomicoMinAggregateOutputType = {
+    id: number | null
+    tipo: $Enums.tipo_indice_enum | null
+    dataReferencia: Date | null
+    valorAcumulado12Meses: Decimal | null
+    origem: $Enums.origem_indice_enum | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type IndiceeconomicoMaxAggregateOutputType = {
+    id: number | null
+    tipo: $Enums.tipo_indice_enum | null
+    dataReferencia: Date | null
+    valorAcumulado12Meses: Decimal | null
+    origem: $Enums.origem_indice_enum | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type IndiceeconomicoCountAggregateOutputType = {
+    id: number
+    tipo: number
+    dataReferencia: number
+    valorAcumulado12Meses: number
+    origem: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type IndiceeconomicoAvgAggregateInputType = {
+    id?: true
+    valorAcumulado12Meses?: true
+  }
+
+  export type IndiceeconomicoSumAggregateInputType = {
+    id?: true
+    valorAcumulado12Meses?: true
+  }
+
+  export type IndiceeconomicoMinAggregateInputType = {
+    id?: true
+    tipo?: true
+    dataReferencia?: true
+    valorAcumulado12Meses?: true
+    origem?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type IndiceeconomicoMaxAggregateInputType = {
+    id?: true
+    tipo?: true
+    dataReferencia?: true
+    valorAcumulado12Meses?: true
+    origem?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type IndiceeconomicoCountAggregateInputType = {
+    id?: true
+    tipo?: true
+    dataReferencia?: true
+    valorAcumulado12Meses?: true
+    origem?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type IndiceeconomicoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which indiceeconomico to aggregate.
+     */
+    where?: indiceeconomicoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of indiceeconomicos to fetch.
+     */
+    orderBy?: indiceeconomicoOrderByWithRelationInput | indiceeconomicoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: indiceeconomicoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` indiceeconomicos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` indiceeconomicos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned indiceeconomicos
+    **/
+    _count?: true | IndiceeconomicoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: IndiceeconomicoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: IndiceeconomicoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: IndiceeconomicoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: IndiceeconomicoMaxAggregateInputType
+  }
+
+  export type GetIndiceeconomicoAggregateType<T extends IndiceeconomicoAggregateArgs> = {
+        [P in keyof T & keyof AggregateIndiceeconomico]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIndiceeconomico[P]>
+      : GetScalarType<T[P], AggregateIndiceeconomico[P]>
+  }
+
+
+
+
+  export type indiceeconomicoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: indiceeconomicoWhereInput
+    orderBy?: indiceeconomicoOrderByWithAggregationInput | indiceeconomicoOrderByWithAggregationInput[]
+    by: IndiceeconomicoScalarFieldEnum[] | IndiceeconomicoScalarFieldEnum
+    having?: indiceeconomicoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IndiceeconomicoCountAggregateInputType | true
+    _avg?: IndiceeconomicoAvgAggregateInputType
+    _sum?: IndiceeconomicoSumAggregateInputType
+    _min?: IndiceeconomicoMinAggregateInputType
+    _max?: IndiceeconomicoMaxAggregateInputType
+  }
+
+  export type IndiceeconomicoGroupByOutputType = {
+    id: number
+    tipo: $Enums.tipo_indice_enum
+    dataReferencia: Date
+    valorAcumulado12Meses: Decimal
+    origem: $Enums.origem_indice_enum
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: IndiceeconomicoCountAggregateOutputType | null
+    _avg: IndiceeconomicoAvgAggregateOutputType | null
+    _sum: IndiceeconomicoSumAggregateOutputType | null
+    _min: IndiceeconomicoMinAggregateOutputType | null
+    _max: IndiceeconomicoMaxAggregateOutputType | null
+  }
+
+  type GetIndiceeconomicoGroupByPayload<T extends indiceeconomicoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IndiceeconomicoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IndiceeconomicoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IndiceeconomicoGroupByOutputType[P]>
+            : GetScalarType<T[P], IndiceeconomicoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type indiceeconomicoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tipo?: boolean
+    dataReferencia?: boolean
+    valorAcumulado12Meses?: boolean
+    origem?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }, ExtArgs["result"]["indiceeconomico"]>
+
+
+
+  export type indiceeconomicoSelectScalar = {
+    id?: boolean
+    tipo?: boolean
+    dataReferencia?: boolean
+    valorAcumulado12Meses?: boolean
+    origem?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type indiceeconomicoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tipo" | "dataReferencia" | "valorAcumulado12Meses" | "origem" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["indiceeconomico"]>
+
+  export type $indiceeconomicoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "indiceeconomico"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      tipo: $Enums.tipo_indice_enum
+      dataReferencia: Date
+      valorAcumulado12Meses: Prisma.Decimal
+      origem: $Enums.origem_indice_enum
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["indiceeconomico"]>
+    composites: {}
+  }
+
+  type indiceeconomicoGetPayload<S extends boolean | null | undefined | indiceeconomicoDefaultArgs> = $Result.GetResult<Prisma.$indiceeconomicoPayload, S>
+
+  type indiceeconomicoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<indiceeconomicoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IndiceeconomicoCountAggregateInputType | true
+    }
+
+  export interface indiceeconomicoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['indiceeconomico'], meta: { name: 'indiceeconomico' } }
+    /**
+     * Find zero or one Indiceeconomico that matches the filter.
+     * @param {indiceeconomicoFindUniqueArgs} args - Arguments to find a Indiceeconomico
+     * @example
+     * // Get one Indiceeconomico
+     * const indiceeconomico = await prisma.indiceeconomico.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends indiceeconomicoFindUniqueArgs>(args: SelectSubset<T, indiceeconomicoFindUniqueArgs<ExtArgs>>): Prisma__indiceeconomicoClient<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Indiceeconomico that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {indiceeconomicoFindUniqueOrThrowArgs} args - Arguments to find a Indiceeconomico
+     * @example
+     * // Get one Indiceeconomico
+     * const indiceeconomico = await prisma.indiceeconomico.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends indiceeconomicoFindUniqueOrThrowArgs>(args: SelectSubset<T, indiceeconomicoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__indiceeconomicoClient<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Indiceeconomico that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {indiceeconomicoFindFirstArgs} args - Arguments to find a Indiceeconomico
+     * @example
+     * // Get one Indiceeconomico
+     * const indiceeconomico = await prisma.indiceeconomico.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends indiceeconomicoFindFirstArgs>(args?: SelectSubset<T, indiceeconomicoFindFirstArgs<ExtArgs>>): Prisma__indiceeconomicoClient<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Indiceeconomico that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {indiceeconomicoFindFirstOrThrowArgs} args - Arguments to find a Indiceeconomico
+     * @example
+     * // Get one Indiceeconomico
+     * const indiceeconomico = await prisma.indiceeconomico.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends indiceeconomicoFindFirstOrThrowArgs>(args?: SelectSubset<T, indiceeconomicoFindFirstOrThrowArgs<ExtArgs>>): Prisma__indiceeconomicoClient<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Indiceeconomicos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {indiceeconomicoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Indiceeconomicos
+     * const indiceeconomicos = await prisma.indiceeconomico.findMany()
+     * 
+     * // Get first 10 Indiceeconomicos
+     * const indiceeconomicos = await prisma.indiceeconomico.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const indiceeconomicoWithIdOnly = await prisma.indiceeconomico.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends indiceeconomicoFindManyArgs>(args?: SelectSubset<T, indiceeconomicoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Indiceeconomico.
+     * @param {indiceeconomicoCreateArgs} args - Arguments to create a Indiceeconomico.
+     * @example
+     * // Create one Indiceeconomico
+     * const Indiceeconomico = await prisma.indiceeconomico.create({
+     *   data: {
+     *     // ... data to create a Indiceeconomico
+     *   }
+     * })
+     * 
+     */
+    create<T extends indiceeconomicoCreateArgs>(args: SelectSubset<T, indiceeconomicoCreateArgs<ExtArgs>>): Prisma__indiceeconomicoClient<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Indiceeconomicos.
+     * @param {indiceeconomicoCreateManyArgs} args - Arguments to create many Indiceeconomicos.
+     * @example
+     * // Create many Indiceeconomicos
+     * const indiceeconomico = await prisma.indiceeconomico.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends indiceeconomicoCreateManyArgs>(args?: SelectSubset<T, indiceeconomicoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Indiceeconomico.
+     * @param {indiceeconomicoDeleteArgs} args - Arguments to delete one Indiceeconomico.
+     * @example
+     * // Delete one Indiceeconomico
+     * const Indiceeconomico = await prisma.indiceeconomico.delete({
+     *   where: {
+     *     // ... filter to delete one Indiceeconomico
+     *   }
+     * })
+     * 
+     */
+    delete<T extends indiceeconomicoDeleteArgs>(args: SelectSubset<T, indiceeconomicoDeleteArgs<ExtArgs>>): Prisma__indiceeconomicoClient<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Indiceeconomico.
+     * @param {indiceeconomicoUpdateArgs} args - Arguments to update one Indiceeconomico.
+     * @example
+     * // Update one Indiceeconomico
+     * const indiceeconomico = await prisma.indiceeconomico.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends indiceeconomicoUpdateArgs>(args: SelectSubset<T, indiceeconomicoUpdateArgs<ExtArgs>>): Prisma__indiceeconomicoClient<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Indiceeconomicos.
+     * @param {indiceeconomicoDeleteManyArgs} args - Arguments to filter Indiceeconomicos to delete.
+     * @example
+     * // Delete a few Indiceeconomicos
+     * const { count } = await prisma.indiceeconomico.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends indiceeconomicoDeleteManyArgs>(args?: SelectSubset<T, indiceeconomicoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Indiceeconomicos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {indiceeconomicoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Indiceeconomicos
+     * const indiceeconomico = await prisma.indiceeconomico.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends indiceeconomicoUpdateManyArgs>(args: SelectSubset<T, indiceeconomicoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Indiceeconomico.
+     * @param {indiceeconomicoUpsertArgs} args - Arguments to update or create a Indiceeconomico.
+     * @example
+     * // Update or create a Indiceeconomico
+     * const indiceeconomico = await prisma.indiceeconomico.upsert({
+     *   create: {
+     *     // ... data to create a Indiceeconomico
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Indiceeconomico we want to update
+     *   }
+     * })
+     */
+    upsert<T extends indiceeconomicoUpsertArgs>(args: SelectSubset<T, indiceeconomicoUpsertArgs<ExtArgs>>): Prisma__indiceeconomicoClient<$Result.GetResult<Prisma.$indiceeconomicoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Indiceeconomicos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {indiceeconomicoCountArgs} args - Arguments to filter Indiceeconomicos to count.
+     * @example
+     * // Count the number of Indiceeconomicos
+     * const count = await prisma.indiceeconomico.count({
+     *   where: {
+     *     // ... the filter for the Indiceeconomicos we want to count
+     *   }
+     * })
+    **/
+    count<T extends indiceeconomicoCountArgs>(
+      args?: Subset<T, indiceeconomicoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IndiceeconomicoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Indiceeconomico.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IndiceeconomicoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IndiceeconomicoAggregateArgs>(args: Subset<T, IndiceeconomicoAggregateArgs>): Prisma.PrismaPromise<GetIndiceeconomicoAggregateType<T>>
+
+    /**
+     * Group by Indiceeconomico.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {indiceeconomicoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends indiceeconomicoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: indiceeconomicoGroupByArgs['orderBy'] }
+        : { orderBy?: indiceeconomicoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, indiceeconomicoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIndiceeconomicoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the indiceeconomico model
+   */
+  readonly fields: indiceeconomicoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for indiceeconomico.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__indiceeconomicoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the indiceeconomico model
+   */
+  interface indiceeconomicoFieldRefs {
+    readonly id: FieldRef<"indiceeconomico", 'Int'>
+    readonly tipo: FieldRef<"indiceeconomico", 'tipo_indice_enum'>
+    readonly dataReferencia: FieldRef<"indiceeconomico", 'DateTime'>
+    readonly valorAcumulado12Meses: FieldRef<"indiceeconomico", 'Decimal'>
+    readonly origem: FieldRef<"indiceeconomico", 'origem_indice_enum'>
+    readonly criadoEm: FieldRef<"indiceeconomico", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"indiceeconomico", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * indiceeconomico findUnique
+   */
+  export type indiceeconomicoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * Filter, which indiceeconomico to fetch.
+     */
+    where: indiceeconomicoWhereUniqueInput
+  }
+
+  /**
+   * indiceeconomico findUniqueOrThrow
+   */
+  export type indiceeconomicoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * Filter, which indiceeconomico to fetch.
+     */
+    where: indiceeconomicoWhereUniqueInput
+  }
+
+  /**
+   * indiceeconomico findFirst
+   */
+  export type indiceeconomicoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * Filter, which indiceeconomico to fetch.
+     */
+    where?: indiceeconomicoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of indiceeconomicos to fetch.
+     */
+    orderBy?: indiceeconomicoOrderByWithRelationInput | indiceeconomicoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for indiceeconomicos.
+     */
+    cursor?: indiceeconomicoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` indiceeconomicos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` indiceeconomicos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of indiceeconomicos.
+     */
+    distinct?: IndiceeconomicoScalarFieldEnum | IndiceeconomicoScalarFieldEnum[]
+  }
+
+  /**
+   * indiceeconomico findFirstOrThrow
+   */
+  export type indiceeconomicoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * Filter, which indiceeconomico to fetch.
+     */
+    where?: indiceeconomicoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of indiceeconomicos to fetch.
+     */
+    orderBy?: indiceeconomicoOrderByWithRelationInput | indiceeconomicoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for indiceeconomicos.
+     */
+    cursor?: indiceeconomicoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` indiceeconomicos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` indiceeconomicos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of indiceeconomicos.
+     */
+    distinct?: IndiceeconomicoScalarFieldEnum | IndiceeconomicoScalarFieldEnum[]
+  }
+
+  /**
+   * indiceeconomico findMany
+   */
+  export type indiceeconomicoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * Filter, which indiceeconomicos to fetch.
+     */
+    where?: indiceeconomicoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of indiceeconomicos to fetch.
+     */
+    orderBy?: indiceeconomicoOrderByWithRelationInput | indiceeconomicoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing indiceeconomicos.
+     */
+    cursor?: indiceeconomicoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` indiceeconomicos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` indiceeconomicos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of indiceeconomicos.
+     */
+    distinct?: IndiceeconomicoScalarFieldEnum | IndiceeconomicoScalarFieldEnum[]
+  }
+
+  /**
+   * indiceeconomico create
+   */
+  export type indiceeconomicoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * The data needed to create a indiceeconomico.
+     */
+    data: XOR<indiceeconomicoCreateInput, indiceeconomicoUncheckedCreateInput>
+  }
+
+  /**
+   * indiceeconomico createMany
+   */
+  export type indiceeconomicoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many indiceeconomicos.
+     */
+    data: indiceeconomicoCreateManyInput | indiceeconomicoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * indiceeconomico update
+   */
+  export type indiceeconomicoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * The data needed to update a indiceeconomico.
+     */
+    data: XOR<indiceeconomicoUpdateInput, indiceeconomicoUncheckedUpdateInput>
+    /**
+     * Choose, which indiceeconomico to update.
+     */
+    where: indiceeconomicoWhereUniqueInput
+  }
+
+  /**
+   * indiceeconomico updateMany
+   */
+  export type indiceeconomicoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update indiceeconomicos.
+     */
+    data: XOR<indiceeconomicoUpdateManyMutationInput, indiceeconomicoUncheckedUpdateManyInput>
+    /**
+     * Filter which indiceeconomicos to update
+     */
+    where?: indiceeconomicoWhereInput
+    /**
+     * Limit how many indiceeconomicos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * indiceeconomico upsert
+   */
+  export type indiceeconomicoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * The filter to search for the indiceeconomico to update in case it exists.
+     */
+    where: indiceeconomicoWhereUniqueInput
+    /**
+     * In case the indiceeconomico found by the `where` argument doesn't exist, create a new indiceeconomico with this data.
+     */
+    create: XOR<indiceeconomicoCreateInput, indiceeconomicoUncheckedCreateInput>
+    /**
+     * In case the indiceeconomico was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<indiceeconomicoUpdateInput, indiceeconomicoUncheckedUpdateInput>
+  }
+
+  /**
+   * indiceeconomico delete
+   */
+  export type indiceeconomicoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+    /**
+     * Filter which indiceeconomico to delete.
+     */
+    where: indiceeconomicoWhereUniqueInput
+  }
+
+  /**
+   * indiceeconomico deleteMany
+   */
+  export type indiceeconomicoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which indiceeconomicos to delete
+     */
+    where?: indiceeconomicoWhereInput
+    /**
+     * Limit how many indiceeconomicos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * indiceeconomico without action
+   */
+  export type indiceeconomicoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the indiceeconomico
+     */
+    select?: indiceeconomicoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the indiceeconomico
+     */
+    omit?: indiceeconomicoOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -12772,6 +13826,19 @@ export namespace Prisma {
   };
 
   export type FaixairrfScalarFieldEnum = (typeof FaixairrfScalarFieldEnum)[keyof typeof FaixairrfScalarFieldEnum]
+
+
+  export const IndiceeconomicoScalarFieldEnum: {
+    id: 'id',
+    tipo: 'tipo',
+    dataReferencia: 'dataReferencia',
+    valorAcumulado12Meses: 'valorAcumulado12Meses',
+    origem: 'origem',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type IndiceeconomicoScalarFieldEnum = (typeof IndiceeconomicoScalarFieldEnum)[keyof typeof IndiceeconomicoScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -12994,6 +14061,20 @@ export namespace Prisma {
    * Reference to a field of type 'status_despesa_enum'
    */
   export type Enumstatus_despesa_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'status_despesa_enum'>
+    
+
+
+  /**
+   * Reference to a field of type 'tipo_indice_enum'
+   */
+  export type Enumtipo_indice_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'tipo_indice_enum'>
+    
+
+
+  /**
+   * Reference to a field of type 'origem_indice_enum'
+   */
+  export type Enumorigem_indice_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'origem_indice_enum'>
     
 
 
@@ -13874,6 +14955,71 @@ export namespace Prisma {
     valorAte?: DecimalNullableWithAggregatesFilter<"faixairrf"> | Decimal | DecimalJsLike | number | string | null
     aliquota?: DecimalWithAggregatesFilter<"faixairrf"> | Decimal | DecimalJsLike | number | string
     parcelaADeduzir?: DecimalWithAggregatesFilter<"faixairrf"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type indiceeconomicoWhereInput = {
+    AND?: indiceeconomicoWhereInput | indiceeconomicoWhereInput[]
+    OR?: indiceeconomicoWhereInput[]
+    NOT?: indiceeconomicoWhereInput | indiceeconomicoWhereInput[]
+    id?: IntFilter<"indiceeconomico"> | number
+    tipo?: Enumtipo_indice_enumFilter<"indiceeconomico"> | $Enums.tipo_indice_enum
+    dataReferencia?: DateTimeFilter<"indiceeconomico"> | Date | string
+    valorAcumulado12Meses?: DecimalFilter<"indiceeconomico"> | Decimal | DecimalJsLike | number | string
+    origem?: Enumorigem_indice_enumFilter<"indiceeconomico"> | $Enums.origem_indice_enum
+    criadoEm?: DateTimeFilter<"indiceeconomico"> | Date | string
+    atualizadoEm?: DateTimeFilter<"indiceeconomico"> | Date | string
+  }
+
+  export type indiceeconomicoOrderByWithRelationInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    dataReferencia?: SortOrder
+    valorAcumulado12Meses?: SortOrder
+    origem?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type indiceeconomicoWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    tipo_dataReferencia?: indiceeconomicoTipoDataReferenciaCompoundUniqueInput
+    AND?: indiceeconomicoWhereInput | indiceeconomicoWhereInput[]
+    OR?: indiceeconomicoWhereInput[]
+    NOT?: indiceeconomicoWhereInput | indiceeconomicoWhereInput[]
+    tipo?: Enumtipo_indice_enumFilter<"indiceeconomico"> | $Enums.tipo_indice_enum
+    dataReferencia?: DateTimeFilter<"indiceeconomico"> | Date | string
+    valorAcumulado12Meses?: DecimalFilter<"indiceeconomico"> | Decimal | DecimalJsLike | number | string
+    origem?: Enumorigem_indice_enumFilter<"indiceeconomico"> | $Enums.origem_indice_enum
+    criadoEm?: DateTimeFilter<"indiceeconomico"> | Date | string
+    atualizadoEm?: DateTimeFilter<"indiceeconomico"> | Date | string
+  }, "id" | "tipo_dataReferencia">
+
+  export type indiceeconomicoOrderByWithAggregationInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    dataReferencia?: SortOrder
+    valorAcumulado12Meses?: SortOrder
+    origem?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: indiceeconomicoCountOrderByAggregateInput
+    _avg?: indiceeconomicoAvgOrderByAggregateInput
+    _max?: indiceeconomicoMaxOrderByAggregateInput
+    _min?: indiceeconomicoMinOrderByAggregateInput
+    _sum?: indiceeconomicoSumOrderByAggregateInput
+  }
+
+  export type indiceeconomicoScalarWhereWithAggregatesInput = {
+    AND?: indiceeconomicoScalarWhereWithAggregatesInput | indiceeconomicoScalarWhereWithAggregatesInput[]
+    OR?: indiceeconomicoScalarWhereWithAggregatesInput[]
+    NOT?: indiceeconomicoScalarWhereWithAggregatesInput | indiceeconomicoScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"indiceeconomico"> | number
+    tipo?: Enumtipo_indice_enumWithAggregatesFilter<"indiceeconomico"> | $Enums.tipo_indice_enum
+    dataReferencia?: DateTimeWithAggregatesFilter<"indiceeconomico"> | Date | string
+    valorAcumulado12Meses?: DecimalWithAggregatesFilter<"indiceeconomico"> | Decimal | DecimalJsLike | number | string
+    origem?: Enumorigem_indice_enumWithAggregatesFilter<"indiceeconomico"> | $Enums.origem_indice_enum
+    criadoEm?: DateTimeWithAggregatesFilter<"indiceeconomico"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"indiceeconomico"> | Date | string
   }
 
   export type enderecoCreateInput = {
@@ -14811,6 +15957,73 @@ export namespace Prisma {
     valorAte?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     parcelaADeduzir?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type indiceeconomicoCreateInput = {
+    tipo: $Enums.tipo_indice_enum
+    dataReferencia: Date | string
+    valorAcumulado12Meses: Decimal | DecimalJsLike | number | string
+    origem?: $Enums.origem_indice_enum
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type indiceeconomicoUncheckedCreateInput = {
+    id?: number
+    tipo: $Enums.tipo_indice_enum
+    dataReferencia: Date | string
+    valorAcumulado12Meses: Decimal | DecimalJsLike | number | string
+    origem?: $Enums.origem_indice_enum
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type indiceeconomicoUpdateInput = {
+    tipo?: Enumtipo_indice_enumFieldUpdateOperationsInput | $Enums.tipo_indice_enum
+    dataReferencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    valorAcumulado12Meses?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    origem?: Enumorigem_indice_enumFieldUpdateOperationsInput | $Enums.origem_indice_enum
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type indiceeconomicoUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tipo?: Enumtipo_indice_enumFieldUpdateOperationsInput | $Enums.tipo_indice_enum
+    dataReferencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    valorAcumulado12Meses?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    origem?: Enumorigem_indice_enumFieldUpdateOperationsInput | $Enums.origem_indice_enum
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type indiceeconomicoCreateManyInput = {
+    id?: number
+    tipo: $Enums.tipo_indice_enum
+    dataReferencia: Date | string
+    valorAcumulado12Meses: Decimal | DecimalJsLike | number | string
+    origem?: $Enums.origem_indice_enum
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type indiceeconomicoUpdateManyMutationInput = {
+    tipo?: Enumtipo_indice_enumFieldUpdateOperationsInput | $Enums.tipo_indice_enum
+    dataReferencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    valorAcumulado12Meses?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    origem?: Enumorigem_indice_enumFieldUpdateOperationsInput | $Enums.origem_indice_enum
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type indiceeconomicoUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tipo?: Enumtipo_indice_enumFieldUpdateOperationsInput | $Enums.tipo_indice_enum
+    dataReferencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    valorAcumulado12Meses?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    origem?: Enumorigem_indice_enumFieldUpdateOperationsInput | $Enums.origem_indice_enum
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -16001,6 +17214,85 @@ export namespace Prisma {
     parcelaADeduzir?: SortOrder
   }
 
+  export type Enumtipo_indice_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.tipo_indice_enum | Enumtipo_indice_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.tipo_indice_enum[]
+    notIn?: $Enums.tipo_indice_enum[]
+    not?: NestedEnumtipo_indice_enumFilter<$PrismaModel> | $Enums.tipo_indice_enum
+  }
+
+  export type Enumorigem_indice_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.origem_indice_enum | Enumorigem_indice_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.origem_indice_enum[]
+    notIn?: $Enums.origem_indice_enum[]
+    not?: NestedEnumorigem_indice_enumFilter<$PrismaModel> | $Enums.origem_indice_enum
+  }
+
+  export type indiceeconomicoTipoDataReferenciaCompoundUniqueInput = {
+    tipo: $Enums.tipo_indice_enum
+    dataReferencia: Date | string
+  }
+
+  export type indiceeconomicoCountOrderByAggregateInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    dataReferencia?: SortOrder
+    valorAcumulado12Meses?: SortOrder
+    origem?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type indiceeconomicoAvgOrderByAggregateInput = {
+    id?: SortOrder
+    valorAcumulado12Meses?: SortOrder
+  }
+
+  export type indiceeconomicoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    dataReferencia?: SortOrder
+    valorAcumulado12Meses?: SortOrder
+    origem?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type indiceeconomicoMinOrderByAggregateInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    dataReferencia?: SortOrder
+    valorAcumulado12Meses?: SortOrder
+    origem?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type indiceeconomicoSumOrderByAggregateInput = {
+    id?: SortOrder
+    valorAcumulado12Meses?: SortOrder
+  }
+
+  export type Enumtipo_indice_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.tipo_indice_enum | Enumtipo_indice_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.tipo_indice_enum[]
+    notIn?: $Enums.tipo_indice_enum[]
+    not?: NestedEnumtipo_indice_enumWithAggregatesFilter<$PrismaModel> | $Enums.tipo_indice_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumtipo_indice_enumFilter<$PrismaModel>
+    _max?: NestedEnumtipo_indice_enumFilter<$PrismaModel>
+  }
+
+  export type Enumorigem_indice_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.origem_indice_enum | Enumorigem_indice_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.origem_indice_enum[]
+    notIn?: $Enums.origem_indice_enum[]
+    not?: NestedEnumorigem_indice_enumWithAggregatesFilter<$PrismaModel> | $Enums.origem_indice_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumorigem_indice_enumFilter<$PrismaModel>
+    _max?: NestedEnumorigem_indice_enumFilter<$PrismaModel>
+  }
+
   export type imovelCreateNestedManyWithoutEnderecoInput = {
     create?: XOR<imovelCreateWithoutEnderecoInput, imovelUncheckedCreateWithoutEnderecoInput> | imovelCreateWithoutEnderecoInput[] | imovelUncheckedCreateWithoutEnderecoInput[]
     connectOrCreate?: imovelCreateOrConnectWithoutEnderecoInput | imovelCreateOrConnectWithoutEnderecoInput[]
@@ -16597,6 +17889,14 @@ export namespace Prisma {
     update?: XOR<XOR<tabelairrfUpdateToOneWithWhereWithoutFaixairrfInput, tabelairrfUpdateWithoutFaixairrfInput>, tabelairrfUncheckedUpdateWithoutFaixairrfInput>
   }
 
+  export type Enumtipo_indice_enumFieldUpdateOperationsInput = {
+    set?: $Enums.tipo_indice_enum
+  }
+
+  export type Enumorigem_indice_enumFieldUpdateOperationsInput = {
+    set?: $Enums.origem_indice_enum
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -17044,6 +18344,40 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumstatus_despesa_enumFilter<$PrismaModel>
     _max?: NestedEnumstatus_despesa_enumFilter<$PrismaModel>
+  }
+
+  export type NestedEnumtipo_indice_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.tipo_indice_enum | Enumtipo_indice_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.tipo_indice_enum[]
+    notIn?: $Enums.tipo_indice_enum[]
+    not?: NestedEnumtipo_indice_enumFilter<$PrismaModel> | $Enums.tipo_indice_enum
+  }
+
+  export type NestedEnumorigem_indice_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.origem_indice_enum | Enumorigem_indice_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.origem_indice_enum[]
+    notIn?: $Enums.origem_indice_enum[]
+    not?: NestedEnumorigem_indice_enumFilter<$PrismaModel> | $Enums.origem_indice_enum
+  }
+
+  export type NestedEnumtipo_indice_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.tipo_indice_enum | Enumtipo_indice_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.tipo_indice_enum[]
+    notIn?: $Enums.tipo_indice_enum[]
+    not?: NestedEnumtipo_indice_enumWithAggregatesFilter<$PrismaModel> | $Enums.tipo_indice_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumtipo_indice_enumFilter<$PrismaModel>
+    _max?: NestedEnumtipo_indice_enumFilter<$PrismaModel>
+  }
+
+  export type NestedEnumorigem_indice_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.origem_indice_enum | Enumorigem_indice_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.origem_indice_enum[]
+    notIn?: $Enums.origem_indice_enum[]
+    not?: NestedEnumorigem_indice_enumWithAggregatesFilter<$PrismaModel> | $Enums.origem_indice_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumorigem_indice_enumFilter<$PrismaModel>
+    _max?: NestedEnumorigem_indice_enumFilter<$PrismaModel>
   }
 
   export type imovelCreateWithoutEnderecoInput = {

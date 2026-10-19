@@ -2,7 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { PrismaService } from '../../../database/prisma.service'
 import { CriarContratoDto } from '../dto/criar-contrato.dto';
 import { AtualizarContratoDto } from '../dto/atualizar-contrato.dto';
-import { AplicarReajusteDto } from '../dto/aplicar-reajuste.dto';
+import { AplicarReajusteDto, IndiceReajuste } from '../dto/aplicar-reajuste.dto';
 import { RenomearContratoDto } from '../dto/renomear-contrato.dto';
 
 @Injectable()
@@ -269,6 +269,15 @@ export class ContratosService {
             valorNovo = Math.round(dados.valorNovo * 100) / 100;
             percentual = valorAnterior > 0 ? Math.round(((valorNovo / valorAnterior - 1) * 100) * 10000) / 10000 : 0;
         } else if (dados.percentual !== undefined) {
+            //Decisão do usuário (19/10/2026): reajuste por índice (IGPM/IPCA) só pode ser aplicado com
+            //variação POSITIVA — um índice negativo ou zerado não justifica reajuste. Não vale para
+            //INCC/OUTRO (continuam livres) nem para "valorNovo" (correção manual explícita do valor).
+            if ((dados.indice === IndiceReajuste.IGPM || dados.indice === IndiceReajuste.IPCA) && dados.percentual <= 0) {
+                throw new BadRequestException(
+                    `A variação do ${dados.indice} informada (${dados.percentual}%) é zero ou negativa; o reajuste não pode ser aplicado.`,
+                );
+            }
+
             percentual = dados.percentual;
             valorNovo = Math.round(valorAnterior * (1 + percentual / 100) * 100) / 100;
         } else {
