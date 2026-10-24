@@ -39,11 +39,10 @@ export interface DadosPdfRecibo {
     imovel: { endereco: string };
     repasse: RepasseReciboPdf;
     dataPagamento: string | null; // "AAAA-MM-DD" ou null se ainda pendente
-    //Reservados para quando o sistema passar a rastrear essas informações (ver
-    //docs/recibo-de-aluguel.md, seção "Preparado para o futuro") — hoje sempre null/iguais a dataPagamento.
+    //Data em que o repasse foi de fato feito ao locador, vinda da API de Repasses (microsservico
+    //api-repasses) — null quando o repasse ainda não foi registrado lá; nesse caso a linha "PAGO /
+    //CREDITADO" cai de volta para dataPagamento (ver RecibosService.montarRecibo).
     dataRepasse?: string | null;
-    saldoAnterior?: number | null;
-    saldoDisponivel?: number | null;
 }
 
 const moeda = (valor: number) => valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

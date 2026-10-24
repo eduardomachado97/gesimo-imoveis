@@ -1,3 +1,4 @@
+import { of, throwError } from 'rxjs';
 import { NotFoundException } from '@nestjs/common';
 import { RecibosService } from './recibos.service';
 
@@ -6,6 +7,7 @@ describe('RecibosService', () => {
     let imoveisService: any;
     let contratosService: any;
     let despesasService: any;
+    let httpService: any;
 
     const imovel = {
         id: 1,
@@ -32,8 +34,9 @@ describe('RecibosService', () => {
         imoveisService = { buscarPorId: jest.fn().mockResolvedValue(imovel) };
         contratosService = { listarTodos: jest.fn().mockResolvedValue([contratoAtivo]) };
         despesasService = { listarDespesas: jest.fn().mockResolvedValue([]) };
+        httpService = { get: jest.fn(() => of({ data: null })) };
 
-        service = new RecibosService(imoveisService, contratosService, despesasService);
+        service = new RecibosService(imoveisService, contratosService, despesasService, httpService);
     });
 
     it('rejeita quando o locador não é proprietário do imóvel', async () => {
@@ -105,5 +108,58 @@ describe('RecibosService', () => {
         expect(resultado.buffer.length).toBeGreaterThan(0);
         //Assinatura de um PDF válido: todo arquivo PDF começa com "%PDF-"
         expect(resultado.buffer.subarray(0, 5).toString()).toBe('%PDF-');
+    });
+
+    describe('data de repasse (API de Repasses)', () => {
+        beforeEach(() => {
+            despesasService.listarDespesas.mockResolvedValue([despesaAluguel('2026-07-10', 1000)]);
+        });
+
+        it('sem token de autorização, nem tenta consultar a API de repasses — dataRepasse fica null', async () => {
+            const resultado = await service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z'));
+
+            expect(httpService.get).not.toHaveBeenCalled();
+            expect(resultado.dataRepasse).toBeNull();
+        });
+
+        it('encontra um repasse já registrado: usa a dataRepasse real', async () => {
+            httpService.get.mockReturnValue(of({ data: { dataRepasse: '2026-07-12' } }));
+
+            const resultado = await service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z'), 'Bearer token-de-teste');
+
+            expect(httpService.get).toHaveBeenCalledWith(
+                expect.stringContaining('/repasses/buscar'),
+                expect.objectContaining({
+                    headers: { Authorization: 'Bearer token-de-teste' },
+                    params: { idLocador: 10, idImovel: 1, competencia: '2026-07-01' },
+                }),
+            );
+            expect(resultado.dataRepasse).toBe('2026-07-12');
+        });
+
+        it('nenhum repasse registrado ainda (404): dataRepasse fica null, sem lançar erro', async () => {
+            httpService.get.mockReturnValue(throwError(() => ({ response: { status: 404 } })));
+
+            const resultado = await service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z'), 'Bearer token-de-teste');
+
+            expect(resultado.dataRepasse).toBeNull();
+        });
+
+        it('API de repasses fora do ar: não trava a geração do recibo, dataRepasse fica null', async () => {
+            httpService.get.mockReturnValue(throwError(() => new Error('ECONNREFUSED')));
+
+            const resultado = await service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z'), 'Bearer token-de-teste');
+
+            expect(resultado.dataRepasse).toBeNull();
+        });
+
+        it('mês pendente: nem consulta a API de repasses (não há o que buscar)', async () => {
+            despesasService.listarDespesas.mockResolvedValue([despesaAluguel('2026-07-10', 1000, 'EM_ABERTO')]);
+
+            const resultado = await service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z'), 'Bearer token-de-teste');
+
+            expect(httpService.get).not.toHaveBeenCalled();
+            expect(resultado.dataRepasse).toBeNull();
+        });
     });
 });

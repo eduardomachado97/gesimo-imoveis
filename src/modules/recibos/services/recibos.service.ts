@@ -1,4 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios';
+import { firstValueFrom } from 'rxjs';
 import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
@@ -21,16 +23,42 @@ export interface DadosExibicaoRecibo {
 
 @Injectable()
 export class RecibosService {
+    //Lido direto de process.env (igual ao PrismaService deste serviço) — este projeto não registra
+    //o ConfigModule globalmente, então ConfigService não está disponível para injeção aqui.
+    private readonly baseUrlRepasses = process.env.REPASSES_MICROSERVICE_URL || 'http://localhost:3005';
+
     constructor(
         private readonly imoveisService: ImoveisService,
         private readonly contratosService: ContratosService,
         private readonly despesasService: DespesasService,
+        private readonly httpService: HttpService,
     ) {}
+
+    //Consulta a API de Repasses (microsserviço próprio, api-repasses) por um registro já feito para
+    //este locador/imóvel/mês — "authorization" é o MESMO token do pedido original, repassado adiante
+    //(todos os serviços compartilham o JWT_SECRET). Sem registro, sem token, ou se a API estiver fora
+    //do ar, devolve null — nunca lança erro: o recibo é gerado assim mesmo (cai no fallback de
+    //dataPagamento), mesma filosofia de "nunca bloquear a geração" de todo o resto do sistema.
+    private async buscarDataRepasse(idLocador: number, idImovel: number, competencia: string, authorization?: string): Promise<string | null> {
+        if (!authorization) return null;
+
+        try {
+            const resposta = await firstValueFrom(
+                this.httpService.get(`${this.baseUrlRepasses}/repasses/buscar`, {
+                    headers: { Authorization: authorization },
+                    params: { idLocador, idImovel, competencia },
+                }),
+            );
+            return resposta.data?.dataRepasse ?? null;
+        } catch {
+            return null;
+        }
+    }
 
     //Este recibo é endereçado ao LOCADOR: comprova que o corretor recebeu o aluguel do locatário e está
     //repassando o valor líquido (descontada a comissão) a ESTE locador especificamente. Em posse
     //partilhada, cada locador vê só a sua fatia — nunca o total do imóvel.
-    async montarRecibo(idImovel: number, idLocador: number, competencia: Date) {
+    async montarRecibo(idImovel: number, idLocador: number, competencia: Date, authorization?: string) {
         const imovel = await this.imoveisService.buscarPorId(idImovel);
         const idLocadorStr = String(idLocador);
 
@@ -60,28 +88,26 @@ export class RecibosService {
             comissaoFracao: Number(contratoAtivo.comissao),
         });
 
-        //"dataRepasse" ainda não é um dado real do sistema (ver docs/recibo-de-aluguel.md, seção
-        //"Preparado para o futuro") — por ora usa a mesma data do pagamento do aluguel pelo locatário.
         const dataPagamento = despesaAluguel?.dataPagamento ? new Date(despesaAluguel.dataPagamento).toISOString().slice(0, 10) : null;
+        const competenciaIso = competencia.toISOString().slice(0, 10);
+        const dataRepasse = repasse.pendente ? null : await this.buscarDataRepasse(idLocador, idImovel, competenciaIso, authorization);
 
         return {
             idImovel,
             idLocador,
-            competencia: competencia.toISOString().slice(0, 10),
+            competencia: competenciaIso,
             imovel: {
                 endereco: imovel.endereco ? `${imovel.endereco.rua}, ${imovel.endereco.numero ?? 'S/N'}` : `Imóvel ${idImovel}`,
             },
             contrato: { id: contratoAtivo.id, idLocatario: contratoAtivo.idLocatario },
             repasse,
             dataPagamento,
-            //Campos reservados para quando o livro-razão por locador existir (ver docs/recibo-de-aluguel.md)
-            saldoAnterior: null,
-            saldoDisponivel: null,
+            dataRepasse,
         };
     }
 
-    async gerarPdf(idImovel: number, idLocador: number, competencia: Date, exibicao: DadosExibicaoRecibo): Promise<{ buffer: Buffer; nomeArquivo: string }> {
-        const recibo = await this.montarRecibo(idImovel, idLocador, competencia);
+    async gerarPdf(idImovel: number, idLocador: number, competencia: Date, exibicao: DadosExibicaoRecibo, authorization?: string): Promise<{ buffer: Buffer; nomeArquivo: string }> {
+        const recibo = await this.montarRecibo(idImovel, idLocador, competencia, authorization);
 
         const dadosPdf: DadosPdfRecibo = {
             idImovel,
@@ -93,9 +119,7 @@ export class RecibosService {
             imovel: recibo.imovel,
             repasse: recibo.repasse,
             dataPagamento: recibo.dataPagamento,
-            dataRepasse: recibo.dataPagamento, // mesma data por ora — ver docs/recibo-de-aluguel.md
-            saldoAnterior: recibo.saldoAnterior,
-            saldoDisponivel: recibo.saldoDisponivel,
+            dataRepasse: recibo.dataRepasse,
         };
 
         const buffer = await gerarPdfReciboAluguel(dadosPdf);

@@ -1,4 +1,4 @@
-import { BadRequestException, Controller, Get, Query, Res, UseGuards } from '@nestjs/common';
+import { BadRequestException, Controller, Get, Headers, Query, Res, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { RecibosService } from '../services/recibos.service';
@@ -40,9 +40,10 @@ export class RecibosController {
         @Query('idImovel') idImovel: string,
         @Query('idLocador') idLocador: string,
         @Query('competencia') competencia: string,
+        @Headers('authorization') authorization?: string,
     ) {
         const { idImovelNum, idLocadorNum, competenciaData } = this.lerFiltros(idImovel, idLocador, competencia);
-        return await this.recibosService.montarRecibo(idImovelNum, idLocadorNum, competenciaData);
+        return await this.recibosService.montarRecibo(idImovelNum, idLocadorNum, competenciaData, authorization);
     }
 
     @Get('aluguel/pdf')
@@ -72,15 +73,22 @@ export class RecibosController {
         @Query('nomeAdministradora') nomeAdministradora: string | undefined,
         @Query('documentoAdministradora') documentoAdministradora: string | undefined,
         @Res() res: Response,
+        @Headers('authorization') authorization?: string,
     ) {
         const { idImovelNum, idLocadorNum, competenciaData } = this.lerFiltros(idImovel, idLocador, competencia);
         if (!nomeLocador) throw new BadRequestException('Informe o "nomeLocador".');
 
-        const { buffer, nomeArquivo } = await this.recibosService.gerarPdf(idImovelNum, idLocadorNum, competenciaData, {
-            locador: { nome: nomeLocador, documento: documentoLocador },
-            locatario: nomeLocatario ? { nome: nomeLocatario, documento: documentoLocatario } : null,
-            administradora: nomeAdministradora ? { nome: nomeAdministradora, documento: documentoAdministradora } : null,
-        });
+        const { buffer, nomeArquivo } = await this.recibosService.gerarPdf(
+            idImovelNum,
+            idLocadorNum,
+            competenciaData,
+            {
+                locador: { nome: nomeLocador, documento: documentoLocador },
+                locatario: nomeLocatario ? { nome: nomeLocatario, documento: documentoLocatario } : null,
+                administradora: nomeAdministradora ? { nome: nomeAdministradora, documento: documentoAdministradora } : null,
+            },
+            authorization,
+        );
 
         //Mesma estratégia de nome de arquivo com acento da Memória de Cálculo (RFC 5987): "filename"
         //plain vira um fallback ASCII, "filename*" carrega o nome real em UTF-8.
