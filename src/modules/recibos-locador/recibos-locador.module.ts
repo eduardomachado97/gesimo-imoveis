@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { HttpModule } from '@nestjs/axios';
+import { HttpResilienteModule } from '../../common/http/http-resiliente.module';
 import { RecibosLocadorController } from './controllers/recibos-locador.controller';
 import { RecibosLocadorService } from './services/recibos-locador.service';
 import { ImoveisModule } from '../imoveis/imoveis.module';
@@ -11,13 +11,13 @@ import { DespesasModule } from '../despesas/despesas.module';
 //compartilham só o leiaute visual (recibos-comum/pdf), nunca o cálculo nem os dados exibidos.
 //
 //Reaproveita ImoveisService (posse/percentualParticipacao), ContratosService (contrato ativo + comissão)
-//e DespesasService (despesa ALUGUEL/PAGA do mês) em vez de duplicar consultas ao Prisma. HttpModule é
-//necessário para a ÚNICA chamada de rede deste módulo: buscar a data de repasse já registrada na API de
-//Repasses (api-repasses, microsserviço próprio) — nome e documento de locador/locatário/administradora
-//continuam vindo resolvidos do front, mesma decisão já tomada na Memória de Cálculo e no Informe de
-//Rendimentos.
+//e DespesasService (despesa ALUGUEL/PAGA do mês) em vez de duplicar consultas ao Prisma.
+//HttpResilienteModule é necessário para a ÚNICA chamada de rede deste módulo: buscar a data de repasse
+//já registrada na API de Repasses (api-repasses, microsserviço próprio) — nome e documento de
+//locador/locatário/administradora continuam vindo resolvidos do front, mesma decisão já tomada na
+//Memória de Cálculo e no Informe de Rendimentos.
 @Module({
-    imports: [ImoveisModule, ContratosModule, DespesasModule, HttpModule],
+    imports: [ImoveisModule, ContratosModule, DespesasModule, HttpResilienteModule],
     controllers: [RecibosLocadorController],
     providers: [RecibosLocadorService],
 })
