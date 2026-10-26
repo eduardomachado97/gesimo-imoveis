@@ -1,17 +1,20 @@
 import { BadRequestException, Controller, Get, Headers, Query, Res, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
-import { RecibosService } from '../services/recibos.service';
+import { RecibosLocadorService } from '../services/recibos-locador.service';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
 
-@ApiTags('Recibos')
+//Recibo de Aluguel endereçado ao LOCADOR — ver RecibosLocatarioController para o endereçado ao
+//locatário. Rotas sob "recibos/locador" (em vez de só "recibos") para desambiguar os dois na hora de
+//consultar o Swagger ou dar manutenção no gateway/front.
+@ApiTags('Recibos (Locador)')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Controller('recibos')
-export class RecibosController {
-    constructor(private readonly recibosService: RecibosService) {}
+@Controller('recibos/locador')
+export class RecibosLocadorController {
+    constructor(private readonly recibosLocadorService: RecibosLocadorService) {}
 
     //Lê e valida os 3 parâmetros obrigatórios, usados tanto na prévia (JSON) quanto no PDF.
     private lerFiltros(idImovel?: string, idLocador?: string, competencia?: string) {
@@ -43,13 +46,13 @@ export class RecibosController {
         @Headers('authorization') authorization?: string,
     ) {
         const { idImovelNum, idLocadorNum, competenciaData } = this.lerFiltros(idImovel, idLocador, competencia);
-        return await this.recibosService.montarRecibo(idImovelNum, idLocadorNum, competenciaData, authorization);
+        return await this.recibosLocadorService.montarRecibo(idImovelNum, idLocadorNum, competenciaData, authorization);
     }
 
     @Get('aluguel/pdf')
     @Roles('USER', 'ADMIN')
     @ApiOperation({
-        summary: 'Baixar o Recibo de Aluguel em PDF',
+        summary: 'Baixar o Recibo de Aluguel (locador) em PDF',
         description:
             'Nome/documento de locador, locatário e administradora são resolvidos pelo FRONT (vêm de outros microsserviços) e enviados aqui só para exibição/impressão — igual à Memória de Cálculo e ao Informe de Rendimentos.',
     })
@@ -78,7 +81,7 @@ export class RecibosController {
         const { idImovelNum, idLocadorNum, competenciaData } = this.lerFiltros(idImovel, idLocador, competencia);
         if (!nomeLocador) throw new BadRequestException('Informe o "nomeLocador".');
 
-        const { buffer, nomeArquivo } = await this.recibosService.gerarPdf(
+        const { buffer, nomeArquivo } = await this.recibosLocadorService.gerarPdf(
             idImovelNum,
             idLocadorNum,
             competenciaData,

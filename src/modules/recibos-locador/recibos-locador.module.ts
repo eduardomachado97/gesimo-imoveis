@@ -1,11 +1,15 @@
 import { Module } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
-import { RecibosController } from './controllers/recibos.controller';
-import { RecibosService } from './services/recibos.service';
+import { RecibosLocadorController } from './controllers/recibos-locador.controller';
+import { RecibosLocadorService } from './services/recibos-locador.service';
 import { ImoveisModule } from '../imoveis/imoveis.module';
 import { ContratosModule } from '../contratos/contratos.module';
 import { DespesasModule } from '../despesas/despesas.module';
 
+//Recibo de Aluguel ENDEREÇADO AO LOCADOR (comprova o repasse líquido feito a ele). Ver
+//RecibosLocatarioModule para o recibo endereçado ao locatário (comprova o pagamento dele) — os dois
+//compartilham só o leiaute visual (recibos-comum/pdf), nunca o cálculo nem os dados exibidos.
+//
 //Reaproveita ImoveisService (posse/percentualParticipacao), ContratosService (contrato ativo + comissão)
 //e DespesasService (despesa ALUGUEL/PAGA do mês) em vez de duplicar consultas ao Prisma. HttpModule é
 //necessário para a ÚNICA chamada de rede deste módulo: buscar a data de repasse já registrada na API de
@@ -14,7 +18,7 @@ import { DespesasModule } from '../despesas/despesas.module';
 //Rendimentos.
 @Module({
     imports: [ImoveisModule, ContratosModule, DespesasModule, HttpModule],
-    controllers: [RecibosController],
-    providers: [RecibosService],
+    controllers: [RecibosLocadorController],
+    providers: [RecibosLocadorService],
 })
-export class RecibosModule {}
+export class RecibosLocadorModule {}

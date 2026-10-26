@@ -11,7 +11,8 @@ import { IrrfModule } from './modules/irrf/irrf.module';
 import { IndicesModule } from './modules/indices/indices.module';
 import { MemoriaCalculoModule } from './modules/memoria-calculo/memoria-calculo.module';
 import { InformeRendimentosModule } from './modules/informe-rendimentos/informe-rendimentos.module';
-import { RecibosModule } from './modules/recibos/recibos.module';
+import { RecibosLocadorModule } from './modules/recibos-locador/recibos-locador.module';
+import { RecibosLocatarioModule } from './modules/recibos-locatario/recibos-locatario.module';
 import { ScheduleModule } from '@nestjs/schedule';
 
 
@@ -19,7 +20,7 @@ import { ScheduleModule } from '@nestjs/schedule';
   //Importei o DatabaseModule (que contém o Prisma) e o HealthModule.
   //Como o DatabaseModule é @Global(), o HealthService já consegue usar o Prisma automaticamente.
   //O motor do robô é ligado aqui, e o robô vai ficar rodando em background, mesmo que não haja requisições.
-  imports: [DatabaseModule, HealthModule, AuthModule, ImoveisModule, ContratosModule, DespesasModule, IrrfModule, IndicesModule, MemoriaCalculoModule, InformeRendimentosModule, RecibosModule, ScheduleModule.forRoot()],
+  imports: [DatabaseModule, HealthModule, AuthModule, ImoveisModule, ContratosModule, DespesasModule, IrrfModule, IndicesModule, MemoriaCalculoModule, InformeRendimentosModule, RecibosLocadorModule, RecibosLocatarioModule, ScheduleModule.forRoot()],
   controllers: [AppController],
   providers: [AppService],
 })

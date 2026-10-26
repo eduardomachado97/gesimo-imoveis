@@ -1,9 +1,9 @@
 import { of, throwError } from 'rxjs';
 import { NotFoundException } from '@nestjs/common';
-import { RecibosService } from './recibos.service';
+import { RecibosLocadorService } from './recibos-locador.service';
 
-describe('RecibosService', () => {
-    let service: RecibosService;
+describe('RecibosLocadorService', () => {
+    let service: RecibosLocadorService;
     let imoveisService: any;
     let contratosService: any;
     let despesasService: any;
@@ -36,7 +36,7 @@ describe('RecibosService', () => {
         despesasService = { listarDespesas: jest.fn().mockResolvedValue([]) };
         httpService = { get: jest.fn(() => of({ data: null })) };
 
-        service = new RecibosService(imoveisService, contratosService, despesasService, httpService);
+        service = new RecibosLocadorService(imoveisService, contratosService, despesasService, httpService);
     });
 
     it('rejeita quando o locador não é proprietário do imóvel', async () => {

@@ -5,7 +5,7 @@ import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
 import { calcularRepasse } from '../calculo/calcular-repasse';
-import { gerarPdfReciboAluguel, DadosPdfRecibo } from '../pdf/gerar-pdf';
+import { gerarPdfReciboAluguelLocador, DadosPdfReciboLocador } from '../pdf/gerar-pdf';
 
 export interface PessoaExibicao {
     nome: string;
@@ -21,8 +21,11 @@ export interface DadosExibicaoRecibo {
     administradora?: PessoaExibicao | null;
 }
 
+//Recibo de Aluguel endereçado ao LOCADOR — comprova o repasse líquido feito a ele (aluguel recebido do
+//locatário, menos a comissão retida). Ver RecibosLocatarioService para o recibo endereçado ao
+//locatário (que comprova o pagamento dele, sem rateio nem comissão).
 @Injectable()
-export class RecibosService {
+export class RecibosLocadorService {
     //Lido direto de process.env (igual ao PrismaService deste serviço) — este projeto não registra
     //o ConfigModule globalmente, então ConfigService não está disponível para injeção aqui.
     private readonly baseUrlRepasses = process.env.REPASSES_MICROSERVICE_URL || 'http://localhost:3005';
@@ -109,7 +112,7 @@ export class RecibosService {
     async gerarPdf(idImovel: number, idLocador: number, competencia: Date, exibicao: DadosExibicaoRecibo, authorization?: string): Promise<{ buffer: Buffer; nomeArquivo: string }> {
         const recibo = await this.montarRecibo(idImovel, idLocador, competencia, authorization);
 
-        const dadosPdf: DadosPdfRecibo = {
+        const dadosPdf: DadosPdfReciboLocador = {
             idImovel,
             idLocador,
             competencia: recibo.competencia,
@@ -122,7 +125,7 @@ export class RecibosService {
             dataRepasse: recibo.dataRepasse,
         };
 
-        const buffer = await gerarPdfReciboAluguel(dadosPdf);
+        const buffer = await gerarPdfReciboAluguelLocador(dadosPdf);
         const mesAno = competencia.toISOString().slice(0, 7);
         const nomeArquivo = `Recibo de Aluguel ${mesAno} - ${exibicao.locador.nome}.pdf`;
 
