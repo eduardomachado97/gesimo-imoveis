@@ -37,6 +37,8 @@ async function bootstrap() {
   SwaggerModule.setup('api/docs', app, document);
 
   //Aqui o projeto vai ser a porta do .env ou vai usar a 3003 como fallback seguro
-  await app.listen(process.env.PORT || 3003);
+  // Só localhost: este serviço só deve ser alcançado pelo gateway, na mesma máquina — nunca
+  // diretamente pela rede (ver plano de modo Servidor/Cliente, seção de hardening).
+  await app.listen(process.env.PORT || 3003, '127.0.0.1');
 }
 bootstrap();
