@@ -1,7 +1,13 @@
 import { ApiProperty, ApiPropertyOptional, ApiPropertyOptions } from "@nestjs/swagger";
 import { Type } from 'class-transformer';
-import { IsDate, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, Max, MaxLength, Min } from 'class-validator';
+import { IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, Max, MaxLength, Min } from 'class-validator';
 import { inspect } from "util";
+
+export enum PeriodicidadeReajuste {
+    MENSAL = 'MENSAL',
+    SEMESTRAL = 'SEMESTRAL',
+    ANUAL = 'ANUAL',
+}
 
 export class CriarContratoDto {
     @ApiProperty({ example: 1, description: 'ID do Imóvel no banco local (Catálogo)'})
@@ -38,11 +44,16 @@ export class CriarContratoDto {
     @IsDate()
     dataFim?: Date;
 
-    @ApiPropertyOptional({ example: '2027-01-01', description: 'Data prevista para o reajuste anual'})
+    @ApiPropertyOptional({ example: '2027-01-01', description: 'Mês/ano previsto para o próximo reajuste (o dia é sempre salvo como 1º)'})
     @IsOptional()
     @Type(() => Date)
     @IsDate()
     dataReajuste?: Date;
+
+    @ApiPropertyOptional({enum: PeriodicidadeReajuste, example: 'ANUAL', description: 'De quanto em quanto tempo o contrato é reajustado (padrão ANUAL). Decide quantos meses aplicarReajuste() avança a próxima dataReajuste.'})
+    @IsOptional()
+    @IsEnum(PeriodicidadeReajuste)
+    periodicidade?: PeriodicidadeReajuste;
 
     @ApiProperty({example: 2500.50, description: 'Valor mensal do aluguel'})
     @IsNumber()

@@ -102,6 +102,7 @@ describe('ContratosService - reajuste', () => {
         status: 'ATIVO',
         valorAluguel: 12000,
         dataReajuste: new Date('2026-07-01T00:00:00.000Z'),
+        periodicidade: 'ANUAL',
     };
 
     beforeEach(() => {
@@ -160,7 +161,43 @@ describe('ContratosService - reajuste', () => {
         expect(resultado.reajuste.percentual).toBeCloseTo(3.1777, 3);
     });
 
-    it('avança a próxima data de reajuste em exatamente 1 ano', async () => {
+    it('avança a próxima data de reajuste em exatamente 1 ano (periodicidade ANUAL)', async () => {
+        await service.aplicarReajuste(5, { indice: IndiceReajuste.IGPM, percentual: 5 } as any);
+
+        expect(prisma.contratolocacao.update).toHaveBeenCalledWith(
+            expect.objectContaining({
+                data: expect.objectContaining({ dataReajuste: new Date('2027-07-01T00:00:00.000Z') }),
+            }),
+        );
+    });
+
+    it('avança a próxima data de reajuste em 6 meses (periodicidade SEMESTRAL)', async () => {
+        prisma.contratolocacao.findUnique.mockResolvedValue({ ...contratoAtivo, periodicidade: 'SEMESTRAL' });
+
+        await service.aplicarReajuste(5, { indice: IndiceReajuste.IGPM, percentual: 5 } as any);
+
+        expect(prisma.contratolocacao.update).toHaveBeenCalledWith(
+            expect.objectContaining({
+                data: expect.objectContaining({ dataReajuste: new Date('2027-01-01T00:00:00.000Z') }),
+            }),
+        );
+    });
+
+    it('avança a próxima data de reajuste em 1 mês (periodicidade MENSAL)', async () => {
+        prisma.contratolocacao.findUnique.mockResolvedValue({ ...contratoAtivo, periodicidade: 'MENSAL' });
+
+        await service.aplicarReajuste(5, { indice: IndiceReajuste.IGPM, percentual: 5 } as any);
+
+        expect(prisma.contratolocacao.update).toHaveBeenCalledWith(
+            expect.objectContaining({
+                data: expect.objectContaining({ dataReajuste: new Date('2026-08-01T00:00:00.000Z') }),
+            }),
+        );
+    });
+
+    it('usa ANUAL como padrão quando o contrato não tem periodicidade definida (dado legado)', async () => {
+        prisma.contratolocacao.findUnique.mockResolvedValue({ ...contratoAtivo, periodicidade: undefined });
+
         await service.aplicarReajuste(5, { indice: IndiceReajuste.IGPM, percentual: 5 } as any);
 
         expect(prisma.contratolocacao.update).toHaveBeenCalledWith(

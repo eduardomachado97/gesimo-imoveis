@@ -4,7 +4,7 @@ import { IrrfService } from '../services/irrf.service';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
-import { CriarTabelaIrrfDto } from '../dto/criar-tabela-irrf.dto';
+import { CriarTabelaIrrfDto, TipoPessoaIrrf } from '../dto/criar-tabela-irrf.dto';
 import { AtualizarTabelaIrrfDto } from '../dto/atualizar-tabela-irrf.dto';
 import { CalcularIrrfDto } from '../dto/calcular-irrf.dto';
 import { lerDataIso } from '../calculo/datas';
@@ -26,12 +26,15 @@ export class IrrfController {
     //Declarada antes de 'tabelas/:id' para que 'vigente' não seja interpretado como ID
     @Get('tabelas/vigente')
     @Roles('USER', 'ADMIN')
-    @ApiOperation({summary: 'Buscar a tabela vigente', description: 'Sem o parâmetro "data", usa o dia de hoje.'})
+    @ApiOperation({summary: 'Buscar a tabela vigente', description: 'Sem o parâmetro "data", usa o dia de hoje. Sem "tipoPessoa", usa FISICA (PF e PJ têm vigências independentes).'})
     @ApiQuery({name: 'data', required: false, example: '2026-03-10', description: 'AAAA-MM-DD'})
+    @ApiQuery({name: 'tipoPessoa', required: false, enum: TipoPessoaIrrf, example: 'FISICA'})
     @ApiResponse({status: 404, description: 'Não há tabela vigente na data informada'})
-    async buscarVigente(@Query('data') data?: string) {
+    async buscarVigente(@Query('data') data?: string, @Query('tipoPessoa') tipoPessoa?: TipoPessoaIrrf) {
+        const tipo = tipoPessoa ?? TipoPessoaIrrf.FISICA;
+
         if (data === undefined || data === '') {
-            return await this.irrfService.buscarVigente();
+            return await this.irrfService.buscarVigente(tipo);
         }
 
         const dataLida = lerDataIso(data);
@@ -39,7 +42,7 @@ export class IrrfController {
             throw new BadRequestException('Data inválida. Use o formato AAAA-MM-DD.');
         }
 
-        return await this.irrfService.buscarVigente(dataLida);
+        return await this.irrfService.buscarVigente(tipo, dataLida);
     }
 
     @Get('tabelas/:id')

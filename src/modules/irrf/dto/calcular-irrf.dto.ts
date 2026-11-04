@@ -1,8 +1,14 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsDate, IsInt, IsNumber, IsOptional, Max, Min } from 'class-validator';
+import { IsDate, IsEnum, IsInt, IsNotEmpty, IsNumber, IsOptional, Max, Min } from 'class-validator';
+import { TipoPessoaIrrf } from './criar-tabela-irrf.dto';
 
 export class CalcularIrrfDto {
+    @ApiProperty({enum: TipoPessoaIrrf, example: 'FISICA', description: 'Tipo de pessoa do recebedor do aluguel — decide qual tabela (PF ou PJ) é usada para o cálculo.'})
+    @IsEnum(TipoPessoaIrrf)
+    @IsNotEmpty()
+    tipoPessoa: TipoPessoaIrrf;
+
     @ApiProperty({example: 3500, description: 'Base de cálculo: valor tributável já com as deduções permitidas aplicadas pelo chamador (R$). Os dependentes são deduzidos pelo cálculo.'})
     @IsNumber({maxDecimalPlaces: 2})
     @Min(0)

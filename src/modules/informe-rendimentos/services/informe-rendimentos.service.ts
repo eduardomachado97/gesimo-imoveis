@@ -4,6 +4,7 @@ import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
 import { MemoriaCalculoService } from '../../memoria-calculo/services/memoria-calculo.service';
 import { IrrfService } from '../../irrf/services/irrf.service';
+import { TipoPessoaIrrf } from '../../irrf/dto/criar-tabela-irrf.dto';
 import { montarRateio } from '../../memoria-calculo/calculo/montar-rateio';
 import { montarLinhasAnuais, encontrarContratoMaisRecente, ItemMemoriaParaInforme } from '../calculo/montar-linhas-anuais';
 import { lerDataIso } from '../../irrf/calculo/datas';
@@ -112,7 +113,11 @@ export class InformeRendimentosService {
             const dataCompetencia = lerDataIso(competenciaDoMes);
             if (dataCompetencia) {
                 try {
+                    // O Informe de Rendimentos ainda não distingue locador PF/PJ (fora do escopo desta
+                    // etapa, que só adicionou a estrutura PF/PJ na Tabela IR e na Memória de Cálculo) —
+                    // por ora assume sempre FISICA, mesmo comportamento de antes desta distinção existir.
                     const resultado = await this.irrfService.calcular({
+                        tipoPessoa: TipoPessoaIrrf.FISICA,
                         baseCalculo: rateio.baseCalculoIrrf,
                         dataCompetencia,
                         numeroDependentes: 0,

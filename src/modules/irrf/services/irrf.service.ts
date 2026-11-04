@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../database/prisma.service';
 import { Prisma } from '../../../generated/prisma';
-import { CriarTabelaIrrfDto } from '../dto/criar-tabela-irrf.dto';
+import { CriarTabelaIrrfDto, TipoPessoaIrrf } from '../dto/criar-tabela-irrf.dto';
 import { AtualizarTabelaIrrfDto } from '../dto/atualizar-tabela-irrf.dto';
 import { CalcularIrrfDto } from '../dto/calcular-irrf.dto';
 import { calcularIrrf, TabelaIrrfParaCalculo } from '../calculo/calcular-irrf';
@@ -30,6 +30,7 @@ export class IrrfService {
         //Decimal sai como number (mesmo padrão de formatarDespesa) e datas como AAAA-MM-DD
         return {
             id: tabela.id,
+            tipoPessoa: tabela.tipoPessoa,
             vigenciaInicio: paraIso(tabela.vigenciaInicio),
             vigenciaFim: fim ? paraIso(fim) : null,
             situacao,
@@ -71,9 +72,13 @@ export class IrrfService {
         });
 
         const formatadas = await Promise.all(
-            tabelas.map(async (tabela, indice) =>
-                this.formatar(tabela, tabelas[indice + 1]?.vigenciaInicio ?? null, hoje, !(await this.tabelaEstaEmUso(tabela.id))),
-            ),
+            tabelas.map(async (tabela) => {
+                //PF e PJ são linhas do tempo independentes: o "próximo início" que define o fim desta
+                //versão precisa ser de uma tabela do MESMO tipo. Como "tabelas" já está ordenado por
+                //vigenciaInicio asc, o primeiro item encontrado do mesmo tipo com início maior é o mais próximo.
+                const proxima = tabelas.find((t) => t.tipoPessoa === tabela.tipoPessoa && t.vigenciaInicio > tabela.vigenciaInicio);
+                return this.formatar(tabela, proxima?.vigenciaInicio ?? null, hoje, !(await this.tabelaEstaEmUso(tabela.id)));
+            }),
         );
 
         //Mais recente primeiro
@@ -90,14 +95,14 @@ export class IrrfService {
         return this.formatarComProxima(tabela, hoje);
     }
 
-    async buscarVigente(data: Date = dataDeHoje(), hoje: Date = dataDeHoje()) {
-        const tabela = await this.carregarVigente(paraDataUtc(data));
+    async buscarVigente(tipoPessoa: TipoPessoaIrrf = TipoPessoaIrrf.FISICA, data: Date = dataDeHoje(), hoje: Date = dataDeHoje()) {
+        const tabela = await this.carregarVigente(paraDataUtc(data), tipoPessoa);
         return this.formatarComProxima(tabela, hoje);
     }
 
     private async formatarComProxima(tabela: TabelaComFaixas, hoje: Date) {
         const proxima = await this.prisma.tabelairrf.findFirst({
-            where: { vigenciaInicio: { gt: tabela.vigenciaInicio } },
+            where: { tipoPessoa: tabela.tipoPessoa, vigenciaInicio: { gt: tabela.vigenciaInicio } },
             orderBy: { vigenciaInicio: 'asc' },
             select: { vigenciaInicio: true },
         });
@@ -106,17 +111,19 @@ export class IrrfService {
     }
 
     //Nunca "cai" para a tabela mais recente: sem versão vigente na data, o cálculo é recusado com uma mensagem
-    //que orienta o ADMIN. Calcular com uma tabela errada seria pior do que não calcular.
-    private async carregarVigente(data: Date): Promise<TabelaComFaixas> {
+    //que orienta o ADMIN. Calcular com uma tabela errada seria pior do que não calcular. PF e PJ têm
+    //linhas do tempo de vigência independentes, por isso o filtro por tipoPessoa é obrigatório aqui.
+    private async carregarVigente(data: Date, tipoPessoa: TipoPessoaIrrf): Promise<TabelaComFaixas> {
         const tabela = await this.prisma.tabelairrf.findFirst({
-            where: { vigenciaInicio: { lte: data } },
+            where: { tipoPessoa, vigenciaInicio: { lte: data } },
             orderBy: { vigenciaInicio: 'desc' },
             include: { faixairrf: true },
         });
 
         if (!tabela) {
+            const rotuloTipo = tipoPessoa === TipoPessoaIrrf.JURIDICA ? 'Pessoa Jurídica' : 'Pessoa Física';
             throw new NotFoundException(
-                `Não há tabela IRRF vigente para a competência ${paraBr(data)}. Cadastre uma tabela em Tabelas IRRF.`,
+                `Não há tabela IR (${rotuloTipo}) vigente para a competência ${paraBr(data)}. Cadastre uma tabela em Tabela IR.`,
             );
         }
 
@@ -126,7 +133,7 @@ export class IrrfService {
     async criar(dados: CriarTabelaIrrfDto) {
         this.validar(dados);
         const inicio = paraDataUtc(dados.vigenciaInicio);
-        await this.garantirInicioLivre(inicio);
+        await this.garantirInicioLivre(dados.tipoPessoa, inicio);
 
         try {
             const criada = await this.prisma.tabelairrf.create({
@@ -149,7 +156,7 @@ export class IrrfService {
 
         this.validar(dados);
         const inicio = paraDataUtc(dados.vigenciaInicio);
-        await this.garantirInicioLivre(inicio, id);
+        await this.garantirInicioLivre(dados.tipoPessoa, inicio, id);
 
         try {
             //Substitui a versão inteira numa transação: se algo falhar, a versão antiga permanece intacta
@@ -184,7 +191,7 @@ export class IrrfService {
     //tudo o que precisa ser gravado no recibo para auditoria: idTabela, faixa usada e alíquota efetiva.
     async calcular(dados: CalcularIrrfDto) {
         const competencia = paraDataUtc(dados.dataCompetencia);
-        const tabela = await this.carregarVigente(competencia);
+        const tabela = await this.carregarVigente(competencia, dados.tipoPessoa);
 
         if (dados.rendimentoTributavel !== undefined && dados.rendimentoTributavel < dados.baseCalculo) {
             throw new BadRequestException('O rendimento tributável (bruto) não pode ser menor que a base de cálculo (após deduções).');
@@ -233,6 +240,7 @@ export class IrrfService {
     private dadosDaTabela(dados: CriarTabelaIrrfDto, inicio: Date) {
         return {
             vigenciaInicio: inicio,
+            tipoPessoa: dados.tipoPessoa,
             descricao: dados.descricao?.trim() || null,
             deducaoDependente: dados.deducaoDependente,
             redutorLimiteIsencao: dados.redutor?.limiteIsencao ?? null,
@@ -254,12 +262,15 @@ export class IrrfService {
         }
     }
 
-    private async garantirInicioLivre(inicio: Date, ignorarId?: number) {
-        const existente = await this.prisma.tabelairrf.findUnique({ where: { vigenciaInicio: inicio } });
+    private async garantirInicioLivre(tipoPessoa: TipoPessoaIrrf, inicio: Date, ignorarId?: number) {
+        const existente = await this.prisma.tabelairrf.findUnique({
+            where: { tipoPessoa_vigenciaInicio: { tipoPessoa, vigenciaInicio: inicio } },
+        });
 
         if (existente && existente.id !== ignorarId) {
+            const rotuloTipo = tipoPessoa === TipoPessoaIrrf.JURIDICA ? 'PJ' : 'PF';
             throw new ConflictException(
-                `Já existe uma tabela IRRF com vigência iniciando em ${paraBr(inicio)}. Edite a existente ou escolha outra data.`,
+                `Já existe uma tabela IR (${rotuloTipo}) com vigência iniciando em ${paraBr(inicio)}. Edite a existente ou escolha outra data.`,
             );
         }
     }
@@ -272,10 +283,10 @@ export class IrrfService {
         }
     }
 
-    //Corrida entre dois cadastros na mesma data: o índice único do banco vira o mesmo 409 amigável
+    //Corrida entre dois cadastros na mesma data (e mesmo tipo de pessoa): o índice único do banco vira o mesmo 409 amigável
     private traduzirConflito(erro: unknown, inicio: Date) {
         if ((erro as { code?: string })?.code === 'P2002') {
-            throw new ConflictException(`Já existe uma tabela IRRF com vigência iniciando em ${paraBr(inicio)}.`);
+            throw new ConflictException(`Já existe uma tabela IR com vigência iniciando em ${paraBr(inicio)}.`);
         }
     }
 }

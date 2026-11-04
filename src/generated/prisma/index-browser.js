@@ -158,6 +158,7 @@ exports.Prisma.ContratolocacaoScalarFieldEnum = {
   dataInicio: 'dataInicio',
   dataFim: 'dataFim',
   dataReajuste: 'dataReajuste',
+  periodicidade: 'periodicidade',
   valorAluguel: 'valorAluguel',
   status: 'status',
   contratoDigitalizado: 'contratoDigitalizado',
@@ -233,6 +234,7 @@ exports.Prisma.DespesaScalarFieldEnum = {
 exports.Prisma.TabelairrfScalarFieldEnum = {
   id: 'id',
   vigenciaInicio: 'vigenciaInicio',
+  tipoPessoa: 'tipoPessoa',
   descricao: 'descricao',
   deducaoDependente: 'deducaoDependente',
   redutorLimiteIsencao: 'redutorLimiteIsencao',
@@ -359,6 +361,12 @@ exports.status_imovel_enum = exports.$Enums.status_imovel_enum = {
   INATIVO: 'INATIVO'
 };
 
+exports.periodicidade_reajuste_enum = exports.$Enums.periodicidade_reajuste_enum = {
+  MENSAL: 'MENSAL',
+  SEMESTRAL: 'SEMESTRAL',
+  ANUAL: 'ANUAL'
+};
+
 exports.status_contrato_enum = exports.$Enums.status_contrato_enum = {
   ATIVO: 'ATIVO',
   ENCERRADO: 'ENCERRADO',
@@ -385,6 +393,11 @@ exports.tipo_despesa_enum = exports.$Enums.tipo_despesa_enum = {
 exports.status_despesa_enum = exports.$Enums.status_despesa_enum = {
   PAGA: 'PAGA',
   EM_ABERTO: 'EM_ABERTO'
+};
+
+exports.tipo_pessoa_irrf_enum = exports.$Enums.tipo_pessoa_irrf_enum = {
+  FISICA: 'FISICA',
+  JURIDICA: 'JURIDICA'
 };
 
 exports.tipo_indice_enum = exports.$Enums.tipo_indice_enum = {

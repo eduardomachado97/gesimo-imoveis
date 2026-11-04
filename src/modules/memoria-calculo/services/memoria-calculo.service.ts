@@ -4,6 +4,7 @@ import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
 import { IrrfService } from '../../irrf/services/irrf.service';
+import { TipoPessoaIrrf } from '../../irrf/dto/criar-tabela-irrf.dto';
 import { CriarMemoriaCalculoDto } from '../dto/criar-memoria-calculo.dto';
 import { montarRateio, DespesaExtraParaRateio, AjusteManualParaRateio } from '../calculo/montar-rateio';
 import { gerarPlanilhaMemoriaCalculo } from '../excel/gerar-planilha';
@@ -58,6 +59,9 @@ export class MemoriaCalculoService {
             totalAPagar: Number(memoria.totalAPagar),
             geradoPorUsuarioId: memoria.geradoPorUsuarioId,
             criadoEm: memoria.criadoEm,
+            //Reflete sempre o estado real dos itens (não um flag congelado na criação) — vale tanto para
+            //a memória recém-gerada quanto para uma já existente, lida depois via buscarPorId/listarPorImovel.
+            tabelaIrAusente: (memoria.itens ?? []).some((item: any) => item.valorIrrf === null),
             itens: (memoria.itens ?? []).map((item: any) => ({
                 idLocador: item.idLocador.toString(),
                 nomeLocador: item.nomeLocador,
@@ -67,7 +71,7 @@ export class MemoriaCalculoService {
                 valorReembolsos: Number(item.valorReembolsos),
                 valorDescontos: Number(item.valorDescontos),
                 baseCalculoIrrf: Number(item.baseCalculoIrrf),
-                valorIrrf: Number(item.valorIrrf),
+                valorIrrf: item.valorIrrf === null ? null : Number(item.valorIrrf),
                 valorAPagar: Number(item.valorAPagar),
                 detalhesExtras: item.detalhesExtras ?? [],
             })),
@@ -256,11 +260,25 @@ export class MemoriaCalculoService {
         const itensComIrrf = await Promise.all(
             itensRateio.map(async (item) => {
                 const info = infoPorLocador.get(item.idLocador)!;
-                const resultadoIrrf = await this.irrfService.calcular({
-                    baseCalculo: item.baseCalculoIrrf,
-                    dataCompetencia: competencia,
-                    numeroDependentes: info.numeroDependentes ?? 0,
-                });
+
+                //Sem tabela de IR vigente (comum: ainda não existe nenhuma tabela PJ cadastrada) não
+                //bloqueia a geração — o aluguel em questão pode até ser isento, então falta de tabela
+                //não é motivo para impedir o documento. valorIrrf fica null (≠ 0, que seria "calculado,
+                //isento") e o front mostra um aviso amarelo (ver "tabelaIrAusente" em formatar() acima).
+                //Qualquer outro erro continua propagando normalmente.
+                let valorIrrf: number | null;
+                try {
+                    const resultadoIrrf = await this.irrfService.calcular({
+                        tipoPessoa: info.tipoPessoa ?? TipoPessoaIrrf.FISICA,
+                        baseCalculo: item.baseCalculoIrrf,
+                        dataCompetencia: competencia,
+                        numeroDependentes: info.numeroDependentes ?? 0,
+                    });
+                    valorIrrf = resultadoIrrf.valorIrrf;
+                } catch (erro) {
+                    if (!(erro instanceof NotFoundException)) throw erro;
+                    valorIrrf = null;
+                }
 
                 const valorAPagar = Math.round((item.valorAluguel + item.valorReembolsos - item.valorDescontos) * 100) / 100;
 
@@ -273,7 +291,7 @@ export class MemoriaCalculoService {
                     valorReembolsos: item.valorReembolsos,
                     valorDescontos: item.valorDescontos,
                     baseCalculoIrrf: item.baseCalculoIrrf,
-                    valorIrrf: resultadoIrrf.valorIrrf,
+                    valorIrrf,
                     valorAPagar,
                     detalhesExtras: item.detalhesExtras,
                 };

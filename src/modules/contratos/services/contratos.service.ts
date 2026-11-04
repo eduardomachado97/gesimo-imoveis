@@ -1,9 +1,15 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../database/prisma.service'
-import { CriarContratoDto } from '../dto/criar-contrato.dto';
+import { CriarContratoDto, PeriodicidadeReajuste } from '../dto/criar-contrato.dto';
 import { AtualizarContratoDto } from '../dto/atualizar-contrato.dto';
 import { AplicarReajusteDto, IndiceReajuste } from '../dto/aplicar-reajuste.dto';
 import { RenomearContratoDto } from '../dto/renomear-contrato.dto';
+
+const MESES_POR_PERIODICIDADE: Record<PeriodicidadeReajuste, number> = {
+    [PeriodicidadeReajuste.MENSAL]: 1,
+    [PeriodicidadeReajuste.SEMESTRAL]: 6,
+    [PeriodicidadeReajuste.ANUAL]: 12,
+};
 
 @Injectable()
 export class ContratosService {
@@ -63,6 +69,7 @@ export class ContratosService {
                     dataInicio: dados.dataInicio,
                     dataFim: dados.dataFim,
                     dataReajuste: dados.dataReajuste,
+                    periodicidade: dados.periodicidade,
                     valorAluguel: dados.valorAluguel,
                     comissao: dados.comissao,
                     status: 'ATIVO'
@@ -289,8 +296,11 @@ export class ContratosService {
         }
 
         const dataReajuste = dados.dataReajuste ?? contrato.dataReajuste ?? new Date();
-        //Próximo aniversário de reajuste: a mesma data, um ano à frente
-        const proximaDataReajuste = new Date(Date.UTC(dataReajuste.getUTCFullYear() + 1, dataReajuste.getUTCMonth(), dataReajuste.getUTCDate()));
+        //Próximo aniversário de reajuste: avança conforme a periodicidade do contrato (mensal=1,
+        //semestral=6, anual=12 meses) — antes disso era sempre "+1 ano" fixo, errado pra contratos
+        //que reajustam com outra frequência.
+        const mesesParaAvancar = MESES_POR_PERIODICIDADE[contrato.periodicidade ?? PeriodicidadeReajuste.ANUAL];
+        const proximaDataReajuste = new Date(Date.UTC(dataReajuste.getUTCFullYear(), dataReajuste.getUTCMonth() + mesesParaAvancar, dataReajuste.getUTCDate()));
 
         const [reajusteRegistrado, contratoAtualizado] = await this.prisma.$transaction([
             this.prisma.reajustecontrato.create({

@@ -56,7 +56,7 @@ export interface DadosPlanilhaMemoria {
         valorAluguel: number;
         valorReembolsos: number;
         valorDescontos: number;
-        valorIrrf: number;
+        valorIrrf: number | null;
         valorAPagar: number;
         detalhesExtras: Array<{ descricao: string; natureza: 'ACRESCIMO' | 'DESCONTO'; valor: number }>;
     }>;
@@ -148,8 +148,10 @@ export async function gerarPlanilhaMemoriaCalculo(dados: DadosPlanilhaMemoria): 
         //retenção só ocorre no repasse da imobiliária ao locador, feito à parte. O valor do IRRF aparece
         //só como nota informativa, fora da caixa somada, para orientar quem for calcular o repasse depois.
         linhaTabela('A PAGAR (LOCATÁRIO)', item.valorAPagar, true, CINZA_CLARO);
-        if (item.valorIrrf > 0) {
+        if (item.valorIrrf !== null && item.valorIrrf > 0) {
             escrever(`Obs.: no repasse a este locador, reter I.R.P.F. de ${item.valorIrrf.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`, { tamanho: 9, cor: 'FF6B7280' });
+        } else if (item.valorIrrf === null) {
+            escrever('Obs.: não há tabela de IR de referência cadastrada para esta competência — I.R.P.F. não calculado.', { tamanho: 9, cor: 'FF6B7280' });
         }
         linhaEmBranco();
     }
@@ -175,7 +177,7 @@ export async function gerarPlanilhaMemoriaCalculo(dados: DadosPlanilhaMemoria): 
 
     //Informativo: soma do IRRF de todos os locadores, a reter no repasse — NÃO integra o total cobrado
     //abaixo, que é o valor que o locatário deve depositar.
-    const totalIrrf = dados.itens.reduce((soma, item) => soma + item.valorIrrf, 0);
+    const totalIrrf = dados.itens.reduce((soma, item) => soma + (item.valorIrrf ?? 0), 0);
     if (totalIrrf > 0) {
         linhaResumo('I.R.P.F. a reter no repasse (informativo):', totalIrrf.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
     }

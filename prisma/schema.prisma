@@ -43,6 +43,12 @@ enum status_contrato_enum {
   CANCELADO
 }
 
+enum periodicidade_reajuste_enum {
+  MENSAL
+  SEMESTRAL
+  ANUAL
+}
+
 enum tipo_despesa_enum {
   ALUGUEL
   CONDOMINIO
@@ -63,6 +69,11 @@ enum indice_reajuste_enum {
   IPCA
   INCC
   OUTRO
+}
+
+enum tipo_pessoa_irrf_enum {
+  FISICA
+  JURIDICA
 }
 
 // ---------------------------------------------------------
@@ -135,6 +146,10 @@ model contratolocacao {
   dataInicio           DateTime             @db.Date
   dataFim              DateTime?            @db.Date
   dataReajuste         DateTime?            @db.Date
+  // Só mês/ano importam de verdade (ver FormularioContrato.jsx — <input type="month">) — o dia
+  // gravado é sempre 1º. Decide de quantos em quantos meses aplicarReajuste() avança a próxima
+  // dataReajuste (ver ContratosService): MENSAL=1, SEMESTRAL=6, ANUAL=12.
+  periodicidade        periodicidade_reajuste_enum @default(ANUAL)
   valorAluguel         Decimal              @db.Decimal(10, 2)
   status               status_contrato_enum @default(ATIVO)
   contratoDigitalizado Bytes?
@@ -222,7 +237,9 @@ model memoriacalculoitem {
   // IRRF deste locador sobre a sua parte do aluguel (calculado com a tabela vigente na competência).
   // É informativo/para auditoria e para o futuro recibo de repasse ao locador — NÃO é subtraído de
   // valorAPagar, porque a retenção só ocorre no repasse, não na cobrança ao locatário.
-  valorIrrf              Decimal        @db.Decimal(10, 2)
+  // NULL (distinto de 0, que significa "calculado, isento") quando não havia tabela de IR vigente
+  // para essa competência/tipo de pessoa — a geração não é bloqueada por isso (ver MemoriaCalculoService).
+  valorIrrf              Decimal?       @db.Decimal(10, 2)
   // Valor BRUTO devido pelo locatário referente a este locador: valorAluguel + valorReembolsos − valorDescontos.
   valorAPagar            Decimal        @db.Decimal(10, 2)
   // Lista curta {idDespesa?, tipo, descricao, valor, aplicacao} das despesas extras atribuídas a este
@@ -260,19 +277,26 @@ model tabelairrf {
   // Cada registro é uma VERSÃO da tabela progressiva do IRRF. Só o início da vigência é gravado:
   // o fim é sempre "início da próxima versão - 1 dia", o que impede sobreposição ou lacuna entre versões.
   // Nenhum valor fiscal fica no código: quem cadastra as versões é o ADMIN, pela tela de gerenciamento.
-  id                    Int         @id @default(autoincrement())
-  vigenciaInicio        DateTime    @unique(map: "uq_tabelairrf_vigenciaInicio") @db.Date
-  descricao             String?     @db.VarChar(255)
-  deducaoDependente     Decimal     @db.Decimal(10, 2)
+  id                    Int                   @id @default(autoincrement())
+  vigenciaInicio        DateTime              @db.Date
+  // PF e PJ são tabelas independentes (vigências e faixas próprias) — por isso a vigência é única
+  // por tipo de pessoa, não mais globalmente. Hoje só existem valores de referência para PF; uma
+  // tabela PJ cadastrada aqui já é reconhecida normalmente pelo cálculo, mas a fórmula de cálculo
+  // de IR de PJ ainda não foi implementada (ver IrrfService.calcular) — só a estrutura está pronta.
+  tipoPessoa            tipo_pessoa_irrf_enum @default(FISICA)
+  descricao             String?               @db.VarChar(255)
+  deducaoDependente     Decimal               @db.Decimal(10, 2)
   // Redutor opcional (isenção até um teto e redução gradual acima dele). Os quatro campos são
   // preenchidos juntos ou ficam todos nulos, quando o cálculo usa só as faixas + dependentes.
-  redutorLimiteIsencao  Decimal?    @db.Decimal(10, 2)
-  redutorLimiteSuperior Decimal?    @db.Decimal(10, 2)
-  redutorConstante      Decimal?    @db.Decimal(10, 2)
-  redutorCoeficiente    Decimal?    @db.Decimal(10, 6)
-  criadoEm              DateTime    @default(now()) @db.DateTime(0)
-  atualizadoEm          DateTime    @default(now()) @updatedAt @db.DateTime(0)
+  redutorLimiteIsencao  Decimal?              @db.Decimal(10, 2)
+  redutorLimiteSuperior Decimal?              @db.Decimal(10, 2)
+  redutorConstante      Decimal?              @db.Decimal(10, 2)
+  redutorCoeficiente    Decimal?              @db.Decimal(10, 6)
+  criadoEm              DateTime              @default(now()) @db.DateTime(0)
+  atualizadoEm          DateTime              @default(now()) @updatedAt @db.DateTime(0)
   faixairrf             faixairrf[]
+
+  @@unique([tipoPessoa, vigenciaInicio], map: "uq_tabelairrf_tipoPessoa_vigenciaInicio")
 }
 
 model faixairrf {

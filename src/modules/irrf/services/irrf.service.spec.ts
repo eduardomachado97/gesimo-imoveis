@@ -1,11 +1,13 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { IrrfService } from './irrf.service';
+import { TipoPessoaIrrf } from '../dto/criar-tabela-irrf.dto';
 
 //Valores FICTÍCIOS, só para exercitar a mecânica de vigência e de cadastro
 const data = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
 
-const tabelaBanco = (id: number, inicio: string, aliquotaFaixa2 = 10) => ({
+const tabelaBanco = (id: number, inicio: string, aliquotaFaixa2 = 10, tipoPessoa: TipoPessoaIrrf = TipoPessoaIrrf.FISICA) => ({
     id,
+    tipoPessoa,
     vigenciaInicio: data(inicio),
     descricao: `Tabela ${id}`,
     deducaoDependente: 100,
@@ -28,9 +30,11 @@ function criarPrismaFalso(tabelas: ReturnType<typeof tabelaBanco>[]) {
     const prisma: any = {
         tabelairrf: {
             findMany: jest.fn(async () => [...tabelas].sort(porInicio)),
-            findUnique: jest.fn(async ({ where }: any) =>
-                tabelas.find((t) => (where.id !== undefined ? t.id === where.id : t.vigenciaInicio.getTime() === where.vigenciaInicio.getTime())) ?? null,
-            ),
+            findUnique: jest.fn(async ({ where }: any) => {
+                if (where.id !== undefined) return tabelas.find((t) => t.id === where.id) ?? null;
+                const { tipoPessoa, vigenciaInicio } = where.tipoPessoa_vigenciaInicio;
+                return tabelas.find((t) => t.tipoPessoa === tipoPessoa && t.vigenciaInicio.getTime() === vigenciaInicio.getTime()) ?? null;
+            }),
             findFirst: jest.fn(async ({ where, orderBy }: any) => {
                 const { lte, gt } = where.vigenciaInicio;
                 const candidatas = tabelas.filter((t) => (lte ? t.vigenciaInicio <= lte : true) && (gt ? t.vigenciaInicio > gt : true));
@@ -49,6 +53,7 @@ function criarPrismaFalso(tabelas: ReturnType<typeof tabelaBanco>[]) {
 }
 
 const dtoValido: any = {
+    tipoPessoa: TipoPessoaIrrf.FISICA,
     vigenciaInicio: data('2027-01-01'),
     descricao: '  Nova tabela  ',
     deducaoDependente: 100,
@@ -68,8 +73,8 @@ describe('IrrfService - vigência', () => {
     });
 
     it('calcula com a tabela vigente na competência, não com a mais recente', async () => {
-        const antiga = await service.calcular({ baseCalculo: 3000, dataCompetencia: data('2025-12-31') });
-        const nova = await service.calcular({ baseCalculo: 3000, dataCompetencia: data('2026-06-15') });
+        const antiga = await service.calcular({ tipoPessoa: TipoPessoaIrrf.FISICA, baseCalculo: 3000, dataCompetencia: data('2025-12-31') });
+        const nova = await service.calcular({ tipoPessoa: TipoPessoaIrrf.FISICA, baseCalculo: 3000, dataCompetencia: data('2026-06-15') });
 
         expect(antiga.idTabela).toBe(1);
         expect(antiga.valorIrrf).toBe(300); //10%
@@ -78,7 +83,7 @@ describe('IrrfService - vigência', () => {
     });
 
     it('no dia do início da vigência já vale a nova versão', async () => {
-        const r = await service.calcular({ baseCalculo: 3000, dataCompetencia: data('2026-01-01') });
+        const r = await service.calcular({ tipoPessoa: TipoPessoaIrrf.FISICA, baseCalculo: 3000, dataCompetencia: data('2026-01-01') });
 
         expect(r.idTabela).toBe(2);
         expect(r.vigenciaInicio).toBe('2026-01-01');
@@ -86,20 +91,20 @@ describe('IrrfService - vigência', () => {
     });
 
     it('recusa o cálculo, com mensagem clara, se não houver tabela na competência (sem cair na mais recente)', async () => {
-        await expect(service.calcular({ baseCalculo: 3000, dataCompetencia: data('2025-04-30') })).rejects.toThrow(NotFoundException);
-        await expect(service.calcular({ baseCalculo: 3000, dataCompetencia: data('2025-04-30') })).rejects.toThrow(
-            'Não há tabela IRRF vigente para a competência 30/04/2025. Cadastre uma tabela em Tabelas IRRF.',
+        await expect(service.calcular({ tipoPessoa: TipoPessoaIrrf.FISICA, baseCalculo: 3000, dataCompetencia: data('2025-04-30') })).rejects.toThrow(NotFoundException);
+        await expect(service.calcular({ tipoPessoa: TipoPessoaIrrf.FISICA, baseCalculo: 3000, dataCompetencia: data('2025-04-30') })).rejects.toThrow(
+            'Não há tabela IR (Pessoa Física) vigente para a competência 30/04/2025. Cadastre uma tabela em Tabela IR.',
         );
     });
 
     it('sem nenhuma tabela cadastrada, também recusa', async () => {
         service = new IrrfService(criarPrismaFalso([]));
 
-        await expect(service.buscarVigente(data('2026-01-01'))).rejects.toThrow(NotFoundException);
+        await expect(service.buscarVigente(TipoPessoaIrrf.FISICA, data('2026-01-01'))).rejects.toThrow(NotFoundException);
     });
 
     it('repassa dependentes ao cálculo e devolve os dados de auditoria', async () => {
-        const r = await service.calcular({ baseCalculo: 3100, dataCompetencia: data('2026-02-01'), numeroDependentes: 1 });
+        const r = await service.calcular({ tipoPessoa: TipoPessoaIrrf.FISICA, baseCalculo: 3100, dataCompetencia: data('2026-02-01'), numeroDependentes: 1 });
 
         expect(r.baseCalculoLiquida).toBe(3000);
         expect(r.faixaAplicada.ordem).toBe(2);
@@ -108,12 +113,12 @@ describe('IrrfService - vigência', () => {
 
     it('recusa rendimento tributável menor que a base de cálculo (400)', async () => {
         await expect(
-            service.calcular({ baseCalculo: 3000, rendimentoTributavel: 2999.99, dataCompetencia: data('2026-02-01') }),
+            service.calcular({ tipoPessoa: TipoPessoaIrrf.FISICA, baseCalculo: 3000, rendimentoTributavel: 2999.99, dataCompetencia: data('2026-02-01') }),
         ).rejects.toThrow(BadRequestException);
     });
 
     it('aceita o rendimento tributável bruto e o devolve no resultado', async () => {
-        const r = await service.calcular({ baseCalculo: 2500, rendimentoTributavel: 3000, dataCompetencia: data('2026-02-01') });
+        const r = await service.calcular({ tipoPessoa: TipoPessoaIrrf.FISICA, baseCalculo: 2500, rendimentoTributavel: 3000, dataCompetencia: data('2026-02-01') });
 
         expect(r.rendimentoTributavel).toBe(3000);
         expect(r.baseCalculo).toBe(2500);
@@ -133,7 +138,7 @@ describe('IrrfService - vigência', () => {
     });
 
     it('buscarVigente devolve a versão da data pedida com faixas ordenadas e valores numéricos', async () => {
-        const r = await service.buscarVigente(data('2025-06-01'), data('2025-06-01'));
+        const r = await service.buscarVigente(TipoPessoaIrrf.FISICA, data('2025-06-01'), data('2025-06-01'));
 
         expect(r).toMatchObject({ id: 1, vigenciaInicio: '2025-05-01', vigenciaFim: '2025-12-31', situacao: 'VIGENTE', editavel: true });
         expect(r.faixas.map((f) => f.ordem)).toEqual([1, 2]);

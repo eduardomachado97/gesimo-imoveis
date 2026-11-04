@@ -114,6 +114,15 @@ export const status_contrato_enum: {
 export type status_contrato_enum = (typeof status_contrato_enum)[keyof typeof status_contrato_enum]
 
 
+export const periodicidade_reajuste_enum: {
+  MENSAL: 'MENSAL',
+  SEMESTRAL: 'SEMESTRAL',
+  ANUAL: 'ANUAL'
+};
+
+export type periodicidade_reajuste_enum = (typeof periodicidade_reajuste_enum)[keyof typeof periodicidade_reajuste_enum]
+
+
 export const tipo_despesa_enum: {
   ALUGUEL: 'ALUGUEL',
   CONDOMINIO: 'CONDOMINIO',
@@ -143,6 +152,14 @@ export const indice_reajuste_enum: {
 };
 
 export type indice_reajuste_enum = (typeof indice_reajuste_enum)[keyof typeof indice_reajuste_enum]
+
+
+export const tipo_pessoa_irrf_enum: {
+  FISICA: 'FISICA',
+  JURIDICA: 'JURIDICA'
+};
+
+export type tipo_pessoa_irrf_enum = (typeof tipo_pessoa_irrf_enum)[keyof typeof tipo_pessoa_irrf_enum]
 
 
 export const tipo_indice_enum: {
@@ -178,6 +195,10 @@ export type status_contrato_enum = $Enums.status_contrato_enum
 
 export const status_contrato_enum: typeof $Enums.status_contrato_enum
 
+export type periodicidade_reajuste_enum = $Enums.periodicidade_reajuste_enum
+
+export const periodicidade_reajuste_enum: typeof $Enums.periodicidade_reajuste_enum
+
 export type tipo_despesa_enum = $Enums.tipo_despesa_enum
 
 export const tipo_despesa_enum: typeof $Enums.tipo_despesa_enum
@@ -189,6 +210,10 @@ export const status_despesa_enum: typeof $Enums.status_despesa_enum
 export type indice_reajuste_enum = $Enums.indice_reajuste_enum
 
 export const indice_reajuste_enum: typeof $Enums.indice_reajuste_enum
+
+export type tipo_pessoa_irrf_enum = $Enums.tipo_pessoa_irrf_enum
+
+export const tipo_pessoa_irrf_enum: typeof $Enums.tipo_pessoa_irrf_enum
 
 export type tipo_indice_enum = $Enums.tipo_indice_enum
 
@@ -5133,6 +5158,7 @@ export namespace Prisma {
     dataInicio: Date | null
     dataFim: Date | null
     dataReajuste: Date | null
+    periodicidade: $Enums.periodicidade_reajuste_enum | null
     valorAluguel: Decimal | null
     status: $Enums.status_contrato_enum | null
     contratoDigitalizado: Bytes | null
@@ -5148,6 +5174,7 @@ export namespace Prisma {
     dataInicio: Date | null
     dataFim: Date | null
     dataReajuste: Date | null
+    periodicidade: $Enums.periodicidade_reajuste_enum | null
     valorAluguel: Decimal | null
     status: $Enums.status_contrato_enum | null
     contratoDigitalizado: Bytes | null
@@ -5163,6 +5190,7 @@ export namespace Prisma {
     dataInicio: number
     dataFim: number
     dataReajuste: number
+    periodicidade: number
     valorAluguel: number
     status: number
     contratoDigitalizado: number
@@ -5198,6 +5226,7 @@ export namespace Prisma {
     dataInicio?: true
     dataFim?: true
     dataReajuste?: true
+    periodicidade?: true
     valorAluguel?: true
     status?: true
     contratoDigitalizado?: true
@@ -5213,6 +5242,7 @@ export namespace Prisma {
     dataInicio?: true
     dataFim?: true
     dataReajuste?: true
+    periodicidade?: true
     valorAluguel?: true
     status?: true
     contratoDigitalizado?: true
@@ -5228,6 +5258,7 @@ export namespace Prisma {
     dataInicio?: true
     dataFim?: true
     dataReajuste?: true
+    periodicidade?: true
     valorAluguel?: true
     status?: true
     contratoDigitalizado?: true
@@ -5330,6 +5361,7 @@ export namespace Prisma {
     dataInicio: Date
     dataFim: Date | null
     dataReajuste: Date | null
+    periodicidade: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal
     status: $Enums.status_contrato_enum
     contratoDigitalizado: Bytes | null
@@ -5364,6 +5396,7 @@ export namespace Prisma {
     dataInicio?: boolean
     dataFim?: boolean
     dataReajuste?: boolean
+    periodicidade?: boolean
     valorAluguel?: boolean
     status?: boolean
     contratoDigitalizado?: boolean
@@ -5386,13 +5419,14 @@ export namespace Prisma {
     dataInicio?: boolean
     dataFim?: boolean
     dataReajuste?: boolean
+    periodicidade?: boolean
     valorAluguel?: boolean
     status?: boolean
     contratoDigitalizado?: boolean
     comissao?: boolean
   }
 
-  export type contratolocacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "idImovel" | "idLocador" | "idLocatario" | "dataInicio" | "dataFim" | "dataReajuste" | "valorAluguel" | "status" | "contratoDigitalizado" | "comissao", ExtArgs["result"]["contratolocacao"]>
+  export type contratolocacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "idImovel" | "idLocador" | "idLocatario" | "dataInicio" | "dataFim" | "dataReajuste" | "periodicidade" | "valorAluguel" | "status" | "contratoDigitalizado" | "comissao", ExtArgs["result"]["contratolocacao"]>
   export type contratolocacaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     imovel?: boolean | imovelDefaultArgs<ExtArgs>
     despesa?: boolean | contratolocacao$despesaArgs<ExtArgs>
@@ -5418,6 +5452,7 @@ export namespace Prisma {
       dataInicio: Date
       dataFim: Date | null
       dataReajuste: Date | null
+      periodicidade: $Enums.periodicidade_reajuste_enum
       valorAluguel: Prisma.Decimal
       status: $Enums.status_contrato_enum
       contratoDigitalizado: Prisma.Bytes | null
@@ -5803,6 +5838,7 @@ export namespace Prisma {
     readonly dataInicio: FieldRef<"contratolocacao", 'DateTime'>
     readonly dataFim: FieldRef<"contratolocacao", 'DateTime'>
     readonly dataReajuste: FieldRef<"contratolocacao", 'DateTime'>
+    readonly periodicidade: FieldRef<"contratolocacao", 'periodicidade_reajuste_enum'>
     readonly valorAluguel: FieldRef<"contratolocacao", 'Decimal'>
     readonly status: FieldRef<"contratolocacao", 'status_contrato_enum'>
     readonly contratoDigitalizado: FieldRef<"contratolocacao", 'Bytes'>
@@ -8728,7 +8764,7 @@ export namespace Prisma {
     valorReembolsos: Decimal
     valorDescontos: Decimal
     baseCalculoIrrf: Decimal
-    valorIrrf: Decimal
+    valorIrrf: Decimal | null
     valorAPagar: Decimal
     detalhesExtras: JsonValue | null
     _count: MemoriacalculoitemCountAggregateOutputType | null
@@ -8808,7 +8844,7 @@ export namespace Prisma {
       valorReembolsos: Prisma.Decimal
       valorDescontos: Prisma.Decimal
       baseCalculoIrrf: Prisma.Decimal
-      valorIrrf: Prisma.Decimal
+      valorIrrf: Prisma.Decimal | null
       valorAPagar: Prisma.Decimal
       detalhesExtras: Prisma.JsonValue | null
     }, ExtArgs["result"]["memoriacalculoitem"]>
@@ -10654,6 +10690,7 @@ export namespace Prisma {
   export type TabelairrfMinAggregateOutputType = {
     id: number | null
     vigenciaInicio: Date | null
+    tipoPessoa: $Enums.tipo_pessoa_irrf_enum | null
     descricao: string | null
     deducaoDependente: Decimal | null
     redutorLimiteIsencao: Decimal | null
@@ -10667,6 +10704,7 @@ export namespace Prisma {
   export type TabelairrfMaxAggregateOutputType = {
     id: number | null
     vigenciaInicio: Date | null
+    tipoPessoa: $Enums.tipo_pessoa_irrf_enum | null
     descricao: string | null
     deducaoDependente: Decimal | null
     redutorLimiteIsencao: Decimal | null
@@ -10680,6 +10718,7 @@ export namespace Prisma {
   export type TabelairrfCountAggregateOutputType = {
     id: number
     vigenciaInicio: number
+    tipoPessoa: number
     descricao: number
     deducaoDependente: number
     redutorLimiteIsencao: number
@@ -10713,6 +10752,7 @@ export namespace Prisma {
   export type TabelairrfMinAggregateInputType = {
     id?: true
     vigenciaInicio?: true
+    tipoPessoa?: true
     descricao?: true
     deducaoDependente?: true
     redutorLimiteIsencao?: true
@@ -10726,6 +10766,7 @@ export namespace Prisma {
   export type TabelairrfMaxAggregateInputType = {
     id?: true
     vigenciaInicio?: true
+    tipoPessoa?: true
     descricao?: true
     deducaoDependente?: true
     redutorLimiteIsencao?: true
@@ -10739,6 +10780,7 @@ export namespace Prisma {
   export type TabelairrfCountAggregateInputType = {
     id?: true
     vigenciaInicio?: true
+    tipoPessoa?: true
     descricao?: true
     deducaoDependente?: true
     redutorLimiteIsencao?: true
@@ -10839,6 +10881,7 @@ export namespace Prisma {
   export type TabelairrfGroupByOutputType = {
     id: number
     vigenciaInicio: Date
+    tipoPessoa: $Enums.tipo_pessoa_irrf_enum
     descricao: string | null
     deducaoDependente: Decimal
     redutorLimiteIsencao: Decimal | null
@@ -10871,6 +10914,7 @@ export namespace Prisma {
   export type tabelairrfSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     vigenciaInicio?: boolean
+    tipoPessoa?: boolean
     descricao?: boolean
     deducaoDependente?: boolean
     redutorLimiteIsencao?: boolean
@@ -10888,6 +10932,7 @@ export namespace Prisma {
   export type tabelairrfSelectScalar = {
     id?: boolean
     vigenciaInicio?: boolean
+    tipoPessoa?: boolean
     descricao?: boolean
     deducaoDependente?: boolean
     redutorLimiteIsencao?: boolean
@@ -10898,7 +10943,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
-  export type tabelairrfOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "vigenciaInicio" | "descricao" | "deducaoDependente" | "redutorLimiteIsencao" | "redutorLimiteSuperior" | "redutorConstante" | "redutorCoeficiente" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["tabelairrf"]>
+  export type tabelairrfOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "vigenciaInicio" | "tipoPessoa" | "descricao" | "deducaoDependente" | "redutorLimiteIsencao" | "redutorLimiteSuperior" | "redutorConstante" | "redutorCoeficiente" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["tabelairrf"]>
   export type tabelairrfInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     faixairrf?: boolean | tabelairrf$faixairrfArgs<ExtArgs>
     _count?: boolean | TabelairrfCountOutputTypeDefaultArgs<ExtArgs>
@@ -10912,6 +10957,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       vigenciaInicio: Date
+      tipoPessoa: $Enums.tipo_pessoa_irrf_enum
       descricao: string | null
       deducaoDependente: Prisma.Decimal
       redutorLimiteIsencao: Prisma.Decimal | null
@@ -11292,6 +11338,7 @@ export namespace Prisma {
   interface tabelairrfFieldRefs {
     readonly id: FieldRef<"tabelairrf", 'Int'>
     readonly vigenciaInicio: FieldRef<"tabelairrf", 'DateTime'>
+    readonly tipoPessoa: FieldRef<"tabelairrf", 'tipo_pessoa_irrf_enum'>
     readonly descricao: FieldRef<"tabelairrf", 'String'>
     readonly deducaoDependente: FieldRef<"tabelairrf", 'Decimal'>
     readonly redutorLimiteIsencao: FieldRef<"tabelairrf", 'Decimal'>
@@ -13712,6 +13759,7 @@ export namespace Prisma {
     dataInicio: 'dataInicio',
     dataFim: 'dataFim',
     dataReajuste: 'dataReajuste',
+    periodicidade: 'periodicidade',
     valorAluguel: 'valorAluguel',
     status: 'status',
     contratoDigitalizado: 'contratoDigitalizado',
@@ -13802,6 +13850,7 @@ export namespace Prisma {
   export const TabelairrfScalarFieldEnum: {
     id: 'id',
     vigenciaInicio: 'vigenciaInicio',
+    tipoPessoa: 'tipoPessoa',
     descricao: 'descricao',
     deducaoDependente: 'deducaoDependente',
     redutorLimiteIsencao: 'redutorLimiteIsencao',
@@ -14016,6 +14065,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'periodicidade_reajuste_enum'
+   */
+  export type Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'periodicidade_reajuste_enum'>
+    
+
+
+  /**
    * Reference to a field of type 'status_contrato_enum'
    */
   export type Enumstatus_contrato_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'status_contrato_enum'>
@@ -14061,6 +14117,13 @@ export namespace Prisma {
    * Reference to a field of type 'status_despesa_enum'
    */
   export type Enumstatus_despesa_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'status_despesa_enum'>
+    
+
+
+  /**
+   * Reference to a field of type 'tipo_pessoa_irrf_enum'
+   */
+  export type Enumtipo_pessoa_irrf_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'tipo_pessoa_irrf_enum'>
     
 
 
@@ -14307,6 +14370,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFilter<"contratolocacao"> | Date | string
     dataFim?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
     dataReajuste?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFilter<"contratolocacao"> | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFilter<"contratolocacao"> | $Enums.status_contrato_enum
     contratoDigitalizado?: BytesNullableFilter<"contratolocacao"> | Bytes | null
@@ -14326,6 +14390,7 @@ export namespace Prisma {
     dataInicio?: SortOrder
     dataFim?: SortOrderInput | SortOrder
     dataReajuste?: SortOrderInput | SortOrder
+    periodicidade?: SortOrder
     valorAluguel?: SortOrder
     status?: SortOrder
     contratoDigitalizado?: SortOrderInput | SortOrder
@@ -14349,6 +14414,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFilter<"contratolocacao"> | Date | string
     dataFim?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
     dataReajuste?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFilter<"contratolocacao"> | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFilter<"contratolocacao"> | $Enums.status_contrato_enum
     contratoDigitalizado?: BytesNullableFilter<"contratolocacao"> | Bytes | null
@@ -14368,6 +14434,7 @@ export namespace Prisma {
     dataInicio?: SortOrder
     dataFim?: SortOrderInput | SortOrder
     dataReajuste?: SortOrderInput | SortOrder
+    periodicidade?: SortOrder
     valorAluguel?: SortOrder
     status?: SortOrder
     contratoDigitalizado?: SortOrderInput | SortOrder
@@ -14391,6 +14458,7 @@ export namespace Prisma {
     dataInicio?: DateTimeWithAggregatesFilter<"contratolocacao"> | Date | string
     dataFim?: DateTimeNullableWithAggregatesFilter<"contratolocacao"> | Date | string | null
     dataReajuste?: DateTimeNullableWithAggregatesFilter<"contratolocacao"> | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumWithAggregatesFilter<"contratolocacao"> | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalWithAggregatesFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumWithAggregatesFilter<"contratolocacao"> | $Enums.status_contrato_enum
     contratoDigitalizado?: BytesNullableWithAggregatesFilter<"contratolocacao"> | Bytes | null
@@ -14629,7 +14697,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
+    valorIrrf?: DecimalNullableFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     detalhesExtras?: JsonNullableFilter<"memoriacalculoitem">
     memoriacalculo?: XOR<MemoriacalculoScalarRelationFilter, memoriacalculoWhereInput>
@@ -14646,7 +14714,7 @@ export namespace Prisma {
     valorReembolsos?: SortOrder
     valorDescontos?: SortOrder
     baseCalculoIrrf?: SortOrder
-    valorIrrf?: SortOrder
+    valorIrrf?: SortOrderInput | SortOrder
     valorAPagar?: SortOrder
     detalhesExtras?: SortOrderInput | SortOrder
     memoriacalculo?: memoriacalculoOrderByWithRelationInput
@@ -14667,7 +14735,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
+    valorIrrf?: DecimalNullableFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     detalhesExtras?: JsonNullableFilter<"memoriacalculoitem">
     memoriacalculo?: XOR<MemoriacalculoScalarRelationFilter, memoriacalculoWhereInput>
@@ -14684,7 +14752,7 @@ export namespace Prisma {
     valorReembolsos?: SortOrder
     valorDescontos?: SortOrder
     baseCalculoIrrf?: SortOrder
-    valorIrrf?: SortOrder
+    valorIrrf?: SortOrderInput | SortOrder
     valorAPagar?: SortOrder
     detalhesExtras?: SortOrderInput | SortOrder
     _count?: memoriacalculoitemCountOrderByAggregateInput
@@ -14708,7 +14776,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalWithAggregatesFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalWithAggregatesFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalWithAggregatesFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalWithAggregatesFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
+    valorIrrf?: DecimalNullableWithAggregatesFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalWithAggregatesFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     detalhesExtras?: JsonNullableWithAggregatesFilter<"memoriacalculoitem">
   }
@@ -14812,6 +14880,7 @@ export namespace Prisma {
     NOT?: tabelairrfWhereInput | tabelairrfWhereInput[]
     id?: IntFilter<"tabelairrf"> | number
     vigenciaInicio?: DateTimeFilter<"tabelairrf"> | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumFilter<"tabelairrf"> | $Enums.tipo_pessoa_irrf_enum
     descricao?: StringNullableFilter<"tabelairrf"> | string | null
     deducaoDependente?: DecimalFilter<"tabelairrf"> | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: DecimalNullableFilter<"tabelairrf"> | Decimal | DecimalJsLike | number | string | null
@@ -14826,6 +14895,7 @@ export namespace Prisma {
   export type tabelairrfOrderByWithRelationInput = {
     id?: SortOrder
     vigenciaInicio?: SortOrder
+    tipoPessoa?: SortOrder
     descricao?: SortOrderInput | SortOrder
     deducaoDependente?: SortOrder
     redutorLimiteIsencao?: SortOrderInput | SortOrder
@@ -14840,10 +14910,12 @@ export namespace Prisma {
 
   export type tabelairrfWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    vigenciaInicio?: Date | string
+    tipoPessoa_vigenciaInicio?: tabelairrfTipoPessoaVigenciaInicioCompoundUniqueInput
     AND?: tabelairrfWhereInput | tabelairrfWhereInput[]
     OR?: tabelairrfWhereInput[]
     NOT?: tabelairrfWhereInput | tabelairrfWhereInput[]
+    vigenciaInicio?: DateTimeFilter<"tabelairrf"> | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumFilter<"tabelairrf"> | $Enums.tipo_pessoa_irrf_enum
     descricao?: StringNullableFilter<"tabelairrf"> | string | null
     deducaoDependente?: DecimalFilter<"tabelairrf"> | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: DecimalNullableFilter<"tabelairrf"> | Decimal | DecimalJsLike | number | string | null
@@ -14853,11 +14925,12 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"tabelairrf"> | Date | string
     atualizadoEm?: DateTimeFilter<"tabelairrf"> | Date | string
     faixairrf?: FaixairrfListRelationFilter
-  }, "id" | "vigenciaInicio">
+  }, "id" | "tipoPessoa_vigenciaInicio">
 
   export type tabelairrfOrderByWithAggregationInput = {
     id?: SortOrder
     vigenciaInicio?: SortOrder
+    tipoPessoa?: SortOrder
     descricao?: SortOrderInput | SortOrder
     deducaoDependente?: SortOrder
     redutorLimiteIsencao?: SortOrderInput | SortOrder
@@ -14879,6 +14952,7 @@ export namespace Prisma {
     NOT?: tabelairrfScalarWhereWithAggregatesInput | tabelairrfScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"tabelairrf"> | number
     vigenciaInicio?: DateTimeWithAggregatesFilter<"tabelairrf"> | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumWithAggregatesFilter<"tabelairrf"> | $Enums.tipo_pessoa_irrf_enum
     descricao?: StringNullableWithAggregatesFilter<"tabelairrf"> | string | null
     deducaoDependente?: DecimalWithAggregatesFilter<"tabelairrf"> | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: DecimalNullableWithAggregatesFilter<"tabelairrf"> | Decimal | DecimalJsLike | number | string | null
@@ -15238,6 +15312,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -15257,6 +15332,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -15274,6 +15350,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -15293,6 +15370,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -15311,6 +15389,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -15325,6 +15404,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -15340,6 +15420,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -15598,7 +15679,7 @@ export namespace Prisma {
     valorReembolsos?: Decimal | DecimalJsLike | number | string
     valorDescontos?: Decimal | DecimalJsLike | number | string
     baseCalculoIrrf: Decimal | DecimalJsLike | number | string
-    valorIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
     valorAPagar: Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
     memoriacalculo: memoriacalculoCreateNestedOneWithoutItensInput
@@ -15615,7 +15696,7 @@ export namespace Prisma {
     valorReembolsos?: Decimal | DecimalJsLike | number | string
     valorDescontos?: Decimal | DecimalJsLike | number | string
     baseCalculoIrrf: Decimal | DecimalJsLike | number | string
-    valorIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
     valorAPagar: Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -15629,7 +15710,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
     memoriacalculo?: memoriacalculoUpdateOneRequiredWithoutItensNestedInput
@@ -15646,7 +15727,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -15662,7 +15743,7 @@ export namespace Prisma {
     valorReembolsos?: Decimal | DecimalJsLike | number | string
     valorDescontos?: Decimal | DecimalJsLike | number | string
     baseCalculoIrrf: Decimal | DecimalJsLike | number | string
-    valorIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
     valorAPagar: Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -15676,7 +15757,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -15692,7 +15773,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -15803,6 +15884,7 @@ export namespace Prisma {
 
   export type tabelairrfCreateInput = {
     vigenciaInicio: Date | string
+    tipoPessoa?: $Enums.tipo_pessoa_irrf_enum
     descricao?: string | null
     deducaoDependente: Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: Decimal | DecimalJsLike | number | string | null
@@ -15817,6 +15899,7 @@ export namespace Prisma {
   export type tabelairrfUncheckedCreateInput = {
     id?: number
     vigenciaInicio: Date | string
+    tipoPessoa?: $Enums.tipo_pessoa_irrf_enum
     descricao?: string | null
     deducaoDependente: Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: Decimal | DecimalJsLike | number | string | null
@@ -15830,6 +15913,7 @@ export namespace Prisma {
 
   export type tabelairrfUpdateInput = {
     vigenciaInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumFieldUpdateOperationsInput | $Enums.tipo_pessoa_irrf_enum
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
     deducaoDependente?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -15844,6 +15928,7 @@ export namespace Prisma {
   export type tabelairrfUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     vigenciaInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumFieldUpdateOperationsInput | $Enums.tipo_pessoa_irrf_enum
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
     deducaoDependente?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -15858,6 +15943,7 @@ export namespace Prisma {
   export type tabelairrfCreateManyInput = {
     id?: number
     vigenciaInicio: Date | string
+    tipoPessoa?: $Enums.tipo_pessoa_irrf_enum
     descricao?: string | null
     deducaoDependente: Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: Decimal | DecimalJsLike | number | string | null
@@ -15870,6 +15956,7 @@ export namespace Prisma {
 
   export type tabelairrfUpdateManyMutationInput = {
     vigenciaInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumFieldUpdateOperationsInput | $Enums.tipo_pessoa_irrf_enum
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
     deducaoDependente?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -15883,6 +15970,7 @@ export namespace Prisma {
   export type tabelairrfUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     vigenciaInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumFieldUpdateOperationsInput | $Enums.tipo_pessoa_irrf_enum
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
     deducaoDependente?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -16446,6 +16534,13 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type Enumperiodicidade_reajuste_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.periodicidade_reajuste_enum | Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.periodicidade_reajuste_enum[]
+    notIn?: $Enums.periodicidade_reajuste_enum[]
+    not?: NestedEnumperiodicidade_reajuste_enumFilter<$PrismaModel> | $Enums.periodicidade_reajuste_enum
+  }
+
   export type Enumstatus_contrato_enumFilter<$PrismaModel = never> = {
     equals?: $Enums.status_contrato_enum | Enumstatus_contrato_enumFieldRefInput<$PrismaModel>
     in?: $Enums.status_contrato_enum[]
@@ -16495,6 +16590,7 @@ export namespace Prisma {
     dataInicio?: SortOrder
     dataFim?: SortOrder
     dataReajuste?: SortOrder
+    periodicidade?: SortOrder
     valorAluguel?: SortOrder
     status?: SortOrder
     contratoDigitalizado?: SortOrder
@@ -16519,6 +16615,7 @@ export namespace Prisma {
     dataInicio?: SortOrder
     dataFim?: SortOrder
     dataReajuste?: SortOrder
+    periodicidade?: SortOrder
     valorAluguel?: SortOrder
     status?: SortOrder
     contratoDigitalizado?: SortOrder
@@ -16534,6 +16631,7 @@ export namespace Prisma {
     dataInicio?: SortOrder
     dataFim?: SortOrder
     dataReajuste?: SortOrder
+    periodicidade?: SortOrder
     valorAluguel?: SortOrder
     status?: SortOrder
     contratoDigitalizado?: SortOrder
@@ -16561,6 +16659,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type Enumperiodicidade_reajuste_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.periodicidade_reajuste_enum | Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.periodicidade_reajuste_enum[]
+    notIn?: $Enums.periodicidade_reajuste_enum[]
+    not?: NestedEnumperiodicidade_reajuste_enumWithAggregatesFilter<$PrismaModel> | $Enums.periodicidade_reajuste_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumperiodicidade_reajuste_enumFilter<$PrismaModel>
+    _max?: NestedEnumperiodicidade_reajuste_enumFilter<$PrismaModel>
   }
 
   export type Enumstatus_contrato_enumWithAggregatesFilter<$PrismaModel = never> = {
@@ -17081,6 +17189,13 @@ export namespace Prisma {
     _max?: NestedEnumstatus_despesa_enumFilter<$PrismaModel>
   }
 
+  export type Enumtipo_pessoa_irrf_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.tipo_pessoa_irrf_enum | Enumtipo_pessoa_irrf_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.tipo_pessoa_irrf_enum[]
+    notIn?: $Enums.tipo_pessoa_irrf_enum[]
+    not?: NestedEnumtipo_pessoa_irrf_enumFilter<$PrismaModel> | $Enums.tipo_pessoa_irrf_enum
+  }
+
   export type FaixairrfListRelationFilter = {
     every?: faixairrfWhereInput
     some?: faixairrfWhereInput
@@ -17097,9 +17212,15 @@ export namespace Prisma {
     search: string
   }
 
+  export type tabelairrfTipoPessoaVigenciaInicioCompoundUniqueInput = {
+    tipoPessoa: $Enums.tipo_pessoa_irrf_enum
+    vigenciaInicio: Date | string
+  }
+
   export type tabelairrfCountOrderByAggregateInput = {
     id?: SortOrder
     vigenciaInicio?: SortOrder
+    tipoPessoa?: SortOrder
     descricao?: SortOrder
     deducaoDependente?: SortOrder
     redutorLimiteIsencao?: SortOrder
@@ -17122,6 +17243,7 @@ export namespace Prisma {
   export type tabelairrfMaxOrderByAggregateInput = {
     id?: SortOrder
     vigenciaInicio?: SortOrder
+    tipoPessoa?: SortOrder
     descricao?: SortOrder
     deducaoDependente?: SortOrder
     redutorLimiteIsencao?: SortOrder
@@ -17135,6 +17257,7 @@ export namespace Prisma {
   export type tabelairrfMinOrderByAggregateInput = {
     id?: SortOrder
     vigenciaInicio?: SortOrder
+    tipoPessoa?: SortOrder
     descricao?: SortOrder
     deducaoDependente?: SortOrder
     redutorLimiteIsencao?: SortOrder
@@ -17152,6 +17275,16 @@ export namespace Prisma {
     redutorLimiteSuperior?: SortOrder
     redutorConstante?: SortOrder
     redutorCoeficiente?: SortOrder
+  }
+
+  export type Enumtipo_pessoa_irrf_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.tipo_pessoa_irrf_enum | Enumtipo_pessoa_irrf_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.tipo_pessoa_irrf_enum[]
+    notIn?: $Enums.tipo_pessoa_irrf_enum[]
+    not?: NestedEnumtipo_pessoa_irrf_enumWithAggregatesFilter<$PrismaModel> | $Enums.tipo_pessoa_irrf_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumtipo_pessoa_irrf_enumFilter<$PrismaModel>
+    _max?: NestedEnumtipo_pessoa_irrf_enumFilter<$PrismaModel>
   }
 
   export type TabelairrfScalarRelationFilter = {
@@ -17589,6 +17722,10 @@ export namespace Prisma {
     set?: Date | string | null
   }
 
+  export type Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput = {
+    set?: $Enums.periodicidade_reajuste_enum
+  }
+
   export type Enumstatus_contrato_enumFieldUpdateOperationsInput = {
     set?: $Enums.status_contrato_enum
   }
@@ -17845,6 +17982,10 @@ export namespace Prisma {
     connectOrCreate?: faixairrfCreateOrConnectWithoutTabelairrfInput | faixairrfCreateOrConnectWithoutTabelairrfInput[]
     createMany?: faixairrfCreateManyTabelairrfInputEnvelope
     connect?: faixairrfWhereUniqueInput | faixairrfWhereUniqueInput[]
+  }
+
+  export type Enumtipo_pessoa_irrf_enumFieldUpdateOperationsInput = {
+    set?: $Enums.tipo_pessoa_irrf_enum
   }
 
   export type faixairrfUpdateManyWithoutTabelairrfNestedInput = {
@@ -18153,6 +18294,13 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type NestedEnumperiodicidade_reajuste_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.periodicidade_reajuste_enum | Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.periodicidade_reajuste_enum[]
+    notIn?: $Enums.periodicidade_reajuste_enum[]
+    not?: NestedEnumperiodicidade_reajuste_enumFilter<$PrismaModel> | $Enums.periodicidade_reajuste_enum
+  }
+
   export type NestedEnumstatus_contrato_enumFilter<$PrismaModel = never> = {
     equals?: $Enums.status_contrato_enum | Enumstatus_contrato_enumFieldRefInput<$PrismaModel>
     in?: $Enums.status_contrato_enum[]
@@ -18179,6 +18327,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumperiodicidade_reajuste_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.periodicidade_reajuste_enum | Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.periodicidade_reajuste_enum[]
+    notIn?: $Enums.periodicidade_reajuste_enum[]
+    not?: NestedEnumperiodicidade_reajuste_enumWithAggregatesFilter<$PrismaModel> | $Enums.periodicidade_reajuste_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumperiodicidade_reajuste_enumFilter<$PrismaModel>
+    _max?: NestedEnumperiodicidade_reajuste_enumFilter<$PrismaModel>
   }
 
   export type NestedEnumstatus_contrato_enumWithAggregatesFilter<$PrismaModel = never> = {
@@ -18346,6 +18504,23 @@ export namespace Prisma {
     _max?: NestedEnumstatus_despesa_enumFilter<$PrismaModel>
   }
 
+  export type NestedEnumtipo_pessoa_irrf_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.tipo_pessoa_irrf_enum | Enumtipo_pessoa_irrf_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.tipo_pessoa_irrf_enum[]
+    notIn?: $Enums.tipo_pessoa_irrf_enum[]
+    not?: NestedEnumtipo_pessoa_irrf_enumFilter<$PrismaModel> | $Enums.tipo_pessoa_irrf_enum
+  }
+
+  export type NestedEnumtipo_pessoa_irrf_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.tipo_pessoa_irrf_enum | Enumtipo_pessoa_irrf_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.tipo_pessoa_irrf_enum[]
+    notIn?: $Enums.tipo_pessoa_irrf_enum[]
+    not?: NestedEnumtipo_pessoa_irrf_enumWithAggregatesFilter<$PrismaModel> | $Enums.tipo_pessoa_irrf_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumtipo_pessoa_irrf_enumFilter<$PrismaModel>
+    _max?: NestedEnumtipo_pessoa_irrf_enumFilter<$PrismaModel>
+  }
+
   export type NestedEnumtipo_indice_enumFilter<$PrismaModel = never> = {
     equals?: $Enums.tipo_indice_enum | Enumtipo_indice_enumFieldRefInput<$PrismaModel>
     in?: $Enums.tipo_indice_enum[]
@@ -18480,6 +18655,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -18497,6 +18673,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -18650,6 +18827,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFilter<"contratolocacao"> | Date | string
     dataFim?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
     dataReajuste?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFilter<"contratolocacao"> | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFilter<"contratolocacao"> | $Enums.status_contrato_enum
     contratoDigitalizado?: BytesNullableFilter<"contratolocacao"> | Bytes | null
@@ -19078,6 +19256,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -19096,6 +19275,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -19128,6 +19308,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -19146,6 +19327,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -19162,6 +19344,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -19180,6 +19363,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -19234,7 +19418,7 @@ export namespace Prisma {
     valorReembolsos?: Decimal | DecimalJsLike | number | string
     valorDescontos?: Decimal | DecimalJsLike | number | string
     baseCalculoIrrf: Decimal | DecimalJsLike | number | string
-    valorIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
     valorAPagar: Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -19249,7 +19433,7 @@ export namespace Prisma {
     valorReembolsos?: Decimal | DecimalJsLike | number | string
     valorDescontos?: Decimal | DecimalJsLike | number | string
     baseCalculoIrrf: Decimal | DecimalJsLike | number | string
-    valorIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
     valorAPagar: Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -19283,6 +19467,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -19301,6 +19486,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -19377,7 +19563,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
+    valorIrrf?: DecimalNullableFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFilter<"memoriacalculoitem"> | Decimal | DecimalJsLike | number | string
     detalhesExtras?: JsonNullableFilter<"memoriacalculoitem">
   }
@@ -19496,6 +19682,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -19514,6 +19701,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -19546,6 +19734,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -19564,6 +19753,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -19630,6 +19820,7 @@ export namespace Prisma {
 
   export type tabelairrfCreateWithoutFaixairrfInput = {
     vigenciaInicio: Date | string
+    tipoPessoa?: $Enums.tipo_pessoa_irrf_enum
     descricao?: string | null
     deducaoDependente: Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: Decimal | DecimalJsLike | number | string | null
@@ -19643,6 +19834,7 @@ export namespace Prisma {
   export type tabelairrfUncheckedCreateWithoutFaixairrfInput = {
     id?: number
     vigenciaInicio: Date | string
+    tipoPessoa?: $Enums.tipo_pessoa_irrf_enum
     descricao?: string | null
     deducaoDependente: Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: Decimal | DecimalJsLike | number | string | null
@@ -19671,6 +19863,7 @@ export namespace Prisma {
 
   export type tabelairrfUpdateWithoutFaixairrfInput = {
     vigenciaInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumFieldUpdateOperationsInput | $Enums.tipo_pessoa_irrf_enum
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
     deducaoDependente?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19684,6 +19877,7 @@ export namespace Prisma {
   export type tabelairrfUncheckedUpdateWithoutFaixairrfInput = {
     id?: IntFieldUpdateOperationsInput | number
     vigenciaInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    tipoPessoa?: Enumtipo_pessoa_irrf_enumFieldUpdateOperationsInput | $Enums.tipo_pessoa_irrf_enum
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
     deducaoDependente?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     redutorLimiteIsencao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19751,6 +19945,7 @@ export namespace Prisma {
     dataInicio: Date | string
     dataFim?: Date | string | null
     dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
@@ -19793,6 +19988,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -19810,6 +20006,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -19827,6 +20024,7 @@ export namespace Prisma {
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -20116,7 +20314,7 @@ export namespace Prisma {
     valorReembolsos?: Decimal | DecimalJsLike | number | string
     valorDescontos?: Decimal | DecimalJsLike | number | string
     baseCalculoIrrf: Decimal | DecimalJsLike | number | string
-    valorIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
     valorAPagar: Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -20130,7 +20328,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -20145,7 +20343,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
@@ -20160,7 +20358,7 @@ export namespace Prisma {
     valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    valorIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }

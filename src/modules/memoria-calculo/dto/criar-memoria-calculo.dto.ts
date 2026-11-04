@@ -20,6 +20,7 @@ import {
 } from 'class-validator';
 import { tipo_despesa_enum } from '../../../generated/prisma';
 import { IndiceReajuste } from '../../contratos/dto/aplicar-reajuste.dto';
+import { TipoPessoaIrrf } from '../../irrf/dto/criar-tabela-irrf.dto';
 
 //O front já resolve nome/documento do locador (mesma chamada que a tela do imóvel já faz hoje);
 //aqui só validamos e usamos como texto de exibição — o percentual de participação, fonte de verdade
@@ -40,6 +41,11 @@ export class ProprietarioMemoriaDto {
     @IsString()
     @MaxLength(20)
     documento?: string;
+
+    @ApiPropertyOptional({enum: TipoPessoaIrrf, example: 'FISICA', description: 'Tipo de pessoa do locador — decide qual tabela de IR (PF/PJ) é usada no cálculo do IRRF (padrão FISICA). Sem tabela PJ cadastrada ainda, um locador PJ simplesmente fica sem o cálculo de IRRF (ver "tabelaIrAusente" na resposta), sem bloquear a geração.'})
+    @IsOptional()
+    @IsEnum(TipoPessoaIrrf)
+    tipoPessoa?: TipoPessoaIrrf;
 
     @ApiPropertyOptional({example: 0, description: 'Número de dependentes deste locador para fins de IRRF (padrão 0)'})
     @IsOptional()

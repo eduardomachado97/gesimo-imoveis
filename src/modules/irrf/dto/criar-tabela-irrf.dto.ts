@@ -5,6 +5,8 @@ import {
     ArrayMinSize,
     IsArray,
     IsDate,
+    IsEnum,
+    IsNotEmpty,
     IsNumber,
     IsOptional,
     IsString,
@@ -13,6 +15,11 @@ import {
     Min,
     ValidateNested,
 } from 'class-validator';
+
+export enum TipoPessoaIrrf {
+    FISICA = 'FISICA',
+    JURIDICA = 'JURIDICA',
+}
 
 export class FaixaIrrfDto {
     @ApiPropertyOptional({example: 2428.8, nullable: true, description: 'Limite superior da faixa (inclusivo). Deixe vazio na última faixa, que não tem teto. O limite inferior é calculado automaticamente.'})
@@ -56,6 +63,11 @@ export class RedutorIrrfDto {
 }
 
 export class CriarTabelaIrrfDto {
+    @ApiProperty({enum: TipoPessoaIrrf, example: 'FISICA', description: 'Se esta versão é da tabela de Pessoa Física ou Pessoa Jurídica. Cada tipo tem sua própria linha do tempo de vigências, independente.'})
+    @IsEnum(TipoPessoaIrrf)
+    @IsNotEmpty()
+    tipoPessoa: TipoPessoaIrrf;
+
     @ApiProperty({example: '2025-05-01', description: 'Data a partir da qual esta versão da tabela vale. Vale até o dia anterior ao início da próxima versão.'})
     @Type(() => Date)
     @IsDate()

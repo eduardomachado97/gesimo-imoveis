@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { MemoriaCalculoService } from './memoria-calculo.service';
 
 //Simula uma linha já persistida (o que Prisma devolveria de verdade), para os testes de idempotência/regerar
@@ -95,6 +95,7 @@ describe('MemoriaCalculoService', () => {
         const resultado = await service.gerar(dtoBase, 42);
 
         expect(irrfService.calcular).toHaveBeenNthCalledWith(1, {
+            tipoPessoa: 'FISICA',
             baseCalculo: 6000, // 60% de 10000
             dataCompetencia: new Date(Date.UTC(2026, 6, 1)),
             numeroDependentes: 0,
@@ -105,6 +106,25 @@ describe('MemoriaCalculoService', () => {
         expect(resultado.itens[1]).toMatchObject({ idLocador: '20', valorAluguel: 4000, valorIrrf: 0, valorAPagar: 4000 });
         expect(resultado.totalAPagar).toBe(10000);
         expect(resultado.geradoPorUsuarioId).toBe(42);
+    });
+
+    it('não bloqueia a geração quando não há tabela de IR vigente: valorIrrf fica null (≠ 0) e tabelaIrAusente vira true', async () => {
+        irrfService.calcular.mockRejectedValue(new NotFoundException('sem tabela'));
+
+        const resultado = await service.gerar(dtoBase, 42);
+
+        expect(resultado.itens[0].valorIrrf).toBeNull();
+        expect(resultado.itens[1].valorIrrf).toBeNull();
+        expect(resultado.tabelaIrAusente).toBe(true);
+        // O valor cobrado do locatário não é afetado pela ausência de tabela de IR
+        expect(resultado.itens[0].valorAPagar).toBe(6000);
+        expect(resultado.totalAPagar).toBe(10000);
+    });
+
+    it('propaga qualquer erro de cálculo de IR que não seja "tabela ausente"', async () => {
+        irrfService.calcular.mockRejectedValue(new BadRequestException('rendimento inválido'));
+
+        await expect(service.gerar(dtoBase, 42)).rejects.toThrow(BadRequestException);
     });
 
     it('devolve a memória já existente sem recalcular quando regerar não é true', async () => {
