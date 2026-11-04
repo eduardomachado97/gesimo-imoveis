@@ -1,8 +1,11 @@
 // Aqui eu configurei a geração do client para uma pasta customizada dentro de src,
 // garantindo compatibilidade com o Docker do projeto e seguindo o padrão do microsserviço Locador.
 generator client {
-  provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
+  provider      = "prisma-client-js"
+  output        = "../src/generated/prisma"
+  // "native" garante o engine da máquina que rodou o generate; "windows" garante o alvo do spike de
+  // executável standalone mesmo que o generate seja rodado numa máquina diferente (ex. CI/outro SO).
+  binaryTargets = ["native", "windows"]
 }
 
 // Defini o MySQL como provider e puxei a variável de ambiente segura.
