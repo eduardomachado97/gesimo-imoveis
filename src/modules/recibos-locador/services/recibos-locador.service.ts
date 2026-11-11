@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
+import { mesDeCompetencia } from '../../despesas/utils/competencia-despesa';
 import { calcularRepasse } from '../calculo/calcular-repasse';
 import { gerarPdfReciboAluguelLocador, DadosPdfReciboLocador } from '../pdf/gerar-pdf';
 
@@ -81,7 +82,7 @@ export class RecibosLocadorService {
         const anoMesAlvo = competencia.toISOString().slice(0, 7);
         const despesas = await this.despesasService.listarDespesas(Number(contratoAtivo.id));
         const despesaAluguel = despesas.find(
-            (d: any) => d.tipo === 'ALUGUEL' && new Date(d.dataVencimento).toISOString().slice(0, 7) === anoMesAlvo,
+            (d: any) => d.tipo === 'ALUGUEL' && mesDeCompetencia(d) === anoMesAlvo,
         );
 
         const repasse = calcularRepasse({

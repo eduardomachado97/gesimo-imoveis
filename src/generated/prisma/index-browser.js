@@ -223,6 +223,7 @@ exports.Prisma.DespesaScalarFieldEnum = {
   valor: 'valor',
   tipo: 'tipo',
   dataVencimento: 'dataVencimento',
+  competencia: 'competencia',
   dataPagamento: 'dataPagamento',
   status: 'status',
   comprovantePagamento: 'comprovantePagamento',

@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
+import { mesDeCompetencia } from '../../despesas/utils/competencia-despesa';
 import { calcularQuitacao } from '../calculo/calcular-quitacao';
 import { gerarPdfReciboAluguelLocatario, DadosPdfReciboLocatario } from '../pdf/gerar-pdf';
 
@@ -10,11 +11,18 @@ export interface PessoaExibicao {
     documento?: string | null;
 }
 
+//Locador exibido no recibo precisa do idLocador para ser casado com o percentual de posse real
+//(este sim, vindo do banco — ver montarRecibo) — nome/documento continuam vindo do FRONT, só para exibição.
+export interface LocadorExibicao extends PessoaExibicao {
+    idLocador: number;
+}
+
 //Dados de exibição que o FRONT já resolve (nome/documento do locatário vêm de
-//api-microservico-locatario) — mesma decisão já tomada no recibo do locador: o backend só confia
-//nesse campo para exibição/impressão, nunca para decidir valores.
+//api-microservico-locatario, dos locadores vêm de api-locador) — mesma decisão já tomada no recibo do
+//locador: o backend só confia nesses campos para exibição/impressão, nunca para decidir valores.
 export interface DadosExibicaoReciboLocatario {
     locatario: PessoaExibicao;
+    locadores?: LocadorExibicao[];
 }
 
 //Recibo de Aluguel endereçado ao LOCATÁRIO — comprova que ele quitou o aluguel do mês com a
@@ -46,7 +54,7 @@ export class RecibosLocatarioService {
         const anoMesAlvo = competencia.toISOString().slice(0, 7);
         const despesas = await this.despesasService.listarDespesas(Number(contratoAtivo.id));
         const despesaAluguel = despesas.find(
-            (d: any) => d.tipo === 'ALUGUEL' && new Date(d.dataVencimento).toISOString().slice(0, 7) === anoMesAlvo,
+            (d: any) => d.tipo === 'ALUGUEL' && mesDeCompetencia(d) === anoMesAlvo,
         );
 
         //Diferente do recibo do locador: o locatário deve o valor CHEIO do aluguel, nunca uma fatia —
@@ -58,6 +66,13 @@ export class RecibosLocatarioService {
 
         const dataPagamento = despesaAluguel?.dataPagamento ? new Date(despesaAluguel.dataPagamento).toISOString().slice(0, 10) : null;
 
+        //Proprietário(s) reais do imóvel (idLocador + percentual, vindos do banco) — o nome/documento
+        //de cada um só chega depois, via "exibicao.locadores" (gerarPdf), resolvido pelo FRONT.
+        const proprietarios = (imovel.propriedadeimovel ?? []).map((p: any) => ({
+            idLocador: Number(p.idLocador),
+            percentualParticipacao: Number(p.percentualParticipacao),
+        }));
+
         return {
             idImovel,
             idLocatario,
@@ -68,11 +83,24 @@ export class RecibosLocatarioService {
             contrato: { id: contratoAtivo.id },
             quitacao,
             dataPagamento,
+            proprietarios,
         };
     }
 
     async gerarPdf(idImovel: number, idLocatario: number, competencia: Date, exibicao: DadosExibicaoReciboLocatario): Promise<{ buffer: Buffer; nomeArquivo: string }> {
         const recibo = await this.montarRecibo(idImovel, idLocatario, competencia);
+
+        //Casa cada proprietário real (idLocador + percentual) com o nome/documento resolvido pelo
+        //front; um locador sem exibição correspondente ainda aparece no recibo (identificado por ID) —
+        //nunca omite um proprietário por falta desse dado cosmético.
+        const locadoresPdf = recibo.proprietarios.map((proprietario) => {
+            const exibicaoLocador = exibicao.locadores?.find((l) => l.idLocador === proprietario.idLocador);
+            return {
+                nome: exibicaoLocador?.nome || `Locador #${proprietario.idLocador}`,
+                documento: exibicaoLocador?.documento ?? null,
+                percentualParticipacao: proprietario.percentualParticipacao,
+            };
+        });
 
         const dadosPdf: DadosPdfReciboLocatario = {
             idImovel,
@@ -82,6 +110,7 @@ export class RecibosLocatarioService {
             imovel: recibo.imovel,
             quitacao: recibo.quitacao,
             dataPagamento: recibo.dataPagamento,
+            locadores: locadoresPdf,
         };
 
         const buffer = await gerarPdfReciboAluguelLocatario(dadosPdf);

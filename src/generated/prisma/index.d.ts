@@ -9631,6 +9631,7 @@ export namespace Prisma {
     valor: Decimal | null
     tipo: $Enums.tipo_despesa_enum | null
     dataVencimento: Date | null
+    competencia: Date | null
     dataPagamento: Date | null
     status: $Enums.status_despesa_enum | null
     comprovantePagamento: Bytes | null
@@ -9646,6 +9647,7 @@ export namespace Prisma {
     valor: Decimal | null
     tipo: $Enums.tipo_despesa_enum | null
     dataVencimento: Date | null
+    competencia: Date | null
     dataPagamento: Date | null
     status: $Enums.status_despesa_enum | null
     comprovantePagamento: Bytes | null
@@ -9661,6 +9663,7 @@ export namespace Prisma {
     valor: number
     tipo: number
     dataVencimento: number
+    competencia: number
     dataPagamento: number
     status: number
     comprovantePagamento: number
@@ -9694,6 +9697,7 @@ export namespace Prisma {
     valor?: true
     tipo?: true
     dataVencimento?: true
+    competencia?: true
     dataPagamento?: true
     status?: true
     comprovantePagamento?: true
@@ -9709,6 +9713,7 @@ export namespace Prisma {
     valor?: true
     tipo?: true
     dataVencimento?: true
+    competencia?: true
     dataPagamento?: true
     status?: true
     comprovantePagamento?: true
@@ -9724,6 +9729,7 @@ export namespace Prisma {
     valor?: true
     tipo?: true
     dataVencimento?: true
+    competencia?: true
     dataPagamento?: true
     status?: true
     comprovantePagamento?: true
@@ -9826,6 +9832,7 @@ export namespace Prisma {
     valor: Decimal
     tipo: $Enums.tipo_despesa_enum
     dataVencimento: Date
+    competencia: Date | null
     dataPagamento: Date | null
     status: $Enums.status_despesa_enum
     comprovantePagamento: Bytes | null
@@ -9860,6 +9867,7 @@ export namespace Prisma {
     valor?: boolean
     tipo?: boolean
     dataVencimento?: boolean
+    competencia?: boolean
     dataPagamento?: boolean
     status?: boolean
     comprovantePagamento?: boolean
@@ -9878,6 +9886,7 @@ export namespace Prisma {
     valor?: boolean
     tipo?: boolean
     dataVencimento?: boolean
+    competencia?: boolean
     dataPagamento?: boolean
     status?: boolean
     comprovantePagamento?: boolean
@@ -9886,7 +9895,7 @@ export namespace Prisma {
     totalParcelas?: boolean
   }
 
-  export type despesaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContratoLocacao" | "descricao" | "valor" | "tipo" | "dataVencimento" | "dataPagamento" | "status" | "comprovantePagamento" | "grupoParcelamento" | "numeroParcela" | "totalParcelas", ExtArgs["result"]["despesa"]>
+  export type despesaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContratoLocacao" | "descricao" | "valor" | "tipo" | "dataVencimento" | "competencia" | "dataPagamento" | "status" | "comprovantePagamento" | "grupoParcelamento" | "numeroParcela" | "totalParcelas", ExtArgs["result"]["despesa"]>
   export type despesaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
   }
@@ -9903,6 +9912,7 @@ export namespace Prisma {
       valor: Prisma.Decimal
       tipo: $Enums.tipo_despesa_enum
       dataVencimento: Date
+      competencia: Date | null
       dataPagamento: Date | null
       status: $Enums.status_despesa_enum
       comprovantePagamento: Prisma.Bytes | null
@@ -10285,6 +10295,7 @@ export namespace Prisma {
     readonly valor: FieldRef<"despesa", 'Decimal'>
     readonly tipo: FieldRef<"despesa", 'tipo_despesa_enum'>
     readonly dataVencimento: FieldRef<"despesa", 'DateTime'>
+    readonly competencia: FieldRef<"despesa", 'DateTime'>
     readonly dataPagamento: FieldRef<"despesa", 'DateTime'>
     readonly status: FieldRef<"despesa", 'status_despesa_enum'>
     readonly comprovantePagamento: FieldRef<"despesa", 'Bytes'>
@@ -13836,6 +13847,7 @@ export namespace Prisma {
     valor: 'valor',
     tipo: 'tipo',
     dataVencimento: 'dataVencimento',
+    competencia: 'competencia',
     dataPagamento: 'dataPagamento',
     status: 'status',
     comprovantePagamento: 'comprovantePagamento',
@@ -14791,6 +14803,7 @@ export namespace Prisma {
     valor?: DecimalFilter<"despesa"> | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFilter<"despesa"> | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFilter<"despesa"> | Date | string
+    competencia?: DateTimeNullableFilter<"despesa"> | Date | string | null
     dataPagamento?: DateTimeNullableFilter<"despesa"> | Date | string | null
     status?: Enumstatus_despesa_enumFilter<"despesa"> | $Enums.status_despesa_enum
     comprovantePagamento?: BytesNullableFilter<"despesa"> | Bytes | null
@@ -14807,6 +14820,7 @@ export namespace Prisma {
     valor?: SortOrder
     tipo?: SortOrder
     dataVencimento?: SortOrder
+    competencia?: SortOrderInput | SortOrder
     dataPagamento?: SortOrderInput | SortOrder
     status?: SortOrder
     comprovantePagamento?: SortOrderInput | SortOrder
@@ -14827,6 +14841,7 @@ export namespace Prisma {
     valor?: DecimalFilter<"despesa"> | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFilter<"despesa"> | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFilter<"despesa"> | Date | string
+    competencia?: DateTimeNullableFilter<"despesa"> | Date | string | null
     dataPagamento?: DateTimeNullableFilter<"despesa"> | Date | string | null
     status?: Enumstatus_despesa_enumFilter<"despesa"> | $Enums.status_despesa_enum
     comprovantePagamento?: BytesNullableFilter<"despesa"> | Bytes | null
@@ -14843,6 +14858,7 @@ export namespace Prisma {
     valor?: SortOrder
     tipo?: SortOrder
     dataVencimento?: SortOrder
+    competencia?: SortOrderInput | SortOrder
     dataPagamento?: SortOrderInput | SortOrder
     status?: SortOrder
     comprovantePagamento?: SortOrderInput | SortOrder
@@ -14866,6 +14882,7 @@ export namespace Prisma {
     valor?: DecimalWithAggregatesFilter<"despesa"> | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumWithAggregatesFilter<"despesa"> | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeWithAggregatesFilter<"despesa"> | Date | string
+    competencia?: DateTimeNullableWithAggregatesFilter<"despesa"> | Date | string | null
     dataPagamento?: DateTimeNullableWithAggregatesFilter<"despesa"> | Date | string | null
     status?: Enumstatus_despesa_enumWithAggregatesFilter<"despesa"> | $Enums.status_despesa_enum
     comprovantePagamento?: BytesNullableWithAggregatesFilter<"despesa"> | Bytes | null
@@ -15784,6 +15801,7 @@ export namespace Prisma {
     valor: Decimal | DecimalJsLike | number | string
     tipo: $Enums.tipo_despesa_enum
     dataVencimento: Date | string
+    competencia?: Date | string | null
     dataPagamento?: Date | string | null
     status?: $Enums.status_despesa_enum
     comprovantePagamento?: Bytes | null
@@ -15800,6 +15818,7 @@ export namespace Prisma {
     valor: Decimal | DecimalJsLike | number | string
     tipo: $Enums.tipo_despesa_enum
     dataVencimento: Date | string
+    competencia?: Date | string | null
     dataPagamento?: Date | string | null
     status?: $Enums.status_despesa_enum
     comprovantePagamento?: Bytes | null
@@ -15814,6 +15833,7 @@ export namespace Prisma {
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFieldUpdateOperationsInput | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    competencia?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: Enumstatus_despesa_enumFieldUpdateOperationsInput | $Enums.status_despesa_enum
     comprovantePagamento?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -15830,6 +15850,7 @@ export namespace Prisma {
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFieldUpdateOperationsInput | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    competencia?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: Enumstatus_despesa_enumFieldUpdateOperationsInput | $Enums.status_despesa_enum
     comprovantePagamento?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -15845,6 +15866,7 @@ export namespace Prisma {
     valor: Decimal | DecimalJsLike | number | string
     tipo: $Enums.tipo_despesa_enum
     dataVencimento: Date | string
+    competencia?: Date | string | null
     dataPagamento?: Date | string | null
     status?: $Enums.status_despesa_enum
     comprovantePagamento?: Bytes | null
@@ -15859,6 +15881,7 @@ export namespace Prisma {
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFieldUpdateOperationsInput | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    competencia?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: Enumstatus_despesa_enumFieldUpdateOperationsInput | $Enums.status_despesa_enum
     comprovantePagamento?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -15874,6 +15897,7 @@ export namespace Prisma {
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFieldUpdateOperationsInput | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    competencia?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: Enumstatus_despesa_enumFieldUpdateOperationsInput | $Enums.status_despesa_enum
     comprovantePagamento?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -17115,6 +17139,7 @@ export namespace Prisma {
     valor?: SortOrder
     tipo?: SortOrder
     dataVencimento?: SortOrder
+    competencia?: SortOrder
     dataPagamento?: SortOrder
     status?: SortOrder
     comprovantePagamento?: SortOrder
@@ -17138,6 +17163,7 @@ export namespace Prisma {
     valor?: SortOrder
     tipo?: SortOrder
     dataVencimento?: SortOrder
+    competencia?: SortOrder
     dataPagamento?: SortOrder
     status?: SortOrder
     comprovantePagamento?: SortOrder
@@ -17153,6 +17179,7 @@ export namespace Prisma {
     valor?: SortOrder
     tipo?: SortOrder
     dataVencimento?: SortOrder
+    competencia?: SortOrder
     dataPagamento?: SortOrder
     status?: SortOrder
     comprovantePagamento?: SortOrder
@@ -19010,6 +19037,7 @@ export namespace Prisma {
     valor: Decimal | DecimalJsLike | number | string
     tipo: $Enums.tipo_despesa_enum
     dataVencimento: Date | string
+    competencia?: Date | string | null
     dataPagamento?: Date | string | null
     status?: $Enums.status_despesa_enum
     comprovantePagamento?: Bytes | null
@@ -19024,6 +19052,7 @@ export namespace Prisma {
     valor: Decimal | DecimalJsLike | number | string
     tipo: $Enums.tipo_despesa_enum
     dataVencimento: Date | string
+    competencia?: Date | string | null
     dataPagamento?: Date | string | null
     status?: $Enums.status_despesa_enum
     comprovantePagamento?: Bytes | null
@@ -19193,6 +19222,7 @@ export namespace Prisma {
     valor?: DecimalFilter<"despesa"> | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFilter<"despesa"> | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFilter<"despesa"> | Date | string
+    competencia?: DateTimeNullableFilter<"despesa"> | Date | string | null
     dataPagamento?: DateTimeNullableFilter<"despesa"> | Date | string | null
     status?: Enumstatus_despesa_enumFilter<"despesa"> | $Enums.status_despesa_enum
     comprovantePagamento?: BytesNullableFilter<"despesa"> | Bytes | null
@@ -20121,6 +20151,7 @@ export namespace Prisma {
     valor: Decimal | DecimalJsLike | number | string
     tipo: $Enums.tipo_despesa_enum
     dataVencimento: Date | string
+    competencia?: Date | string | null
     dataPagamento?: Date | string | null
     status?: $Enums.status_despesa_enum
     comprovantePagamento?: Bytes | null
@@ -20168,6 +20199,7 @@ export namespace Prisma {
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFieldUpdateOperationsInput | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    competencia?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: Enumstatus_despesa_enumFieldUpdateOperationsInput | $Enums.status_despesa_enum
     comprovantePagamento?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -20182,6 +20214,7 @@ export namespace Prisma {
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFieldUpdateOperationsInput | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    competencia?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: Enumstatus_despesa_enumFieldUpdateOperationsInput | $Enums.status_despesa_enum
     comprovantePagamento?: NullableBytesFieldUpdateOperationsInput | Bytes | null
@@ -20196,6 +20229,7 @@ export namespace Prisma {
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tipo?: Enumtipo_despesa_enumFieldUpdateOperationsInput | $Enums.tipo_despesa_enum
     dataVencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    competencia?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: Enumstatus_despesa_enumFieldUpdateOperationsInput | $Enums.status_despesa_enum
     comprovantePagamento?: NullableBytesFieldUpdateOperationsInput | Bytes | null

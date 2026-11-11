@@ -42,8 +42,12 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
 
-# Expõe a porta do NestJS
-EXPOSE 3000
+ENV NODE_ENV=production
+
+# Expõe a porta do NestJS (EXPOSE 3000 estava incorreto — main.ts cai em 3003 quando PORT não é definido)
+EXPOSE 3003
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD node -e "fetch('http://localhost:' + (process.env.PORT || 3003) + '/health').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
 
 # Execução otimizada: Roda o V8 do Node.js direto no arquivo compilado, poupando RAM
 CMD ["node", "dist/main"]

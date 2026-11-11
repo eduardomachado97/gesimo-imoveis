@@ -1,6 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsDate, IsEnum, IsNotEmpty, IsNumber, IsPositive, IsString, MaxLength } from 'class-validator';
+import { IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, MaxLength } from 'class-validator';
 import { tipo_despesa_enum } from '../../../generated/prisma';
 
 export class CriarDespesaDto {
@@ -35,4 +35,15 @@ export class CriarDespesaDto {
     @IsDate()
     @IsNotEmpty()
     dataVencimento: Date;
+
+    @ApiPropertyOptional({
+        example: '2026-06-01',
+        description:
+            'Mês a que a despesa se refere (ex.: aluguel usado em junho, vencimento em julho). ' +
+            'Se omitido, assume o mesmo mês de dataVencimento.',
+    })
+    @IsOptional()
+    @Type(() => Date)
+    @IsDate()
+    competencia?: Date;
 }

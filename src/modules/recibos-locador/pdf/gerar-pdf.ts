@@ -44,7 +44,7 @@ export async function gerarPdfReciboAluguelLocador(dados: DadosPdfReciboLocador)
         const larguraUtil = doc.page.width - doc.page.margins.left - doc.page.margins.right;
         const x0 = doc.page.margins.left;
 
-        desenharCabecalho(doc, x0, larguraUtil);
+        desenharCabecalho(doc, x0, larguraUtil, ['PRESTAÇÃO DE', 'CONTAS']);
         let y = 140;
 
         y = desenharCaixaIdentificacao(doc, x0, y, larguraUtil, {

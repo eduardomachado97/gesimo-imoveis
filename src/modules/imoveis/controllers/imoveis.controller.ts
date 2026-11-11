@@ -6,6 +6,7 @@ import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
 import { CriarImovelDto } from '../dto/criar-imovel.dto';
 import { AtualizarImovelDto  } from '../dto/atualizar-imovel.dto';
+import { RemoverPropriedadesLocadorDto } from '../dto/remover-propriedades-locador.dto';
 
 //Etiquetando o controller para o swagger agrupar tudo na aba "Imóveis"
 @ApiTags('Imoveis')
@@ -45,6 +46,29 @@ export class ImoveisController {
     @ApiOperation({summary: 'Listar imóveis em que o locador é proprietário', description: 'Cada imóvel traz a lista de proprietários com o percentual de participação.'})
     async listarImoveisDoLocador(@Param('idLocador', ParseIntPipe) idLocador: number){
         return await this.imoveisService.listarPorLocador(idLocador);
+    }
+
+    //Declarada antes de ':id' pelo mesmo motivo de listarImoveisDoLocador acima. Chamada por
+    //api-locador (service-to-service, forwarding o Authorization original do usuário — nunca um
+    //token de serviço à parte) antes de inativar/excluir um locador, pra reatribuir representantes
+    //de contrato e (só no hard delete) remover a posse — ver ContratosService/reatribuicao-representante.
+    @Patch('locador/:idLocador/remover-propriedades')
+    @Roles('USER', 'ADMIN')
+    @ApiOperation({
+        summary: 'Remove a posse de um locador excluído (uso interno, chamado por api-locador)',
+        description:
+            'hard=false (inativação): só reatribui contratos ATIVOS pro proprietário de maior % restante, sem mexer na posse. ' +
+            'hard=true (exclusão definitiva): além da reatribuição, remove de fato as linhas de propriedadeimovel desse locador. ' +
+            'Lança 400 se algum imóvel ficaria com um contrato ativo sem nenhum proprietário restante.',
+    })
+    @ApiBody({ type: RemoverPropriedadesLocadorDto })
+    @ApiResponse({ status: 200, description: 'Posse/representação ajustadas com sucesso.' })
+    @ApiResponse({ status: 400, description: 'Um ou mais imóveis ficariam com um contrato ativo sem representante.' })
+    async removerPropriedadesDoLocador(
+        @Param('idLocador', ParseIntPipe) idLocador: number,
+        @Body() dto: RemoverPropriedadesLocadorDto,
+    ) {
+        return await this.imoveisService.removerPropriedadesDoLocador(idLocador, dto.hard);
     }
 
     @Get(':id')

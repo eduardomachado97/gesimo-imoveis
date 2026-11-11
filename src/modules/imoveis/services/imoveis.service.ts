@@ -4,14 +4,15 @@ import { CriarImovelDto } from '../dto/criar-imovel.dto';
 import { AtualizarImovelDto } from '../dto/atualizar-imovel.dto';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
+import { reatribuirRepresentanteSeNecessario } from '../../contratos/services/reatribuicao-representante';
 
 @Injectable()
 export class ImoveisService {
     //Aqui é onde eu injeto o banco de dados
     constructor(private readonly prisma: PrismaService, private readonly httpService: HttpService) {}
 
-    //O Prisma traz idLocador da tabela propriedadeimovel como BigInt, o que quebra o JSON.
-    //Esse helper converte para string antes de devolver ao front-end.
+    //O Prisma traz idLocador da tabela propriedadeimovel (e o id de contratolocacao) como BigInt,
+    //o que quebra o JSON. Esse helper converte para string antes de devolver ao front-end.
     private formatarImovel(imovel: any) {
         return {
             ...imovel,
@@ -19,6 +20,12 @@ export class ImoveisService {
                 propriedadeimovel: imovel.propriedadeimovel.map((p: any) => ({
                     ...p,
                     idLocador: p.idLocador.toString(),
+                })),
+            }),
+            ...(imovel.contratolocacao && {
+                contratolocacao: imovel.contratolocacao.map((c: any) => ({
+                    ...c,
+                    id: c.id.toString(),
                 })),
             }),
         };
@@ -51,11 +58,21 @@ export class ImoveisService {
     }
 
     async listarTodos() {
-        //Aqui eu faço uma busca de todos os imóveis, trazendo os dados do endereço e dos proprietários relacionados
+        //Aqui eu faço uma busca de todos os imóveis, trazendo os dados do endereço e dos proprietários relacionados.
+        //O valor do aluguel não mora na tabela "imovel" — quem dita o valor vigente é o contrato de
+        //locação ATIVO (ver contratolocacao.valorAluguel), por isso ele é trazido junto aqui: sem
+        //isso a coluna "Valor" da listagem não tem de onde vir. "take: 1" é só uma garantia a mais
+        //(a regra de negócio já impede dois contratos ATIVOS simultâneos no mesmo imóvel); "select"
+        //mantém a listagem enxuta, sem expor dados do contrato que essa tela não usa.
         const imoveis = await this.prisma.imovel.findMany({
             include: {
                 endereco: true,
-                propriedadeimovel: true
+                propriedadeimovel: true,
+                contratolocacao: {
+                    where: { status: 'ATIVO' },
+                    select: { id: true, valorAluguel: true },
+                    take: 1,
+                },
             }
         });
 
@@ -188,6 +205,21 @@ export class ImoveisService {
                         })),
                     });
                 }
+
+                // Achado real: um contrato ATIVO podia continuar apontando (idLocador) pra um locador
+                // que acabou de deixar de ser proprietário aqui — nada revalidava isso depois da
+                // criação do contrato. Lança BadRequestException (cancela a transação inteira, então
+                // nem a posse nova é salva) se isso deixaria um contrato ativo sem ninguém pra
+                // representá-lo; senão, reatribui pro proprietário de maior % automaticamente.
+                await reatribuirRepresentanteSeNecessario(
+                    prisma,
+                    id,
+                    proprietarios.map((p) => ({
+                        idLocador: BigInt(p.idLocador),
+                        percentualParticipacao: p.percentualParticipacao,
+                    })),
+                    true, // remover da posse: bloqueia se não sobrar ninguém pra representar um contrato ativo
+                );
             }
 
             return await prisma.imovel.update({
@@ -206,6 +238,46 @@ export class ImoveisService {
         });
 
         return this.formatarImovel(imovelAtualizado);
+    }
+
+    // Chamado por api-locador (service-to-service, ver gesimo-gateway/CLAUDE.md sobre essas chamadas
+    // diretas entre microsserviços) antes de inativar (hard=false) ou excluir definitivamente
+    // (hard=true) um locador — garante que nenhum contrato ATIVO fique sem representante por causa
+    // de uma exclusão feita do lado de lá, onde microsservico-imoveis não é consultado. "hard=false"
+    // (soft delete) só reatribui contratos ativos; a posse (propriedadeimovel) em si não muda, porque
+    // o locador continua existindo (só inativo) e o histórico de quem era dono permanece visível.
+    async removerPropriedadesDoLocador(idLocador: number, hard: boolean) {
+        const idLocadorBigInt = BigInt(idLocador);
+
+        const vinculos = await this.prisma.propriedadeimovel.findMany({
+            where: { idLocador: idLocadorBigInt },
+        });
+
+        if (vinculos.length === 0) {
+            return { imoveisAfetados: 0 };
+        }
+
+        const idsImoveisAfetados = [...new Set(vinculos.map((v) => v.idImovel))];
+
+        return await this.prisma.$transaction(async (prisma) => {
+            for (const idImovel of idsImoveisAfetados) {
+                const vinculosDoImovel = await prisma.propriedadeimovel.findMany({ where: { idImovel } });
+                const resultantes = vinculosDoImovel
+                    .filter((v) => v.idLocador !== idLocadorBigInt)
+                    .map((v) => ({ idLocador: v.idLocador, percentualParticipacao: v.percentualParticipacao }));
+
+                // "hard" como bloquearSeVazio: só trava (e cancela a transação inteira, nenhum
+                // imóvel chega a ser alterado) quando é exclusão definitiva — inativação (soft) não
+                // bloqueia, só deixa de reatribuir quando não sobra ninguém (ver nota na função).
+                await reatribuirRepresentanteSeNecessario(prisma, idImovel, resultantes, hard);
+            }
+
+            if (hard) {
+                await prisma.propriedadeimovel.deleteMany({ where: { idLocador: idLocadorBigInt } });
+            }
+
+            return { imoveisAfetados: idsImoveisAfetados.length };
+        });
     }
 
     async remover(id: number) {

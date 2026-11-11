@@ -16,6 +16,13 @@ describe('ImoveisService - regras de partilha de posse', () => {
             propriedadeimovel: {
                 deleteMany: jest.fn(),
                 createMany: jest.fn(),
+                findMany: jest.fn().mockResolvedValue([]),
+            },
+            // Usado por reatribuirRepresentanteSeNecessario (chamado dentro de atualizar()) — sem
+            // nenhum contrato ATIVO mockado aqui, ele só confirma "nada a reatribuir" e retorna cedo.
+            contratolocacao: {
+                findFirst: jest.fn().mockResolvedValue(null),
+                update: jest.fn(),
             },
             $transaction: jest.fn(),
         };

@@ -26,7 +26,9 @@ export const mesAnoBr = (competenciaIso: string) => {
 };
 export const mesAnoCurto = (competenciaIso: string) => competenciaIso.slice(0, 7).split('-').reverse().join('/');
 
-export function desenharCabecalho(doc: PDFKit.PDFDocument, x0: number, largura: number) {
+//"tituloLinhas": título do documento, quebrado nas mesmas linhas em que deve ser impresso (cada recibo
+//de aluguel chama isto com o seu próprio título — ver recibos-locador/recibos-locatario gerar-pdf.ts).
+export function desenharCabecalho(doc: PDFKit.PDFDocument, x0: number, largura: number, tituloLinhas: string[]) {
     try {
         doc.image(readFileSync(CAMINHO_LOGO), x0, 25, { width: 85 });
     } catch {
@@ -38,12 +40,14 @@ export function desenharCabecalho(doc: PDFKit.PDFDocument, x0: number, largura: 
 
     const larguraDireita = 220;
     const xDireita = x0 + largura - larguraDireita;
-    doc.font('Helvetica-Bold').fontSize(10).fillColor(AZUL_ESCURO)
-        .text('DEMONSTRATIVO DE', xDireita, 28, { width: larguraDireita, align: 'right' })
-        .text('RECEBIMENTOS E PAGAMENTOS', xDireita, 42, { width: larguraDireita, align: 'right' });
+    doc.font('Helvetica-Bold').fontSize(10).fillColor(AZUL_ESCURO);
+    tituloLinhas.forEach((linha, indice) => {
+        doc.text(linha, xDireita, 28 + indice * 14, { width: larguraDireita, align: 'right' });
+    });
+    const yAposTitulo = 28 + tituloLinhas.length * 14;
     doc.font('Helvetica').fontSize(9).fillColor('#374151')
-        .text(`Data: ${dataBr(new Date().toISOString().slice(0, 10))}`, xDireita, 58, { width: larguraDireita, align: 'right' })
-        .text('Página 1/1', xDireita, 70, { width: larguraDireita, align: 'right' });
+        .text(`Data: ${dataBr(new Date().toISOString().slice(0, 10))}`, xDireita, yAposTitulo, { width: larguraDireita, align: 'right' })
+        .text('Página 1/1', xDireita, yAposTitulo + 12, { width: larguraDireita, align: 'right' });
 
     doc.moveTo(x0, 110).lineTo(x0 + largura, 110).strokeColor(CINZA_BORDA).lineWidth(1).stroke();
 }
@@ -80,6 +84,34 @@ export function desenharCaixaIdentificacao(doc: PDFKit.PDFDocument, x0: number, 
     });
 
     return y + alturaTitulo + alturaValor;
+}
+
+export interface LocadorReciboPdf {
+    nome: string;
+    documento?: string | null;
+    percentualParticipacao: number;
+}
+
+//Bloco "PROPRIETÁRIO(S) DO IMÓVEL" — só usado no Recibo de Aluguel do LOCATÁRIO (ver
+//recibos-locatario/pdf/gerar-pdf.ts): embora o locatário não tenha rateio na dívida dele, o recibo
+//precisa deixar claro QUEM são os donos do imóvel. Uma linha por locador, sempre a mesma altura por
+//linha — cresce/encolhe sozinho conforme a quantidade de proprietários (posse partilhada ou não).
+export function desenharListaLocadores(doc: PDFKit.PDFDocument, x0: number, y: number, largura: number, locadores: LocadorReciboPdf[]): number {
+    if (locadores.length === 0) return y;
+
+    doc.font('Helvetica-Bold').fontSize(8).fillColor(AZUL_ESCURO).text('PROPRIETÁRIO(S) DO IMÓVEL', x0, y);
+    let yAtual = y + 12;
+
+    locadores.forEach((locador) => {
+        const percentual = `${Number(locador.percentualParticipacao).toFixed(2).replace('.', ',')}%`;
+        const texto = locador.documento
+            ? `${locador.nome} — ${locador.documento} — ${percentual} de posse`
+            : `${locador.nome} — ${percentual} de posse`;
+        doc.font('Helvetica').fontSize(8.5).fillColor('#374151').text(texto, x0 + 6, yAtual, { width: largura - 12 });
+        yAtual += 13;
+    });
+
+    return yAtual + 6;
 }
 
 export function desenharRodape(doc: PDFKit.PDFDocument, x0: number, y: number, largura: number) {

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
     ArrayMaxSize,
@@ -8,6 +8,7 @@ import {
     IsEnum,
     IsNotEmpty,
     IsNumber,
+    IsOptional,
     IsPositive,
     IsString,
     MaxLength,
@@ -30,6 +31,15 @@ export class ParcelaLancamentoDto {
     @IsDate()
     @IsNotEmpty()
     dataVencimento: Date;
+
+    @ApiPropertyOptional({
+        example: '2025-12-01',
+        description: 'Mês a que esta parcela se refere. Se omitido, assume o mesmo mês de dataVencimento.',
+    })
+    @IsOptional()
+    @Type(() => Date)
+    @IsDate()
+    competencia?: Date;
 }
 
 // Lança várias parcelas de uma vez (ex.: IPTU em 10x): cada parcela nasce como uma despesa EM_ABERTO

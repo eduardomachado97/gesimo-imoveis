@@ -15,6 +15,7 @@ const CAMPOS_DESPESA = {
     tipo: true,
     status: true,
     dataVencimento: true,
+    competencia: true,
     dataPagamento: true,
     grupoParcelamento: true,
     numeroParcela: true,
@@ -53,7 +54,8 @@ export class DespesasService {
                 descricao: dados.descricao,
                 valor: dados.valor,
                 tipo: dados.tipo,
-                dataVencimento: dados.dataVencimento
+                dataVencimento: dados.dataVencimento,
+                competencia: dados.competencia,
             }
         });
 
@@ -93,6 +95,7 @@ export class DespesasService {
                         valor: parcela.valor,
                         tipo: dados.tipo,
                         dataVencimento: parcela.dataVencimento,
+                        competencia: parcela.competencia,
                         grupoParcelamento,
                         numeroParcela: indice + 1,
                         totalParcelas,
@@ -181,6 +184,12 @@ export class DespesasService {
 
         if (contratosDoImovel.length === 0) return [];
 
+        //Diferente de CAMPOS_DESPESA (usado em listarDespesas, que pode trazer TODAS as despesas do
+        //sistema sem filtro nenhum): aqui o resultado já está limitado às despesas de um único
+        //imóvel, então é seguro trazer a coluna comprovantePagamento (Bytes) só pra derivar o
+        //booleano "temComprovante" (usado pela tela do imóvel pra decidir o badge "Quitada"/"Paga,
+        //falta comprovante" e se mostra o botão de baixar) — o buffer em si nunca sai desta função,
+        //nunca é repassado ao front (ver baixarComprovante, endpoint dedicado a isso).
         const despesas = await this.prisma.despesa.findMany({
             where: {
                 idContratoLocacao: { in: contratosDoImovel.map((c) => c.id) },
@@ -188,11 +197,14 @@ export class DespesasService {
                     OR: [{ status: 'EM_ABERTO' }, { status: 'PAGA', comprovantePagamento: null }],
                 }),
             },
-            select: CAMPOS_DESPESA,
+            select: { ...CAMPOS_DESPESA, comprovantePagamento: true },
             orderBy: { dataVencimento: 'asc' },
         });
 
-        return despesas.map((despesa) => this.formatarDespesa(despesa));
+        return despesas.map(({ comprovantePagamento, ...despesa }) => ({
+            ...this.formatarDespesa(despesa),
+            temComprovante: !!comprovantePagamento,
+        }));
     }
 
     async baixarComprovante(id: number) {

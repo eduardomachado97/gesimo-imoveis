@@ -8,6 +8,7 @@ import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { Response } from 'express';
+import { detectarTipoArquivo } from '../utils/detectar-tipo-arquivo';
 
 @ApiTags('Despesas')
 @ApiBearerAuth()
@@ -106,11 +107,15 @@ export class DespesasController {
         @Res() res: Response //Interceptamos a resposta nativa para forçar o download
     ) {
         const buffer = await this.despesasService.baixarComprovante(id);
+        //O comprovante pode ter sido enviado como PDF ou imagem (ver FileInterceptor acima) — sem
+        //mimetype persistido no banco, detecta pelos bytes de assinatura pra não rotular uma foto
+        //de ".jpg" como ".pdf".
+        const { mimeType, extensao } = detectarTipoArquivo(buffer);
 
         //Configuramos o cabeçalho HTTP para forçar o navegador a fazer o download
         res.set({
-            'Content-Type': 'application/octet-stream',
-            'Content-Disposition': `attachment; filename="comprovante-despesa-${id}.pdf"`,
+            'Content-Type': mimeType,
+            'Content-Disposition': `attachment; filename="comprovante-despesa-${id}.${extensao}"`,
         });
 
         res.send(buffer);

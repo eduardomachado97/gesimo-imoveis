@@ -85,6 +85,33 @@ describe('DespesasService - buscarPorId e listarPorImovel', () => {
         const args = prisma.despesa.findMany.mock.calls[0][0];
         expect(args.where.OR).toBeUndefined();
     });
+
+    // Achado real: o badge "Quitada"/"Paga, falta comprovante" do front lê despesa.temComprovante —
+    // antes desta correção o campo nem existia na resposta (CAMPOS_DESPESA omite a coluna de
+    // propósito), então o badge nunca conseguia distinguir os dois casos.
+    it('expõe "temComprovante" (booleano) sem nunca devolver o buffer do comprovante em si', async () => {
+        prisma.contratolocacao.findMany.mockResolvedValue([{ id: BigInt(10) }]);
+        prisma.despesa.findMany.mockResolvedValue([
+            { ...despesaBanco, id: BigInt(1), status: 'PAGA', comprovantePagamento: Buffer.from('pdf-fake') },
+            { ...despesaBanco, id: BigInt(2), status: 'PAGA', comprovantePagamento: null },
+        ]);
+
+        const [paga, pagaSemComprovante] = await service.listarPorImovel(1);
+
+        expect(paga.temComprovante).toBe(true);
+        expect(paga).not.toHaveProperty('comprovantePagamento');
+        expect(pagaSemComprovante.temComprovante).toBe(false);
+    });
+
+    it('seleciona a coluna comprovantePagamento (bounded a um imóvel) junto dos campos padrão', async () => {
+        prisma.contratolocacao.findMany.mockResolvedValue([{ id: BigInt(10) }]);
+        prisma.despesa.findMany.mockResolvedValue([]);
+
+        await service.listarPorImovel(1);
+
+        const args = prisma.despesa.findMany.mock.calls[0][0];
+        expect(args.select).toMatchObject({ comprovantePagamento: true, id: true, status: true });
+    });
 });
 
 describe('DespesasService - criarParcelada', () => {

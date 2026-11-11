@@ -1,11 +1,13 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, UseGuards, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, UseGuards, UploadedFile, UseInterceptors, Res } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import type { Response } from 'express';
 import { ContratosService } from '../services/contratos.service';
 import { CriarContratoDto } from '../dto/criar-contrato.dto';
 import { AtualizarContratoDto } from '../dto/atualizar-contrato.dto';
 import { AplicarReajusteDto } from '../dto/aplicar-reajuste.dto';
 import { RenomearContratoDto } from '../dto/renomear-contrato.dto';
+import { RescindirContratoDto } from '../dto/rescindir-contrato.dto';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
@@ -74,6 +76,27 @@ export class ContratosController{
         return await this.contratosService.uploadDocumento(id, file);
     }
 
+    @Get(':id/arquivo')
+    @Roles('USER', 'ADMIN')
+    @ApiOperation({ summary: 'Baixar o PDF digitalizado do contrato' })
+    @ApiResponse({ status: 200, description: 'Download do PDF iniciado.' })
+    @ApiResponse({ status: 404, description: 'Contrato sem arquivo anexado.' })
+    async baixarArquivo(
+        @Param('id', ParseIntPipe) id: number,
+        @Res() res: Response, //Interceptamos a resposta nativa para forçar o download
+    ) {
+        const buffer = await this.contratosService.baixarArquivo(id);
+
+        //O upload só aceita PDF (ver accept=".pdf" no front) — diferente do comprovante de despesa,
+        //que também aceita imagem, então não há necessidade de detectar o tipo pelos bytes aqui.
+        res.set({
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': `attachment; filename="contrato-${id}.pdf"`,
+        });
+
+        res.send(buffer);
+    }
+
     @Patch(':id/dados')
     @Roles('USER', 'ADMIN')
     @ApiOperation({summary: 'Atualizar dados financeiros, data ou inquilinos de um contrato ativo'})
@@ -98,10 +121,17 @@ export class ContratosController{
 
     @Patch(':id/rescisao')
     @Roles('USER', 'ADMIN')
-    @ApiOperation({summary: 'Rescindir/Encerrar um contrato de locação ativo'})
+    @ApiOperation({
+        summary: 'Rescindir/Encerrar um contrato de locação ativo',
+        description: 'A data informada (ou a atual, se omitida) vira a nova dataFim do contrato — reflete quando a locação terminou de fato, não a data originalmente prevista.',
+    })
+    @ApiBody({ type: RescindirContratoDto, required: false })
     @ApiResponse({status: 200, description: 'Contrato encerrado e imóvel liberado com o status DISPONIVEL'})
-    async rescindirContrato(@Param('id', ParseIntPipe) id:number){
-        return await this.contratosService.rescindir(id);
+    async rescindirContrato(
+        @Param('id', ParseIntPipe) id: number,
+        @Body() rescindirContratoDto: RescindirContratoDto,
+    ){
+        return await this.contratosService.rescindir(id, rescindirContratoDto?.dataRescisao);
     }
 
     @Patch(':id/reajuste')

@@ -160,14 +160,27 @@ export async function gerarPlanilhaMemoriaCalculo(dados: DadosPlanilhaMemoria): 
     sheet.mergeCells(linha, 1, linha, 2);
     escrever('RESUMO', { negrito: true, tamanho: 12 });
 
-    const linhaResumo = (rotulo: string, valor: string) => {
-        sheet.getRow(linha).getCell(1).value = rotulo;
-        sheet.getRow(linha).getCell(1).font = { bold: true };
-        sheet.getRow(linha).getCell(2).value = valor;
+    //"destacar" negrita e pinta de amarelo tanto o rótulo quanto o valor — usado só na linha que o
+    //usuário quer que salte aos olhos no resumo (hoje, "Valor a pagar"); as demais linhas do resumo
+    //continuam com o rótulo em negrito simples, sem destaque.
+    const linhaResumo = (rotulo: string, valor: string, destacar = false) => {
+        const celulaRotulo = sheet.getRow(linha).getCell(1);
+        const celulaValor = sheet.getRow(linha).getCell(2);
+        celulaRotulo.value = rotulo;
+        celulaValor.value = valor;
+        celulaRotulo.font = { bold: true };
+
+        if (destacar) {
+            [celulaRotulo, celulaValor].forEach((celula) => {
+                celula.font = { bold: true };
+                celula.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: AMARELO } };
+            });
+        }
+
         linha += 1;
     };
 
-    linhaResumo('Valor do aluguel:', dados.valorAluguelBase.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
+    linhaResumo('Valor a pagar:', dados.valorAluguelBase.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), true);
 
     if (dados.reajuste) {
         linhaResumo('Reajuste (índice):', dados.reajuste.indice);

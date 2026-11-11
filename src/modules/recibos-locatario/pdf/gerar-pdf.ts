@@ -1,5 +1,5 @@
 import PDFDocument from 'pdfkit';
-import { desenharCabecalho, desenharCaixaIdentificacao, desenharRodape, iniciarTabelaHistorico, mesAnoCurto } from '../../recibos-comum/pdf/pdf-comum';
+import { desenharCabecalho, desenharCaixaIdentificacao, desenharListaLocadores, desenharRodape, iniciarTabelaHistorico, mesAnoCurto, LocadorReciboPdf } from '../../recibos-comum/pdf/pdf-comum';
 
 //Mesmo leiaute visual do recibo do locador (cabeçalho, caixa de identificação, tabela HISTÓRICO,
 //rodapé — todos de recibos-comum/pdf), mas ENDEREÇADO AO LOCATÁRIO: comprova que ele quitou o aluguel
@@ -23,6 +23,9 @@ export interface DadosPdfReciboLocatario {
     imovel: { endereco: string };
     quitacao: QuitacaoReciboPdf;
     dataPagamento: string | null; // "AAAA-MM-DD" ou null se ainda pendente
+    //Proprietário(s) do imóvel alugado — exibidos no recibo só para transparência de quem é o dono do
+    //imóvel; não entram em nenhum cálculo deste recibo (o locatário deve o valor cheio, sem rateio).
+    locadores: LocadorReciboPdf[];
 }
 
 export async function gerarPdfReciboAluguelLocatario(dados: DadosPdfReciboLocatario): Promise<Buffer> {
@@ -36,7 +39,7 @@ export async function gerarPdfReciboAluguelLocatario(dados: DadosPdfReciboLocata
         const larguraUtil = doc.page.width - doc.page.margins.left - doc.page.margins.right;
         const x0 = doc.page.margins.left;
 
-        desenharCabecalho(doc, x0, larguraUtil);
+        desenharCabecalho(doc, x0, larguraUtil, ['RECIBO', 'ALUGUEL']);
         let y = 140;
 
         y = desenharCaixaIdentificacao(doc, x0, y, larguraUtil, {
@@ -44,7 +47,8 @@ export async function gerarPdfReciboAluguelLocatario(dados: DadosPdfReciboLocata
             cliente: dados.locatario.nome,
             competencia: dados.competencia,
         });
-        y = desenharHistorico(doc, x0, y + 10, larguraUtil, dados);
+        y = desenharListaLocadores(doc, x0, y + 10, larguraUtil, dados.locadores);
+        y = desenharHistorico(doc, x0, y, larguraUtil, dados);
         desenharRodape(doc, x0, doc.page.height - 60, larguraUtil);
 
         doc.end();

@@ -290,3 +290,38 @@ describe('ContratosService - renomear', () => {
         },
     );
 });
+
+describe('ContratosService - baixarArquivo', () => {
+    let service: ContratosService;
+    let prisma: any;
+
+    beforeEach(() => {
+        prisma = { contratolocacao: { findUnique: jest.fn() } };
+        service = new ContratosService(prisma);
+    });
+
+    it('404 quando o contrato não existe', async () => {
+        prisma.contratolocacao.findUnique.mockResolvedValue(null);
+
+        await expect(service.baixarArquivo(99)).rejects.toThrow(NotFoundException);
+    });
+
+    it('404 quando o contrato existe mas não tem arquivo anexado', async () => {
+        prisma.contratolocacao.findUnique.mockResolvedValue({ contratoDigitalizado: null });
+
+        await expect(service.baixarArquivo(5)).rejects.toThrow('não possui um arquivo PDF anexado');
+    });
+
+    it('devolve o PDF mesmo de um contrato ENCERRADO (é um documento histórico, não trava pelo status)', async () => {
+        prisma.contratolocacao.findUnique.mockResolvedValue({ contratoDigitalizado: Buffer.from('%PDF-fake') });
+
+        const resultado = await service.baixarArquivo(5);
+
+        expect(prisma.contratolocacao.findUnique).toHaveBeenCalledWith({
+            where: { id: BigInt(5) },
+            select: { contratoDigitalizado: true },
+        });
+        expect(Buffer.isBuffer(resultado)).toBe(true);
+        expect(resultado.toString()).toBe('%PDF-fake');
+    });
+});

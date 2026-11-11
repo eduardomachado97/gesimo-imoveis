@@ -100,7 +100,11 @@ export class ContratosService {
                 imovel: {
                     include: { endereco: true } //Traz o imóvel e o endereço acoplados
                 }
-            }
+            },
+            //contratoDigitalizado (Bytes) nunca é usado pelo front em nenhuma listagem — só pelo
+            //endpoint dedicado de download (ver baixarArquivo) — omitir aqui evita carregar o PDF
+            //inteiro de cada contrato pra, na prática, descartá-lo em seguida.
+            omit: { contratoDigitalizado: true },
         });
 
         return contratos.map(contrato => this.formatarContrato(contrato));
@@ -114,7 +118,8 @@ export class ContratosService {
                     imovel: {
                         include: { endereco: true }
                     }
-                }
+                },
+                omit: { contratoDigitalizado: true }, // ver nota em listarTodos
         });
 
         if (!contrato) {
@@ -122,6 +127,26 @@ export class ContratosService {
         }
 
         return this.formatarContrato(contrato);
+    }
+
+    //Endereçado ao download do PDF digitalizado anexado (ver uploadDocumento) — espelha
+    //DespesasService.baixarComprovante: busca só a coluna do arquivo, nunca bloqueia pelo status do
+    //contrato (um contrato ENCERRADO continua com o PDF histórico disponível para download).
+    async baixarArquivo(id: number): Promise<Buffer> {
+        const contrato = await this.prisma.contratolocacao.findUnique({
+            where: { id: BigInt(id) },
+            select: { contratoDigitalizado: true },
+        });
+
+        if (!contrato) {
+            throw new NotFoundException(`Contrato com ID ${id} não encontrado.`);
+        }
+
+        if (!contrato.contratoDigitalizado) {
+            throw new NotFoundException(`Este contrato não possui um arquivo PDF anexado.`);
+        }
+
+        return Buffer.from(contrato.contratoDigitalizado as any);
     }
 
     async atualizarDados(id: number, dados: AtualizarContratoDto) {
@@ -173,9 +198,10 @@ export class ContratosService {
         return this.formatarContrato(contratoAtualizado);
     }
 
-    //Método de rescisão (patch)
-
-    async rescindir(id: number) {
+    //Método de rescisão (patch) — "dataRescisao" é quando a locação terminou DE FATO (default: hoje),
+    //usada pra sobrescrever a dataFim do contrato. Sem isso, um contrato rescindido antes do prazo
+    //ficaria com a data de fim original prevista, que nunca aconteceu de verdade.
+    async rescindir(id: number, dataRescisao?: Date) {
         //Primeiro vamos validar se o contrato existe
         const contratoOriginal = await this.prisma.contratolocacao.findUnique({
             where: { id: BigInt(id)}
@@ -190,16 +216,24 @@ export class ContratosService {
             throw new BadRequestException(`Operação negada. Esse contrato já se encontra: ${contratoOriginal.status}`)
         }
 
+        const dataFimReal = dataRescisao ?? new Date();
+
+        if (dataFimReal < contratoOriginal.dataInicio) {
+            throw new BadRequestException('A data de rescisão não pode ser anterior à data de início do contrato.');
+        }
+
         //Aqui acontece a transação: o contrato é fechado e a casa liberada ao mesmo tempo
         return await this.prisma.$transaction(async (prisma) => {
-            
-            //Aqui desliga o contrato
+
+            //Aqui desliga o contrato e já grava a data real de término no lugar da prevista
             const contratoEncerrado = await prisma.contratolocacao.update({
                 where: { id: BigInt(id)},
-                data: {status: 'ENCERRADO'}
+                data: {status: 'ENCERRADO', dataFim: dataFimReal}
             });
 
-            //Libera o imóvel de volta no catálogo
+            //Libera o imóvel de volta no catálogo — é esse campo (não nenhuma data do contrato
+            //antigo) que o cadastro de um novo contrato checa, então o imóvel fica livre pra
+            //realugar imediatamente, mesmo rescindido bem antes do prazo original.
             await prisma.imovel.update({
                 where: {id: contratoOriginal.idImovel},
                 data: {status: 'DISPONIVEL'}
@@ -236,7 +270,8 @@ export class ContratosService {
             where: {id: BigInt(id)},
             data: {
                 contratoDigitalizado: Buffer.from(arquivo.buffer) //O Prisma traduz automaticamente o Buffer para LONGBOB
-            }
+            },
+            omit: { contratoDigitalizado: true }, // ver nota em listarTodos — o front nunca precisa do PDF de volta aqui
         });
 
         return this.formatarContrato(contratoAtualizado);

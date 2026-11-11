@@ -37,28 +37,31 @@ export class DespesasCronService {
             const dataAtual = new Date();
             const primeiroDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 1);
 
+            //Achado real (prática confirmada com o usuário): o aluguel USADO neste mês só é pago no
+            //mês SEGUINTE (dia 10) — vencimento e competência (mês a que a despesa se refere) deixam
+            //de ser o mesmo mês. A despesa nasce com competência = mês atual (o que a descrição já diz)
+            //e vencimento = dia 10 do mês seguinte; "new Date(ano, mes+1, 10)" já rola o ano sozinho
+            //quando o mês atual é dezembro.
+            const dataVencimento = new Date(dataAtual.getFullYear(), dataAtual.getMonth() + 1, 10);
+
             //Agora o robô vai percorrer os contratos ativos, um de cada vez
             for (const contrato of contratosAtivos){
-                
-                //TRAVA DE SEGURANÇA: pra evitar que o robô crie dois aluguéis no mesmo mês
-                //por engano se o servidor reiniciar, ele primeiro vai verificar se já existe
-                //uma despesa de aluguel para o contrato e para o mês atual
+
+                //TRAVA DE SEGURANÇA: pra evitar que o robô crie dois aluguéis no mesmo mês por engano
+                //se o servidor reiniciar, ele verifica se já existe uma despesa de aluguel para o
+                //contrato e para a competência atual. Precisa ser por competência, não mais por
+                //vencimento: o vencimento agora cai no mês seguinte, então "vencimento >= início do
+                //mês atual" nunca mais seria verdade pra uma despesa recém-criada por este robô.
                 const despesaExistente = await this.prisma.despesa.findFirst({
                     where: {
                         idContratoLocacao: contrato.id,
                         tipo: 'ALUGUEL',
-                        dataVencimento: {
-                            gte: primeiroDiaDoMes //gte (greater than or equal) significa "maior ou igual a"
-                        }
+                        competencia: primeiroDiaDoMes,
                     }
                 });
 
                 //Se ele não achar a despesa, então, ele vai criar uma
                 if (!despesaExistente) {
-                    //Aqui eu vou definir o vencimento que vai ser sempre até o dia 10 do mês
-                    const dataVencimento = new Date();
-                    dataVencimento.setDate(10);
-
                     //Agora o Prisma vai criar a despesa no banco de dados
                     await this.prisma.despesa.create({
                         data: {
@@ -67,7 +70,8 @@ export class DespesasCronService {
                             valor: contrato.valorAluguel,
                             tipo: 'ALUGUEL',
                             status: 'EM_ABERTO',
-                            dataVencimento: dataVencimento,
+                            dataVencimento,
+                            competencia: primeiroDiaDoMes,
                         }
                     });
 

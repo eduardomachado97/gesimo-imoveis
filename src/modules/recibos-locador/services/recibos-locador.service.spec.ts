@@ -22,11 +22,12 @@ describe('RecibosLocadorService', () => {
         idLocatario: '20',
     };
 
-    const despesaAluguel = (dataVencimento: string, valor = 1000, status = 'PAGA', dataPagamento = dataVencimento) => ({
+    const despesaAluguel = (dataVencimento: string, valor = 1000, status = 'PAGA', dataPagamento = dataVencimento, competencia?: string) => ({
         tipo: 'ALUGUEL',
         status,
         valor,
         dataVencimento,
+        competencia,
         dataPagamento: status === 'PAGA' ? dataPagamento : null,
     });
 
@@ -61,6 +62,16 @@ describe('RecibosLocadorService', () => {
         expect(resultado.repasse).toMatchObject({ pendente: false, valorBruto: 1000, valorComissao: 50, valorLiquido: 950 });
         expect(resultado.dataPagamento).toBe('2026-07-10');
         expect(resultado.contrato).toMatchObject({ id: '5', idLocatario: '20' });
+    });
+
+    it('casa pela COMPETÊNCIA, não pelo mês de vencimento, quando a despesa tem os dois divergentes (vencimento no mês seguinte, prática real da imobiliária)', async () => {
+        despesasService.listarDespesas.mockResolvedValue([
+            despesaAluguel('2026-07-10', 1000, 'PAGA', '2026-07-10', '2026-06-01'),
+        ]);
+
+        const resultado = await service.montarRecibo(1, 10, new Date('2026-06-01T00:00:00.000Z'));
+
+        expect(resultado.repasse).toMatchObject({ pendente: false, valorBruto: 1000 });
     });
 
     it('ignora despesas de OUTRO mês ou de outro tipo', async () => {

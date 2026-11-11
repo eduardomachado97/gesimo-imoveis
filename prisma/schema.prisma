@@ -261,6 +261,11 @@ model despesa {
   valor                Decimal             @db.Decimal(10, 2)
   tipo                 tipo_despesa_enum
   dataVencimento       DateTime            @db.Date
+  // Mês a que a despesa se refere — pode ser DIFERENTE do mês de dataVencimento (ex.: aluguel usado
+  // em novembro, pago com vencimento em dezembro — prática real da imobiliária). Opcional/nulo pra
+  // despesas antigas, criadas antes deste campo existir: nesse caso, todo lugar que precisa da
+  // competência cai de volta pro mês de dataVencimento (ver mesDeCompetencia, módulo despesas/utils).
+  competencia          DateTime?           @db.Date
   dataPagamento        DateTime?           @db.Date
   status               status_despesa_enum @default(EM_ABERTO)
   comprovantePagamento Bytes?

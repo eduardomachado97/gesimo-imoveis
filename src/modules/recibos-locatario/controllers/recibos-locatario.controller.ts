@@ -53,29 +53,42 @@ export class RecibosLocatarioController {
     @ApiOperation({
         summary: 'Baixar o Recibo de Aluguel (locatário) em PDF',
         description:
-            'Nome/documento do locatário são resolvidos pelo FRONT (vêm de api-microservico-locatario) e enviados aqui só para exibição/impressão — igual ao recibo do locador.',
+            'Nome/documento do locatário e dos locadores (proprietários do imóvel) são resolvidos pelo FRONT ' +
+            '(vêm de api-microservico-locatario / api-locador) e enviados aqui só para exibição/impressão — ' +
+            'igual ao recibo do locador. "locadoresJson" é um array JSON de {idLocador, nome, documento?}.',
     })
     @ApiQuery({ name: 'idImovel', required: true, type: Number })
     @ApiQuery({ name: 'idLocatario', required: true, type: Number })
     @ApiQuery({ name: 'competencia', required: true, type: String, example: '2026-07-01' })
     @ApiQuery({ name: 'nomeLocatario', required: true, type: String })
     @ApiQuery({ name: 'documentoLocatario', required: false, type: String })
+    @ApiQuery({ name: 'locadoresJson', required: false, type: String, example: '[{"idLocador":10,"nome":"Maria da Silva","documento":"123.456.789-00"}]' })
     async baixarPdf(
         @Query('idImovel') idImovel: string,
         @Query('idLocatario') idLocatario: string,
         @Query('competencia') competencia: string,
         @Query('nomeLocatario') nomeLocatario: string,
         @Query('documentoLocatario') documentoLocatario: string | undefined,
+        @Query('locadoresJson') locadoresJson: string | undefined,
         @Res() res: Response,
     ) {
         const { idImovelNum, idLocatarioNum, competenciaData } = this.lerFiltros(idImovel, idLocatario, competencia);
         if (!nomeLocatario) throw new BadRequestException('Informe o "nomeLocatario".');
 
+        let locadores: { idLocador: number; nome: string; documento?: string | null }[] = [];
+        if (locadoresJson) {
+            try {
+                locadores = JSON.parse(locadoresJson);
+            } catch {
+                throw new BadRequestException('"locadoresJson" não é um JSON válido.');
+            }
+        }
+
         const { buffer, nomeArquivo } = await this.recibosLocatarioService.gerarPdf(
             idImovelNum,
             idLocatarioNum,
             competenciaData,
-            { locatario: { nome: nomeLocatario, documento: documentoLocatario } },
+            { locatario: { nome: nomeLocatario, documento: documentoLocatario }, locadores },
         );
 
         //Mesma estratégia de nome de arquivo com acento da Memória de Cálculo (RFC 5987): "filename"
