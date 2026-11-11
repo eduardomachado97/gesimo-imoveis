@@ -57,14 +57,24 @@ export class ImoveisService {
         return imoveis.map((imovel) => this.formatarImovel(imovel));
     }
 
-    async listarTodos() {
+    async listarTodos(status?: string) {
         //Aqui eu faço uma busca de todos os imóveis, trazendo os dados do endereço e dos proprietários relacionados.
         //O valor do aluguel não mora na tabela "imovel" — quem dita o valor vigente é o contrato de
         //locação ATIVO (ver contratolocacao.valorAluguel), por isso ele é trazido junto aqui: sem
         //isso a coluna "Valor" da listagem não tem de onde vir. "take: 1" é só uma garantia a mais
         //(a regra de negócio já impede dois contratos ATIVOS simultâneos no mesmo imóvel); "select"
         //mantém a listagem enxuta, sem expor dados do contrato que essa tela não usa.
+        //
+        //"status" aqui não é um booleano ativo/inativo como em locador/locatário: o enum do imóvel
+        //também carrega o estado comercial (DISPONIVEL/ALUGADO/VENDIDO), com INATIVO reaproveitado
+        //como a exclusão lógica (ver remover()). Por isso o filtro padrão (sem "status" informado)
+        //é "status != INATIVO" — mostra as 3 situações comerciais normalmente, só escondendo o que
+        //foi excluído — e só um "status" explícito (ex. "INATIVO", usado pela tela de Imóveis
+        //Inativados do ADMIN) restringe para exatamente aquele valor.
+        const filtroStatus = status ? { status: status as any } : { status: { not: 'INATIVO' as any } };
+
         const imoveis = await this.prisma.imovel.findMany({
+            where: filtroStatus,
             include: {
                 endereco: true,
                 propriedadeimovel: true,
@@ -291,6 +301,23 @@ export class ImoveisService {
             },
             include: {
                 endereco: true //Aqui vai retornar o objeto com o endereço para confirmação visual no front-end
+            }
+        });
+    }
+
+    // Reativação (ADMIN, ver controller): não há como saber qual era a situação comercial anterior
+    // ao INATIVO (não é guardada em lugar nenhum), então reativa sempre como DISPONIVEL — o corretor
+    // ajusta para ALUGADO/VENDIDO depois, pelo formulário de edição normal, se for o caso.
+    async reativar(id: number) {
+        await this.buscarPorId(id);
+
+        return await this.prisma.imovel.update({
+            where: { id },
+            data: {
+                status: 'DISPONIVEL' as any
+            },
+            include: {
+                endereco: true
             }
         });
     }

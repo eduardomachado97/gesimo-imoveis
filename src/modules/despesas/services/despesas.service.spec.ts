@@ -243,3 +243,38 @@ describe('DespesasService - liquidarDespesa', () => {
         expect(resultado.status).toBe('PAGA');
     });
 });
+
+describe('DespesasService - atualizarCompetencia', () => {
+    let service: DespesasService;
+    let prisma: any;
+
+    beforeEach(() => {
+        prisma = {
+            despesa: {
+                findUnique: jest.fn(),
+                update: jest.fn((args: any) => Promise.resolve({ id: BigInt(1), idContratoLocacao: BigInt(10), valor: 1000, ...args.data })),
+            },
+        };
+        service = new DespesasService(prisma);
+    });
+
+    it('404 quando a despesa não existe', async () => {
+        prisma.despesa.findUnique.mockResolvedValue(null);
+
+        await expect(service.atualizarCompetencia(99, new Date('2026-11-01'))).rejects.toThrow(NotFoundException);
+        expect(prisma.despesa.update).not.toHaveBeenCalled();
+    });
+
+    // Achado real: despesas já PAGAS (lançadas antes do campo "competencia" existir) são exatamente
+    // o caso mais comum que precisa dessa correção — nunca pode bloquear por status.
+    it('corrige a competência mesmo de uma despesa já PAGA, sem bloquear pelo status', async () => {
+        prisma.despesa.findUnique.mockResolvedValue({ id: BigInt(1) });
+
+        const resultado = await service.atualizarCompetencia(1, new Date('2026-11-01'));
+
+        expect(prisma.despesa.update).toHaveBeenCalledWith(
+            expect.objectContaining({ where: { id: BigInt(1) }, data: { competencia: new Date('2026-11-01') } }),
+        );
+        expect(resultado.competencia).toEqual(new Date('2026-11-01'));
+    });
+});

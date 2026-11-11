@@ -226,6 +226,28 @@ export class DespesasService {
         return Buffer.from(despesa.comprovantePagamento as any);
     }
 
+    //Correção pontual (ver AtualizarCompetenciaDto) — nunca bloqueia pelo status, ao contrário de
+    //deletarDespesa/liquidarDespesa: uma despesa já PAGA é exatamente o caso mais comum que precisa
+    //disso (lançada antes do campo existir, ou com o mês errado por engano).
+    async atualizarCompetencia(id: number, competencia: Date) {
+        const despesa = await this.prisma.despesa.findUnique({
+            where: { id: BigInt(id) },
+            select: { id: true },
+        });
+
+        if (!despesa) {
+            throw new NotFoundException(`Despesa com ID ${id} não encontrada.`);
+        }
+
+        const despesaAtualizada = await this.prisma.despesa.update({
+            where: { id: BigInt(id) },
+            data: { competencia },
+            select: CAMPOS_DESPESA,
+        });
+
+        return this.formatarDespesa(despesaAtualizada);
+    }
+
     async deletarDespesa(id: number) {
         const despesa = await this.prisma.despesa.findUnique({
             where: { id: BigInt(id) }

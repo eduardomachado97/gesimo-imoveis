@@ -120,4 +120,42 @@ describe('ImoveisService - regras de partilha de posse', () => {
         );
         expect(resultado[0].propriedadeimovel[0].idLocador).toBe('7');
     });
+
+    it('listarTodos sem status esconde os imóveis inativados', async () => {
+        await service.listarTodos();
+
+        expect(prisma.imovel.findMany).toHaveBeenCalledWith(
+            expect.objectContaining({
+                where: { status: { not: 'INATIVO' } },
+            }),
+        );
+    });
+
+    it('listarTodos com status=INATIVO traz só os inativados', async () => {
+        await service.listarTodos('INATIVO');
+
+        expect(prisma.imovel.findMany).toHaveBeenCalledWith(
+            expect.objectContaining({
+                where: { status: 'INATIVO' },
+            }),
+        );
+    });
+
+    it('reativar volta o status para DISPONIVEL', async () => {
+        await service.reativar(1);
+
+        expect(prisma.imovel.update).toHaveBeenCalledWith(
+            expect.objectContaining({
+                where: { id: 1 },
+                data: { status: 'DISPONIVEL' },
+            }),
+        );
+    });
+
+    it('reativar propaga 404 quando o imóvel não existe', async () => {
+        prisma.imovel.findUnique.mockResolvedValueOnce(null);
+
+        await expect(service.reativar(999)).rejects.toThrow('não encontrado');
+        expect(prisma.imovel.update).not.toHaveBeenCalled();
+    });
 });

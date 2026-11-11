@@ -1,5 +1,5 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { ImoveisService } from '../services/imoveis.service';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
@@ -32,12 +32,18 @@ export class ImoveisController {
 
     @Get()
     @Roles('USER', 'ADMIN') //Apenas corretores logados e administradores podem listar os imóveis
-    @ApiOperation({summary: 'Listar todos os imóveis', description: 'Retorna o catálogo completo de imóveis com seus endereços.'})
+    @ApiOperation({
+        summary: 'Listar todos os imóveis',
+        description:
+            'Retorna o catálogo completo de imóveis com seus endereços. Sem "status" informado, esconde os ' +
+            'inativados (exclusão lógica); "status=INATIVO" traz só os inativados (tela de reativação do ADMIN).',
+    })
+    @ApiQuery({name: 'status', required: false, description: 'Filtro opcional por status do imóvel.'})
     @ApiResponse({status: 200, description: 'Lista retornada com sucesso.'})
     @ApiResponse({status: 401, description: 'Token JWT ausente ou inválido'})
-    async listarImoveis() {
+    async listarImoveis(@Query('status') status?: string) {
         //Aqui estou delegando a busca para a camada de serviço
-        return await this.imoveisService.listarTodos()
+        return await this.imoveisService.listarTodos(status)
     }
 
     //Declarada antes de ':id' para que 'locador' não seja interpretado como ID
@@ -109,5 +115,15 @@ export class ImoveisController {
     @ApiOperation({summary: 'Excluir definitivamente um imóvel do catálogo'})
     async removerImovelDefinitivo(@Param('id', ParseIntPipe) id: number){
         return await this.imoveisService.removerDefinitivo(id);
+    }
+
+    @Patch(':id/reativar')
+    @Roles('ADMIN')
+    @ApiOperation({
+        summary: 'Reativar imóvel inativado',
+        description: 'Reativa um imóvel inativado (exclusão lógica), voltando seu status para DISPONIVEL.',
+    })
+    async reativarImovel(@Param('id', ParseIntPipe) id: number){
+        return await this.imoveisService.reativar(id);
     }
 }

@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiResponse, ApiQuer
 import { DespesasService } from '../services/despesas.service';
 import { CriarDespesaDto } from '../dto/criar-despesa.dto';
 import { CriarDespesaParceladaDto } from '../dto/criar-despesa-parcelada.dto';
+import { AtualizarCompetenciaDto } from '../dto/atualizar-competencia.dto';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
@@ -95,6 +96,19 @@ export class DespesasController {
         const dataPagamento = new Date(dataPagamentoStr);
 
         return await this.despesasService.liquidarDespesa(id, dataPagamento, file);
+    }
+
+    @Patch(':id/competencia')
+    @Roles('USER', 'ADMIN')
+    @ApiOperation({
+        summary: 'Corrigir o mês de referência (competência) de uma despesa já lançada',
+        description: 'Correção pontual — não bloqueia pelo status (inclusive despesas já PAGAS, o caso mais comum: lançadas antes deste campo existir).',
+    })
+    async atualizarCompetencia(
+        @Param('id', ParseIntPipe) id: number,
+        @Body() dto: AtualizarCompetenciaDto,
+    ) {
+        return await this.despesasService.atualizarCompetencia(id, dto.competencia);
     }
 
     @Get(':id/comprovante')
