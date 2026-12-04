@@ -46,4 +46,21 @@ export class CriarDespesaDto {
     @Type(() => Date)
     @IsDate()
     competencia?: Date;
+
+    @ApiPropertyOptional({
+        example: 3,
+        description:
+            'Imóvel a que a despesa pertence. Só faz diferença num contrato COMPARTILHADO por vários imóveis ' +
+            '(para saber de qual loja é); precisa ser um dos imóveis do contrato. Omitido = despesa do contrato inteiro.',
+    })
+    @IsOptional()
+    @IsNumber()
+    @IsPositive()
+    idImovel?: number;
+
+    @ApiPropertyOptional({ example: 3, nullable: true, description: 'Proprietário responsável (imóvel com vários donos): a despesa abate cheia só dele. Omitido/null = dividida pela posse.' })
+    @IsOptional()
+    @IsNumber()
+    @IsPositive()
+    idLocadorDestino?: number | null;
 }

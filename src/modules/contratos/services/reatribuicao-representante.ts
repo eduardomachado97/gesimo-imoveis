@@ -35,8 +35,9 @@ export async function reatribuirRepresentanteSeNecessario(
   proprietariosResultantes: ProprietarioResultante[],
   bloquearSeVazio: boolean,
 ): Promise<void> {
+  //Contrato de um imóvel só ou contrato compartilhado em que este imóvel entra como adicional
   const contratoAtivo = await prisma.contratolocacao.findFirst({
-    where: { idImovel, status: 'ATIVO' },
+    where: { status: 'ATIVO', OR: [{ idImovel }, { contratoimoveladicional: { some: { idImovel } } }] },
   });
 
   if (!contratoAtivo) return; // nenhum contrato ativo nesse imóvel — nada a reatribuir

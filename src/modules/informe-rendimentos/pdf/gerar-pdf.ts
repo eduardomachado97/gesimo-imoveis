@@ -28,6 +28,8 @@ export interface DadosPdfInforme {
         tipo: 'Urbano' | 'Rural';
     };
     contrato: { numero: string; dataInicio: string } | null; // dataInicio "AAAA-MM-DD"
+    //Informe de um GRUPO de imóveis: o documento soma as lojas e traz uma linha dizendo que é referente ao grupo
+    grupo?: { nome: string } | null;
     linhas: Array<{ mes: number; rendimentoBruto: number; valorComissao: number; impostoRetido: number }>;
     totais: { rendimentoBruto: number; valorComissao: number; impostoRetido: number };
 }
@@ -190,6 +192,7 @@ function desenharInformacoesComplementares(doc: PDFKit.PDFDocument, x0: number, 
     yAtual += 4;
 
     linha('Dados do Imóvel', { negrito: true });
+    if (dados.grupo) linha(`Referente ao grupo de imóveis: ${dados.grupo.nome} (soma das lojas abaixo)`, { negrito: true });
     const colunaContrato = x0 + 260;
     const colunaTipo = x0 + 420;
     doc.font('Helvetica').fontSize(9).fillColor(AZUL_ESCURO)

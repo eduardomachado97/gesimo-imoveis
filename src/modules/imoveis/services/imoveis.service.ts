@@ -1,10 +1,11 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import { Injectable, BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../database/prisma.service';
 import { CriarImovelDto } from '../dto/criar-imovel.dto';
 import { AtualizarImovelDto } from '../dto/atualizar-imovel.dto';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
 import { reatribuirRepresentanteSeNecessario } from '../../contratos/services/reatribuicao-representante';
+import { formatarEnderecoDoImovel } from '../../../common/utils/formatar-endereco';
 
 @Injectable()
 export class ImoveisService {
@@ -14,8 +15,22 @@ export class ImoveisService {
     //O Prisma traz idLocador da tabela propriedadeimovel (e o id de contratolocacao) como BigInt,
     //o que quebra o JSON. Esse helper converte para string antes de devolver ao front-end.
     private formatarImovel(imovel: any) {
+        const { inscricaoiptu, inscricaobombeiro, contratoimoveladicional, ...resto } = imovel;
+
+        //O imóvel que está num contrato COMPARTILHADO como "adicional" não é o principal de nenhum
+        //contrato: o contrato dele chega pelo vínculo e entra na mesma lista, marcado como compartilhado
+        //(o valor é um só para todos os imóveis do contrato, não o aluguel deste imóvel sozinho).
+        const contratosPeloVinculo = (contratoimoveladicional ?? []).map((vinculo: any) => ({
+            ...vinculo.contratolocacao,
+            compartilhado: true,
+        }));
+        const contratosComoPrincipal = (imovel.contratolocacao ?? []).map((contrato: any) => ({
+            ...contrato,
+            compartilhado: (contrato.contratoimoveladicional ?? []).length > 0,
+        }));
+
         return {
-            ...imovel,
+            ...resto,
             ...(imovel.propriedadeimovel && {
                 propriedadeimovel: imovel.propriedadeimovel.map((p: any) => ({
                     ...p,
@@ -23,10 +38,18 @@ export class ImoveisService {
                 })),
             }),
             ...(imovel.contratolocacao && {
-                contratolocacao: imovel.contratolocacao.map((c: any) => ({
+                contratolocacao: [...contratosComoPrincipal, ...contratosPeloVinculo].map(({ contratoimoveladicional: _, ...c }: any) => ({
                     ...c,
                     id: c.id.toString(),
                 })),
+            }),
+            // Achata a relação (linhas {id, numero}) pra um array simples de strings — é assim que
+            // o front consome e devolve (ver criar/atualizar abaixo).
+            ...(inscricaoiptu && {
+                inscricoesIPTU: inscricaoiptu.map((i: any) => i.numero),
+            }),
+            ...(inscricaobombeiro && {
+                inscricoesBombeiro: inscricaobombeiro.map((i: any) => i.numero),
             }),
         };
     }
@@ -78,9 +101,17 @@ export class ImoveisService {
             include: {
                 endereco: true,
                 propriedadeimovel: true,
+                inscricaoiptu: true,
+                inscricaobombeiro: true,
                 contratolocacao: {
                     where: { status: 'ATIVO' },
-                    select: { id: true, valorAluguel: true },
+                    select: { id: true, valorAluguel: true, contratoimoveladicional: { select: { idImovel: true } } },
+                    take: 1,
+                },
+                //Contrato compartilhado em que este imóvel entra como "adicional" (ver formatarImovel)
+                contratoimoveladicional: {
+                    where: { contratolocacao: { status: 'ATIVO' } },
+                    select: { contratolocacao: { select: { id: true, valorAluguel: true } } },
                     take: 1,
                 },
             }
@@ -92,7 +123,7 @@ export class ImoveisService {
     async buscarPorId(id: number) {
         const imovel = await this.prisma.imovel.findUnique({
             where: {id},
-            include: {endereco: true, propriedadeimovel: true}
+            include: {endereco: true, propriedadeimovel: true, inscricaoiptu: true, inscricaobombeiro: true}
         });
 
         //Se o banco não char o ID, vai ser disparado um erro 404 padronizado
@@ -150,19 +181,47 @@ export class ImoveisService {
             }
         }
 
+    //A inscrição de IPTU é única no sistema inteiro (uma inscrição não pode estar em dois imóveis).
+    //Checar antes de gravar permite dizer ONDE ela já está cadastrada, em vez de deixar o banco
+    //recusar com um erro técnico. "idImovelAtual" exclui o próprio imóvel na edição (que reenvia a
+    //lista completa, inclusive as inscrições que ele já tinha).
+    private async validarInscricoesIptuLivres(numeros: string[] | undefined, idImovelAtual?: number) {
+        if (!numeros || numeros.length === 0) return;
+
+        const repetida = numeros.find((numero, indice) => numeros.indexOf(numero) !== indice);
+        if (repetida) {
+            throw new BadRequestException(`A inscrição de IPTU "${repetida}" foi informada mais de uma vez.`);
+        }
+
+        const existente = await this.prisma.inscricaoiptu.findFirst({
+            where: {
+                numero: { in: numeros },
+                ...(idImovelAtual !== undefined && { idImovel: { not: idImovelAtual } }),
+            },
+            include: { imovel: { include: { endereco: true } } },
+        });
+
+        if (existente) {
+            const enderecoDoImovel = formatarEnderecoDoImovel(existente.imovel.endereco);
+            throw new ConflictException(
+                `A inscrição de IPTU "${existente.numero}" já está cadastrada no imóvel #${existente.idImovel} (${enderecoDoImovel}).`,
+            );
+        }
+    }
+
     async criar(dados: CriarImovelDto) {
         //Utilizo o recurso de 'Nested Writes' do Prisma para salvar o endereço, os proprietários
         //e o Imóvel na mesma transação. Assim, se um falhar, os outros sofrem rollback automático
-        const { proprietarios, ...dadosImovel } = dados;
+        const { proprietarios, inscricoesIPTU, inscricoesBombeiro, ...dadosImovel } = dados;
 
         if (proprietarios) {
             this.validarPartilha(proprietarios);
         }
 
+        await this.validarInscricoesIptuLivres(inscricoesIPTU);
+
         const imovelCriado = await this.prisma.imovel.create({
             data: {
-                inscricaoIPTU: dadosImovel.inscricaoIPTU,
-                inscricaoBombeiro: dadosImovel.inscricaoBombeiro,
                 metragem: dadosImovel.metragem,
                 classificacao: dadosImovel.classificacao,
                 tipologia: dadosImovel.tipologia,
@@ -179,11 +238,23 @@ export class ImoveisService {
                         })),
                     },
                 }),
+                ...(inscricoesIPTU && inscricoesIPTU.length > 0 && {
+                    inscricaoiptu: {
+                        create: inscricoesIPTU.map((numero) => ({ numero })),
+                    },
+                }),
+                ...(inscricoesBombeiro && inscricoesBombeiro.length > 0 && {
+                    inscricaobombeiro: {
+                        create: inscricoesBombeiro.map((numero) => ({ numero })),
+                    },
+                }),
             },
 
             include:{
                 endereco: true,
-                propriedadeimovel: true
+                propriedadeimovel: true,
+                inscricaoiptu: true,
+                inscricaobombeiro: true,
             }, //Retorno o objeto completo montado para o front-end
         });
 
@@ -194,12 +265,15 @@ export class ImoveisService {
         //Primeiro, garanto que o imóvel existe (se ele não existir, o buscarPorId já trava aqui)
         await this.buscarPorId(id);
 
-        //Separo o bloco de endereço e a lista de proprietários do resto dos dados para o Prisma atualizar corretamente
-        const { endereco, proprietarios, ...dadosImovel } = dados;
+        //Separo o bloco de endereço, a lista de proprietários e as listas de inscrições do resto dos
+        //dados para o Prisma atualizar corretamente
+        const { endereco, proprietarios, inscricoesIPTU, inscricoesBombeiro, ...dadosImovel } = dados;
 
         if (proprietarios) {
             this.validarPartilha(proprietarios);
         }
+
+        await this.validarInscricoesIptuLivres(inscricoesIPTU, id);
 
         const imovelAtualizado = await this.prisma.$transaction(async (prisma) => {
             //Se o corretor reenviou a lista de proprietários, substituo o vínculo antigo pelo novo
@@ -232,6 +306,29 @@ export class ImoveisService {
                 );
             }
 
+            //Mesmo padrão dos proprietários acima: se a lista foi enviada, substitui tudo (apaga e
+            //recria) — é o que permite tanto adicionar quanto excluir uma inscrição, já que o front
+            //sempre manda a lista completa de novo depois de editar.
+            if (inscricoesIPTU) {
+                await prisma.inscricaoiptu.deleteMany({ where: { idImovel: id } });
+
+                if (inscricoesIPTU.length > 0) {
+                    await prisma.inscricaoiptu.createMany({
+                        data: inscricoesIPTU.map((numero) => ({ idImovel: id, numero })),
+                    });
+                }
+            }
+
+            if (inscricoesBombeiro) {
+                await prisma.inscricaobombeiro.deleteMany({ where: { idImovel: id } });
+
+                if (inscricoesBombeiro.length > 0) {
+                    await prisma.inscricaobombeiro.createMany({
+                        data: inscricoesBombeiro.map((numero) => ({ idImovel: id, numero })),
+                    });
+                }
+            }
+
             return await prisma.imovel.update({
                 where: {id},
                 data: {
@@ -243,7 +340,7 @@ export class ImoveisService {
                         }
                     })
                 },
-                include: { endereco: true, propriedadeimovel: true }
+                include: { endereco: true, propriedadeimovel: true, inscricaoiptu: true, inscricaobombeiro: true }
             });
         });
 

@@ -24,6 +24,21 @@ export type endereco = $Result.DefaultSelection<Prisma.$enderecoPayload>
  */
 export type imovel = $Result.DefaultSelection<Prisma.$imovelPayload>
 /**
+ * Model grupoimovel
+ * 
+ */
+export type grupoimovel = $Result.DefaultSelection<Prisma.$grupoimovelPayload>
+/**
+ * Model inscricaoiptu
+ * 
+ */
+export type inscricaoiptu = $Result.DefaultSelection<Prisma.$inscricaoiptuPayload>
+/**
+ * Model inscricaobombeiro
+ * 
+ */
+export type inscricaobombeiro = $Result.DefaultSelection<Prisma.$inscricaobombeiroPayload>
+/**
  * Model propriedadeimovel
  * 
  */
@@ -33,6 +48,21 @@ export type propriedadeimovel = $Result.DefaultSelection<Prisma.$propriedadeimov
  * 
  */
 export type contratolocacao = $Result.DefaultSelection<Prisma.$contratolocacaoPayload>
+/**
+ * Model contratoimoveladicional
+ * 
+ */
+export type contratoimoveladicional = $Result.DefaultSelection<Prisma.$contratoimoveladicionalPayload>
+/**
+ * Model locatarioadicional
+ * 
+ */
+export type locatarioadicional = $Result.DefaultSelection<Prisma.$locatarioadicionalPayload>
+/**
+ * Model aditivocontrato
+ * 
+ */
+export type aditivocontrato = $Result.DefaultSelection<Prisma.$aditivocontratoPayload>
 /**
  * Model reajustecontrato
  * 
@@ -48,6 +78,16 @@ export type memoriacalculo = $Result.DefaultSelection<Prisma.$memoriacalculoPayl
  * 
  */
 export type memoriacalculoitem = $Result.DefaultSelection<Prisma.$memoriacalculoitemPayload>
+/**
+ * Model memoriagrupo
+ * 
+ */
+export type memoriagrupo = $Result.DefaultSelection<Prisma.$memoriagrupoPayload>
+/**
+ * Model memoriagrupoitem
+ * 
+ */
+export type memoriagrupoitem = $Result.DefaultSelection<Prisma.$memoriagrupoitemPayload>
 /**
  * Model despesa
  * 
@@ -108,10 +148,19 @@ export type status_imovel_enum = (typeof status_imovel_enum)[keyof typeof status
 export const status_contrato_enum: {
   ATIVO: 'ATIVO',
   ENCERRADO: 'ENCERRADO',
-  CANCELADO: 'CANCELADO'
+  CANCELADO: 'CANCELADO',
+  INATIVO: 'INATIVO'
 };
 
 export type status_contrato_enum = (typeof status_contrato_enum)[keyof typeof status_contrato_enum]
+
+
+export const status_aditivo_enum: {
+  ATIVO: 'ATIVO',
+  INATIVO: 'INATIVO'
+};
+
+export type status_aditivo_enum = (typeof status_aditivo_enum)[keyof typeof status_aditivo_enum]
 
 
 export const periodicidade_reajuste_enum: {
@@ -130,7 +179,9 @@ export const tipo_despesa_enum: {
   TAXA_BOMBEIRO: 'TAXA_BOMBEIRO',
   SEGURO_INCENDIO: 'SEGURO_INCENDIO',
   MANUTENCAO: 'MANUTENCAO',
-  OUTRA: 'OUTRA'
+  OUTRA: 'OUTRA',
+  ACRESCIMO: 'ACRESCIMO',
+  DESCONTO: 'DESCONTO'
 };
 
 export type tipo_despesa_enum = (typeof tipo_despesa_enum)[keyof typeof tipo_despesa_enum]
@@ -194,6 +245,10 @@ export const status_imovel_enum: typeof $Enums.status_imovel_enum
 export type status_contrato_enum = $Enums.status_contrato_enum
 
 export const status_contrato_enum: typeof $Enums.status_contrato_enum
+
+export type status_aditivo_enum = $Enums.status_aditivo_enum
+
+export const status_aditivo_enum: typeof $Enums.status_aditivo_enum
 
 export type periodicidade_reajuste_enum = $Enums.periodicidade_reajuste_enum
 
@@ -365,6 +420,36 @@ export class PrismaClient<
   get imovel(): Prisma.imovelDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.grupoimovel`: Exposes CRUD operations for the **grupoimovel** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Grupoimovels
+    * const grupoimovels = await prisma.grupoimovel.findMany()
+    * ```
+    */
+  get grupoimovel(): Prisma.grupoimovelDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.inscricaoiptu`: Exposes CRUD operations for the **inscricaoiptu** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Inscricaoiptus
+    * const inscricaoiptus = await prisma.inscricaoiptu.findMany()
+    * ```
+    */
+  get inscricaoiptu(): Prisma.inscricaoiptuDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.inscricaobombeiro`: Exposes CRUD operations for the **inscricaobombeiro** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Inscricaobombeiros
+    * const inscricaobombeiros = await prisma.inscricaobombeiro.findMany()
+    * ```
+    */
+  get inscricaobombeiro(): Prisma.inscricaobombeiroDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.propriedadeimovel`: Exposes CRUD operations for the **propriedadeimovel** model.
     * Example usage:
     * ```ts
@@ -383,6 +468,36 @@ export class PrismaClient<
     * ```
     */
   get contratolocacao(): Prisma.contratolocacaoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.contratoimoveladicional`: Exposes CRUD operations for the **contratoimoveladicional** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Contratoimoveladicionals
+    * const contratoimoveladicionals = await prisma.contratoimoveladicional.findMany()
+    * ```
+    */
+  get contratoimoveladicional(): Prisma.contratoimoveladicionalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.locatarioadicional`: Exposes CRUD operations for the **locatarioadicional** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Locatarioadicionals
+    * const locatarioadicionals = await prisma.locatarioadicional.findMany()
+    * ```
+    */
+  get locatarioadicional(): Prisma.locatarioadicionalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aditivocontrato`: Exposes CRUD operations for the **aditivocontrato** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Aditivocontratoes
+    * const aditivocontratoes = await prisma.aditivocontrato.findMany()
+    * ```
+    */
+  get aditivocontrato(): Prisma.aditivocontratoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.reajustecontrato`: Exposes CRUD operations for the **reajustecontrato** model.
@@ -413,6 +528,26 @@ export class PrismaClient<
     * ```
     */
   get memoriacalculoitem(): Prisma.memoriacalculoitemDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.memoriagrupo`: Exposes CRUD operations for the **memoriagrupo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Memoriagrupos
+    * const memoriagrupos = await prisma.memoriagrupo.findMany()
+    * ```
+    */
+  get memoriagrupo(): Prisma.memoriagrupoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.memoriagrupoitem`: Exposes CRUD operations for the **memoriagrupoitem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Memoriagrupoitems
+    * const memoriagrupoitems = await prisma.memoriagrupoitem.findMany()
+    * ```
+    */
+  get memoriagrupoitem(): Prisma.memoriagrupoitemDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.despesa`: Exposes CRUD operations for the **despesa** model.
@@ -889,11 +1024,19 @@ export namespace Prisma {
   export const ModelName: {
     endereco: 'endereco',
     imovel: 'imovel',
+    grupoimovel: 'grupoimovel',
+    inscricaoiptu: 'inscricaoiptu',
+    inscricaobombeiro: 'inscricaobombeiro',
     propriedadeimovel: 'propriedadeimovel',
     contratolocacao: 'contratolocacao',
+    contratoimoveladicional: 'contratoimoveladicional',
+    locatarioadicional: 'locatarioadicional',
+    aditivocontrato: 'aditivocontrato',
     reajustecontrato: 'reajustecontrato',
     memoriacalculo: 'memoriacalculo',
     memoriacalculoitem: 'memoriacalculoitem',
+    memoriagrupo: 'memoriagrupo',
+    memoriagrupoitem: 'memoriagrupoitem',
     despesa: 'despesa',
     tabelairrf: 'tabelairrf',
     faixairrf: 'faixairrf',
@@ -913,7 +1056,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "endereco" | "imovel" | "propriedadeimovel" | "contratolocacao" | "reajustecontrato" | "memoriacalculo" | "memoriacalculoitem" | "despesa" | "tabelairrf" | "faixairrf" | "indiceeconomico"
+      modelProps: "endereco" | "imovel" | "grupoimovel" | "inscricaoiptu" | "inscricaobombeiro" | "propriedadeimovel" | "contratolocacao" | "contratoimoveladicional" | "locatarioadicional" | "aditivocontrato" | "reajustecontrato" | "memoriacalculo" | "memoriacalculoitem" | "memoriagrupo" | "memoriagrupoitem" | "despesa" | "tabelairrf" | "faixairrf" | "indiceeconomico"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1049,6 +1192,204 @@ export namespace Prisma {
           }
         }
       }
+      grupoimovel: {
+        payload: Prisma.$grupoimovelPayload<ExtArgs>
+        fields: Prisma.grupoimovelFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.grupoimovelFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.grupoimovelFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload>
+          }
+          findFirst: {
+            args: Prisma.grupoimovelFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.grupoimovelFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload>
+          }
+          findMany: {
+            args: Prisma.grupoimovelFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload>[]
+          }
+          create: {
+            args: Prisma.grupoimovelCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload>
+          }
+          createMany: {
+            args: Prisma.grupoimovelCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.grupoimovelDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload>
+          }
+          update: {
+            args: Prisma.grupoimovelUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload>
+          }
+          deleteMany: {
+            args: Prisma.grupoimovelDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.grupoimovelUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.grupoimovelUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$grupoimovelPayload>
+          }
+          aggregate: {
+            args: Prisma.GrupoimovelAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGrupoimovel>
+          }
+          groupBy: {
+            args: Prisma.grupoimovelGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GrupoimovelGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.grupoimovelCountArgs<ExtArgs>
+            result: $Utils.Optional<GrupoimovelCountAggregateOutputType> | number
+          }
+        }
+      }
+      inscricaoiptu: {
+        payload: Prisma.$inscricaoiptuPayload<ExtArgs>
+        fields: Prisma.inscricaoiptuFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.inscricaoiptuFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.inscricaoiptuFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload>
+          }
+          findFirst: {
+            args: Prisma.inscricaoiptuFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.inscricaoiptuFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload>
+          }
+          findMany: {
+            args: Prisma.inscricaoiptuFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload>[]
+          }
+          create: {
+            args: Prisma.inscricaoiptuCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload>
+          }
+          createMany: {
+            args: Prisma.inscricaoiptuCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.inscricaoiptuDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload>
+          }
+          update: {
+            args: Prisma.inscricaoiptuUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload>
+          }
+          deleteMany: {
+            args: Prisma.inscricaoiptuDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.inscricaoiptuUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.inscricaoiptuUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaoiptuPayload>
+          }
+          aggregate: {
+            args: Prisma.InscricaoiptuAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInscricaoiptu>
+          }
+          groupBy: {
+            args: Prisma.inscricaoiptuGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InscricaoiptuGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.inscricaoiptuCountArgs<ExtArgs>
+            result: $Utils.Optional<InscricaoiptuCountAggregateOutputType> | number
+          }
+        }
+      }
+      inscricaobombeiro: {
+        payload: Prisma.$inscricaobombeiroPayload<ExtArgs>
+        fields: Prisma.inscricaobombeiroFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.inscricaobombeiroFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.inscricaobombeiroFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload>
+          }
+          findFirst: {
+            args: Prisma.inscricaobombeiroFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.inscricaobombeiroFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload>
+          }
+          findMany: {
+            args: Prisma.inscricaobombeiroFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload>[]
+          }
+          create: {
+            args: Prisma.inscricaobombeiroCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload>
+          }
+          createMany: {
+            args: Prisma.inscricaobombeiroCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.inscricaobombeiroDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload>
+          }
+          update: {
+            args: Prisma.inscricaobombeiroUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload>
+          }
+          deleteMany: {
+            args: Prisma.inscricaobombeiroDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.inscricaobombeiroUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.inscricaobombeiroUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$inscricaobombeiroPayload>
+          }
+          aggregate: {
+            args: Prisma.InscricaobombeiroAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInscricaobombeiro>
+          }
+          groupBy: {
+            args: Prisma.inscricaobombeiroGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InscricaobombeiroGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.inscricaobombeiroCountArgs<ExtArgs>
+            result: $Utils.Optional<InscricaobombeiroCountAggregateOutputType> | number
+          }
+        }
+      }
       propriedadeimovel: {
         payload: Prisma.$propriedadeimovelPayload<ExtArgs>
         fields: Prisma.propriedadeimovelFieldRefs
@@ -1178,6 +1519,204 @@ export namespace Prisma {
           count: {
             args: Prisma.contratolocacaoCountArgs<ExtArgs>
             result: $Utils.Optional<ContratolocacaoCountAggregateOutputType> | number
+          }
+        }
+      }
+      contratoimoveladicional: {
+        payload: Prisma.$contratoimoveladicionalPayload<ExtArgs>
+        fields: Prisma.contratoimoveladicionalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.contratoimoveladicionalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.contratoimoveladicionalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload>
+          }
+          findFirst: {
+            args: Prisma.contratoimoveladicionalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.contratoimoveladicionalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload>
+          }
+          findMany: {
+            args: Prisma.contratoimoveladicionalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload>[]
+          }
+          create: {
+            args: Prisma.contratoimoveladicionalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload>
+          }
+          createMany: {
+            args: Prisma.contratoimoveladicionalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.contratoimoveladicionalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload>
+          }
+          update: {
+            args: Prisma.contratoimoveladicionalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload>
+          }
+          deleteMany: {
+            args: Prisma.contratoimoveladicionalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.contratoimoveladicionalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.contratoimoveladicionalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$contratoimoveladicionalPayload>
+          }
+          aggregate: {
+            args: Prisma.ContratoimoveladicionalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateContratoimoveladicional>
+          }
+          groupBy: {
+            args: Prisma.contratoimoveladicionalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ContratoimoveladicionalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.contratoimoveladicionalCountArgs<ExtArgs>
+            result: $Utils.Optional<ContratoimoveladicionalCountAggregateOutputType> | number
+          }
+        }
+      }
+      locatarioadicional: {
+        payload: Prisma.$locatarioadicionalPayload<ExtArgs>
+        fields: Prisma.locatarioadicionalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.locatarioadicionalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.locatarioadicionalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload>
+          }
+          findFirst: {
+            args: Prisma.locatarioadicionalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.locatarioadicionalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload>
+          }
+          findMany: {
+            args: Prisma.locatarioadicionalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload>[]
+          }
+          create: {
+            args: Prisma.locatarioadicionalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload>
+          }
+          createMany: {
+            args: Prisma.locatarioadicionalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.locatarioadicionalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload>
+          }
+          update: {
+            args: Prisma.locatarioadicionalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload>
+          }
+          deleteMany: {
+            args: Prisma.locatarioadicionalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.locatarioadicionalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.locatarioadicionalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$locatarioadicionalPayload>
+          }
+          aggregate: {
+            args: Prisma.LocatarioadicionalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLocatarioadicional>
+          }
+          groupBy: {
+            args: Prisma.locatarioadicionalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LocatarioadicionalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.locatarioadicionalCountArgs<ExtArgs>
+            result: $Utils.Optional<LocatarioadicionalCountAggregateOutputType> | number
+          }
+        }
+      }
+      aditivocontrato: {
+        payload: Prisma.$aditivocontratoPayload<ExtArgs>
+        fields: Prisma.aditivocontratoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.aditivocontratoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.aditivocontratoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload>
+          }
+          findFirst: {
+            args: Prisma.aditivocontratoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.aditivocontratoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload>
+          }
+          findMany: {
+            args: Prisma.aditivocontratoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload>[]
+          }
+          create: {
+            args: Prisma.aditivocontratoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload>
+          }
+          createMany: {
+            args: Prisma.aditivocontratoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.aditivocontratoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload>
+          }
+          update: {
+            args: Prisma.aditivocontratoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload>
+          }
+          deleteMany: {
+            args: Prisma.aditivocontratoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.aditivocontratoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.aditivocontratoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$aditivocontratoPayload>
+          }
+          aggregate: {
+            args: Prisma.AditivocontratoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAditivocontrato>
+          }
+          groupBy: {
+            args: Prisma.aditivocontratoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AditivocontratoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.aditivocontratoCountArgs<ExtArgs>
+            result: $Utils.Optional<AditivocontratoCountAggregateOutputType> | number
           }
         }
       }
@@ -1376,6 +1915,138 @@ export namespace Prisma {
           count: {
             args: Prisma.memoriacalculoitemCountArgs<ExtArgs>
             result: $Utils.Optional<MemoriacalculoitemCountAggregateOutputType> | number
+          }
+        }
+      }
+      memoriagrupo: {
+        payload: Prisma.$memoriagrupoPayload<ExtArgs>
+        fields: Prisma.memoriagrupoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.memoriagrupoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.memoriagrupoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload>
+          }
+          findFirst: {
+            args: Prisma.memoriagrupoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.memoriagrupoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload>
+          }
+          findMany: {
+            args: Prisma.memoriagrupoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload>[]
+          }
+          create: {
+            args: Prisma.memoriagrupoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload>
+          }
+          createMany: {
+            args: Prisma.memoriagrupoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.memoriagrupoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload>
+          }
+          update: {
+            args: Prisma.memoriagrupoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload>
+          }
+          deleteMany: {
+            args: Prisma.memoriagrupoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.memoriagrupoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.memoriagrupoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoPayload>
+          }
+          aggregate: {
+            args: Prisma.MemoriagrupoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMemoriagrupo>
+          }
+          groupBy: {
+            args: Prisma.memoriagrupoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MemoriagrupoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.memoriagrupoCountArgs<ExtArgs>
+            result: $Utils.Optional<MemoriagrupoCountAggregateOutputType> | number
+          }
+        }
+      }
+      memoriagrupoitem: {
+        payload: Prisma.$memoriagrupoitemPayload<ExtArgs>
+        fields: Prisma.memoriagrupoitemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.memoriagrupoitemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.memoriagrupoitemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload>
+          }
+          findFirst: {
+            args: Prisma.memoriagrupoitemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.memoriagrupoitemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload>
+          }
+          findMany: {
+            args: Prisma.memoriagrupoitemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload>[]
+          }
+          create: {
+            args: Prisma.memoriagrupoitemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload>
+          }
+          createMany: {
+            args: Prisma.memoriagrupoitemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.memoriagrupoitemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload>
+          }
+          update: {
+            args: Prisma.memoriagrupoitemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload>
+          }
+          deleteMany: {
+            args: Prisma.memoriagrupoitemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.memoriagrupoitemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.memoriagrupoitemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$memoriagrupoitemPayload>
+          }
+          aggregate: {
+            args: Prisma.MemoriagrupoitemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMemoriagrupoitem>
+          }
+          groupBy: {
+            args: Prisma.memoriagrupoitemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MemoriagrupoitemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.memoriagrupoitemCountArgs<ExtArgs>
+            result: $Utils.Optional<MemoriagrupoitemCountAggregateOutputType> | number
           }
         }
       }
@@ -1753,11 +2424,19 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     endereco?: enderecoOmit
     imovel?: imovelOmit
+    grupoimovel?: grupoimovelOmit
+    inscricaoiptu?: inscricaoiptuOmit
+    inscricaobombeiro?: inscricaobombeiroOmit
     propriedadeimovel?: propriedadeimovelOmit
     contratolocacao?: contratolocacaoOmit
+    contratoimoveladicional?: contratoimoveladicionalOmit
+    locatarioadicional?: locatarioadicionalOmit
+    aditivocontrato?: aditivocontratoOmit
     reajustecontrato?: reajustecontratoOmit
     memoriacalculo?: memoriacalculoOmit
     memoriacalculoitem?: memoriacalculoitemOmit
+    memoriagrupo?: memoriagrupoOmit
+    memoriagrupoitem?: memoriagrupoitemOmit
     despesa?: despesaOmit
     tabelairrf?: tabelairrfOmit
     faixairrf?: faixairrfOmit
@@ -1874,14 +2553,20 @@ export namespace Prisma {
 
   export type ImovelCountOutputType = {
     contratolocacao: number
+    contratoimoveladicional: number
     propriedadeimovel: number
     memoriacalculo: number
+    inscricaoiptu: number
+    inscricaobombeiro: number
   }
 
   export type ImovelCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contratolocacao?: boolean | ImovelCountOutputTypeCountContratolocacaoArgs
+    contratoimoveladicional?: boolean | ImovelCountOutputTypeCountContratoimoveladicionalArgs
     propriedadeimovel?: boolean | ImovelCountOutputTypeCountPropriedadeimovelArgs
     memoriacalculo?: boolean | ImovelCountOutputTypeCountMemoriacalculoArgs
+    inscricaoiptu?: boolean | ImovelCountOutputTypeCountInscricaoiptuArgs
+    inscricaobombeiro?: boolean | ImovelCountOutputTypeCountInscricaobombeiroArgs
   }
 
   // Custom InputTypes
@@ -1905,6 +2590,13 @@ export namespace Prisma {
   /**
    * ImovelCountOutputType without action
    */
+  export type ImovelCountOutputTypeCountContratoimoveladicionalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: contratoimoveladicionalWhereInput
+  }
+
+  /**
+   * ImovelCountOutputType without action
+   */
   export type ImovelCountOutputTypeCountPropriedadeimovelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: propriedadeimovelWhereInput
   }
@@ -1916,6 +2608,51 @@ export namespace Prisma {
     where?: memoriacalculoWhereInput
   }
 
+  /**
+   * ImovelCountOutputType without action
+   */
+  export type ImovelCountOutputTypeCountInscricaoiptuArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: inscricaoiptuWhereInput
+  }
+
+  /**
+   * ImovelCountOutputType without action
+   */
+  export type ImovelCountOutputTypeCountInscricaobombeiroArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: inscricaobombeiroWhereInput
+  }
+
+
+  /**
+   * Count Type GrupoimovelCountOutputType
+   */
+
+  export type GrupoimovelCountOutputType = {
+    imovel: number
+  }
+
+  export type GrupoimovelCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    imovel?: boolean | GrupoimovelCountOutputTypeCountImovelArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * GrupoimovelCountOutputType without action
+   */
+  export type GrupoimovelCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoimovelCountOutputType
+     */
+    select?: GrupoimovelCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * GrupoimovelCountOutputType without action
+   */
+  export type GrupoimovelCountOutputTypeCountImovelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: imovelWhereInput
+  }
+
 
   /**
    * Count Type ContratolocacaoCountOutputType
@@ -1925,12 +2662,18 @@ export namespace Prisma {
     despesa: number
     reajustecontrato: number
     memoriacalculo: number
+    aditivocontrato: number
+    locatarioadicional: number
+    contratoimoveladicional: number
   }
 
   export type ContratolocacaoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     despesa?: boolean | ContratolocacaoCountOutputTypeCountDespesaArgs
     reajustecontrato?: boolean | ContratolocacaoCountOutputTypeCountReajustecontratoArgs
     memoriacalculo?: boolean | ContratolocacaoCountOutputTypeCountMemoriacalculoArgs
+    aditivocontrato?: boolean | ContratolocacaoCountOutputTypeCountAditivocontratoArgs
+    locatarioadicional?: boolean | ContratolocacaoCountOutputTypeCountLocatarioadicionalArgs
+    contratoimoveladicional?: boolean | ContratolocacaoCountOutputTypeCountContratoimoveladicionalArgs
   }
 
   // Custom InputTypes
@@ -1965,6 +2708,27 @@ export namespace Prisma {
     where?: memoriacalculoWhereInput
   }
 
+  /**
+   * ContratolocacaoCountOutputType without action
+   */
+  export type ContratolocacaoCountOutputTypeCountAditivocontratoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: aditivocontratoWhereInput
+  }
+
+  /**
+   * ContratolocacaoCountOutputType without action
+   */
+  export type ContratolocacaoCountOutputTypeCountLocatarioadicionalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: locatarioadicionalWhereInput
+  }
+
+  /**
+   * ContratolocacaoCountOutputType without action
+   */
+  export type ContratolocacaoCountOutputTypeCountContratoimoveladicionalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: contratoimoveladicionalWhereInput
+  }
+
 
   /**
    * Count Type MemoriacalculoCountOutputType
@@ -1994,6 +2758,37 @@ export namespace Prisma {
    */
   export type MemoriacalculoCountOutputTypeCountItensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: memoriacalculoitemWhereInput
+  }
+
+
+  /**
+   * Count Type MemoriagrupoCountOutputType
+   */
+
+  export type MemoriagrupoCountOutputType = {
+    itens: number
+  }
+
+  export type MemoriagrupoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    itens?: boolean | MemoriagrupoCountOutputTypeCountItensArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MemoriagrupoCountOutputType without action
+   */
+  export type MemoriagrupoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MemoriagrupoCountOutputType
+     */
+    select?: MemoriagrupoCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MemoriagrupoCountOutputType without action
+   */
+  export type MemoriagrupoCountOutputTypeCountItensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: memoriagrupoitemWhereInput
   }
 
 
@@ -2056,6 +2851,7 @@ export namespace Prisma {
     id: number | null
     rua: string | null
     numero: string | null
+    complemento: string | null
     bairro: string | null
     cidade: string | null
     estado: string | null
@@ -2066,6 +2862,7 @@ export namespace Prisma {
     id: number | null
     rua: string | null
     numero: string | null
+    complemento: string | null
     bairro: string | null
     cidade: string | null
     estado: string | null
@@ -2076,6 +2873,7 @@ export namespace Prisma {
     id: number
     rua: number
     numero: number
+    complemento: number
     bairro: number
     cidade: number
     estado: number
@@ -2096,6 +2894,7 @@ export namespace Prisma {
     id?: true
     rua?: true
     numero?: true
+    complemento?: true
     bairro?: true
     cidade?: true
     estado?: true
@@ -2106,6 +2905,7 @@ export namespace Prisma {
     id?: true
     rua?: true
     numero?: true
+    complemento?: true
     bairro?: true
     cidade?: true
     estado?: true
@@ -2116,6 +2916,7 @@ export namespace Prisma {
     id?: true
     rua?: true
     numero?: true
+    complemento?: true
     bairro?: true
     cidade?: true
     estado?: true
@@ -2213,6 +3014,7 @@ export namespace Prisma {
     id: number
     rua: string
     numero: string | null
+    complemento: string | null
     bairro: string
     cidade: string
     estado: string
@@ -2242,6 +3044,7 @@ export namespace Prisma {
     id?: boolean
     rua?: boolean
     numero?: boolean
+    complemento?: boolean
     bairro?: boolean
     cidade?: boolean
     estado?: boolean
@@ -2256,13 +3059,14 @@ export namespace Prisma {
     id?: boolean
     rua?: boolean
     numero?: boolean
+    complemento?: boolean
     bairro?: boolean
     cidade?: boolean
     estado?: boolean
     cep?: boolean
   }
 
-  export type enderecoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "rua" | "numero" | "bairro" | "cidade" | "estado" | "cep", ExtArgs["result"]["endereco"]>
+  export type enderecoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "rua" | "numero" | "complemento" | "bairro" | "cidade" | "estado" | "cep", ExtArgs["result"]["endereco"]>
   export type enderecoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     imovel?: boolean | endereco$imovelArgs<ExtArgs>
     _count?: boolean | EnderecoCountOutputTypeDefaultArgs<ExtArgs>
@@ -2277,6 +3081,7 @@ export namespace Prisma {
       id: number
       rua: string
       numero: string | null
+      complemento: string | null
       bairro: string
       cidade: string
       estado: string
@@ -2654,6 +3459,7 @@ export namespace Prisma {
     readonly id: FieldRef<"endereco", 'Int'>
     readonly rua: FieldRef<"endereco", 'String'>
     readonly numero: FieldRef<"endereco", 'String'>
+    readonly complemento: FieldRef<"endereco", 'String'>
     readonly bairro: FieldRef<"endereco", 'String'>
     readonly cidade: FieldRef<"endereco", 'String'>
     readonly estado: FieldRef<"endereco", 'String'>
@@ -3063,18 +3869,19 @@ export namespace Prisma {
   export type ImovelAvgAggregateOutputType = {
     id: number | null
     idEndereco: number | null
+    idGrupo: number | null
   }
 
   export type ImovelSumAggregateOutputType = {
     id: number | null
     idEndereco: number | null
+    idGrupo: number | null
   }
 
   export type ImovelMinAggregateOutputType = {
     id: number | null
     idEndereco: number | null
-    inscricaoIPTU: string | null
-    inscricaoBombeiro: string | null
+    idGrupo: number | null
     metragem: string | null
     dataCadastro: Date | null
     classificacao: $Enums.classificacao_enum | null
@@ -3085,8 +3892,7 @@ export namespace Prisma {
   export type ImovelMaxAggregateOutputType = {
     id: number | null
     idEndereco: number | null
-    inscricaoIPTU: string | null
-    inscricaoBombeiro: string | null
+    idGrupo: number | null
     metragem: string | null
     dataCadastro: Date | null
     classificacao: $Enums.classificacao_enum | null
@@ -3097,8 +3903,7 @@ export namespace Prisma {
   export type ImovelCountAggregateOutputType = {
     id: number
     idEndereco: number
-    inscricaoIPTU: number
-    inscricaoBombeiro: number
+    idGrupo: number
     metragem: number
     dataCadastro: number
     classificacao: number
@@ -3111,18 +3916,19 @@ export namespace Prisma {
   export type ImovelAvgAggregateInputType = {
     id?: true
     idEndereco?: true
+    idGrupo?: true
   }
 
   export type ImovelSumAggregateInputType = {
     id?: true
     idEndereco?: true
+    idGrupo?: true
   }
 
   export type ImovelMinAggregateInputType = {
     id?: true
     idEndereco?: true
-    inscricaoIPTU?: true
-    inscricaoBombeiro?: true
+    idGrupo?: true
     metragem?: true
     dataCadastro?: true
     classificacao?: true
@@ -3133,8 +3939,7 @@ export namespace Prisma {
   export type ImovelMaxAggregateInputType = {
     id?: true
     idEndereco?: true
-    inscricaoIPTU?: true
-    inscricaoBombeiro?: true
+    idGrupo?: true
     metragem?: true
     dataCadastro?: true
     classificacao?: true
@@ -3145,8 +3950,7 @@ export namespace Prisma {
   export type ImovelCountAggregateInputType = {
     id?: true
     idEndereco?: true
-    inscricaoIPTU?: true
-    inscricaoBombeiro?: true
+    idGrupo?: true
     metragem?: true
     dataCadastro?: true
     classificacao?: true
@@ -3244,8 +4048,7 @@ export namespace Prisma {
   export type ImovelGroupByOutputType = {
     id: number
     idEndereco: number
-    inscricaoIPTU: string | null
-    inscricaoBombeiro: string | null
+    idGrupo: number | null
     metragem: string | null
     dataCadastro: Date
     classificacao: $Enums.classificacao_enum
@@ -3275,17 +4078,20 @@ export namespace Prisma {
   export type imovelSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     idEndereco?: boolean
-    inscricaoIPTU?: boolean
-    inscricaoBombeiro?: boolean
+    idGrupo?: boolean
     metragem?: boolean
     dataCadastro?: boolean
     classificacao?: boolean
     tipologia?: boolean
     status?: boolean
     endereco?: boolean | enderecoDefaultArgs<ExtArgs>
+    grupo?: boolean | imovel$grupoArgs<ExtArgs>
     contratolocacao?: boolean | imovel$contratolocacaoArgs<ExtArgs>
+    contratoimoveladicional?: boolean | imovel$contratoimoveladicionalArgs<ExtArgs>
     propriedadeimovel?: boolean | imovel$propriedadeimovelArgs<ExtArgs>
     memoriacalculo?: boolean | imovel$memoriacalculoArgs<ExtArgs>
+    inscricaoiptu?: boolean | imovel$inscricaoiptuArgs<ExtArgs>
+    inscricaobombeiro?: boolean | imovel$inscricaobombeiroArgs<ExtArgs>
     _count?: boolean | ImovelCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["imovel"]>
 
@@ -3294,8 +4100,7 @@ export namespace Prisma {
   export type imovelSelectScalar = {
     id?: boolean
     idEndereco?: boolean
-    inscricaoIPTU?: boolean
-    inscricaoBombeiro?: boolean
+    idGrupo?: boolean
     metragem?: boolean
     dataCadastro?: boolean
     classificacao?: boolean
@@ -3303,12 +4108,16 @@ export namespace Prisma {
     status?: boolean
   }
 
-  export type imovelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idEndereco" | "inscricaoIPTU" | "inscricaoBombeiro" | "metragem" | "dataCadastro" | "classificacao" | "tipologia" | "status", ExtArgs["result"]["imovel"]>
+  export type imovelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idEndereco" | "idGrupo" | "metragem" | "dataCadastro" | "classificacao" | "tipologia" | "status", ExtArgs["result"]["imovel"]>
   export type imovelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     endereco?: boolean | enderecoDefaultArgs<ExtArgs>
+    grupo?: boolean | imovel$grupoArgs<ExtArgs>
     contratolocacao?: boolean | imovel$contratolocacaoArgs<ExtArgs>
+    contratoimoveladicional?: boolean | imovel$contratoimoveladicionalArgs<ExtArgs>
     propriedadeimovel?: boolean | imovel$propriedadeimovelArgs<ExtArgs>
     memoriacalculo?: boolean | imovel$memoriacalculoArgs<ExtArgs>
+    inscricaoiptu?: boolean | imovel$inscricaoiptuArgs<ExtArgs>
+    inscricaobombeiro?: boolean | imovel$inscricaobombeiroArgs<ExtArgs>
     _count?: boolean | ImovelCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -3316,15 +4125,18 @@ export namespace Prisma {
     name: "imovel"
     objects: {
       endereco: Prisma.$enderecoPayload<ExtArgs>
+      grupo: Prisma.$grupoimovelPayload<ExtArgs> | null
       contratolocacao: Prisma.$contratolocacaoPayload<ExtArgs>[]
+      contratoimoveladicional: Prisma.$contratoimoveladicionalPayload<ExtArgs>[]
       propriedadeimovel: Prisma.$propriedadeimovelPayload<ExtArgs>[]
       memoriacalculo: Prisma.$memoriacalculoPayload<ExtArgs>[]
+      inscricaoiptu: Prisma.$inscricaoiptuPayload<ExtArgs>[]
+      inscricaobombeiro: Prisma.$inscricaobombeiroPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       idEndereco: number
-      inscricaoIPTU: string | null
-      inscricaoBombeiro: string | null
+      idGrupo: number | null
       metragem: string | null
       dataCadastro: Date
       classificacao: $Enums.classificacao_enum
@@ -3671,9 +4483,13 @@ export namespace Prisma {
   export interface Prisma__imovelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     endereco<T extends enderecoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, enderecoDefaultArgs<ExtArgs>>): Prisma__enderecoClient<$Result.GetResult<Prisma.$enderecoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    grupo<T extends imovel$grupoArgs<ExtArgs> = {}>(args?: Subset<T, imovel$grupoArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     contratolocacao<T extends imovel$contratolocacaoArgs<ExtArgs> = {}>(args?: Subset<T, imovel$contratolocacaoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$contratolocacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    contratoimoveladicional<T extends imovel$contratoimoveladicionalArgs<ExtArgs> = {}>(args?: Subset<T, imovel$contratoimoveladicionalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     propriedadeimovel<T extends imovel$propriedadeimovelArgs<ExtArgs> = {}>(args?: Subset<T, imovel$propriedadeimovelArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$propriedadeimovelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     memoriacalculo<T extends imovel$memoriacalculoArgs<ExtArgs> = {}>(args?: Subset<T, imovel$memoriacalculoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$memoriacalculoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    inscricaoiptu<T extends imovel$inscricaoiptuArgs<ExtArgs> = {}>(args?: Subset<T, imovel$inscricaoiptuArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    inscricaobombeiro<T extends imovel$inscricaobombeiroArgs<ExtArgs> = {}>(args?: Subset<T, imovel$inscricaobombeiroArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3705,8 +4521,7 @@ export namespace Prisma {
   interface imovelFieldRefs {
     readonly id: FieldRef<"imovel", 'Int'>
     readonly idEndereco: FieldRef<"imovel", 'Int'>
-    readonly inscricaoIPTU: FieldRef<"imovel", 'String'>
-    readonly inscricaoBombeiro: FieldRef<"imovel", 'String'>
+    readonly idGrupo: FieldRef<"imovel", 'Int'>
     readonly metragem: FieldRef<"imovel", 'String'>
     readonly dataCadastro: FieldRef<"imovel", 'DateTime'>
     readonly classificacao: FieldRef<"imovel", 'classificacao_enum'>
@@ -4060,6 +4875,25 @@ export namespace Prisma {
   }
 
   /**
+   * imovel.grupo
+   */
+  export type imovel$grupoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    where?: grupoimovelWhereInput
+  }
+
+  /**
    * imovel.contratolocacao
    */
   export type imovel$contratolocacaoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4081,6 +4915,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ContratolocacaoScalarFieldEnum | ContratolocacaoScalarFieldEnum[]
+  }
+
+  /**
+   * imovel.contratoimoveladicional
+   */
+  export type imovel$contratoimoveladicionalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    where?: contratoimoveladicionalWhereInput
+    orderBy?: contratoimoveladicionalOrderByWithRelationInput | contratoimoveladicionalOrderByWithRelationInput[]
+    cursor?: contratoimoveladicionalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ContratoimoveladicionalScalarFieldEnum | ContratoimoveladicionalScalarFieldEnum[]
   }
 
   /**
@@ -4132,6 +4990,54 @@ export namespace Prisma {
   }
 
   /**
+   * imovel.inscricaoiptu
+   */
+  export type imovel$inscricaoiptuArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    where?: inscricaoiptuWhereInput
+    orderBy?: inscricaoiptuOrderByWithRelationInput | inscricaoiptuOrderByWithRelationInput[]
+    cursor?: inscricaoiptuWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InscricaoiptuScalarFieldEnum | InscricaoiptuScalarFieldEnum[]
+  }
+
+  /**
+   * imovel.inscricaobombeiro
+   */
+  export type imovel$inscricaobombeiroArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    where?: inscricaobombeiroWhereInput
+    orderBy?: inscricaobombeiroOrderByWithRelationInput | inscricaobombeiroOrderByWithRelationInput[]
+    cursor?: inscricaobombeiroWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InscricaobombeiroScalarFieldEnum | InscricaobombeiroScalarFieldEnum[]
+  }
+
+  /**
    * imovel without action
    */
   export type imovelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4147,6 +5053,2878 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: imovelInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model grupoimovel
+   */
+
+  export type AggregateGrupoimovel = {
+    _count: GrupoimovelCountAggregateOutputType | null
+    _avg: GrupoimovelAvgAggregateOutputType | null
+    _sum: GrupoimovelSumAggregateOutputType | null
+    _min: GrupoimovelMinAggregateOutputType | null
+    _max: GrupoimovelMaxAggregateOutputType | null
+  }
+
+  export type GrupoimovelAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type GrupoimovelSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type GrupoimovelMinAggregateOutputType = {
+    id: number | null
+    nome: string | null
+    criadoEm: Date | null
+  }
+
+  export type GrupoimovelMaxAggregateOutputType = {
+    id: number | null
+    nome: string | null
+    criadoEm: Date | null
+  }
+
+  export type GrupoimovelCountAggregateOutputType = {
+    id: number
+    nome: number
+    criadoEm: number
+    _all: number
+  }
+
+
+  export type GrupoimovelAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type GrupoimovelSumAggregateInputType = {
+    id?: true
+  }
+
+  export type GrupoimovelMinAggregateInputType = {
+    id?: true
+    nome?: true
+    criadoEm?: true
+  }
+
+  export type GrupoimovelMaxAggregateInputType = {
+    id?: true
+    nome?: true
+    criadoEm?: true
+  }
+
+  export type GrupoimovelCountAggregateInputType = {
+    id?: true
+    nome?: true
+    criadoEm?: true
+    _all?: true
+  }
+
+  export type GrupoimovelAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which grupoimovel to aggregate.
+     */
+    where?: grupoimovelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of grupoimovels to fetch.
+     */
+    orderBy?: grupoimovelOrderByWithRelationInput | grupoimovelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: grupoimovelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` grupoimovels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` grupoimovels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned grupoimovels
+    **/
+    _count?: true | GrupoimovelCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: GrupoimovelAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: GrupoimovelSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GrupoimovelMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GrupoimovelMaxAggregateInputType
+  }
+
+  export type GetGrupoimovelAggregateType<T extends GrupoimovelAggregateArgs> = {
+        [P in keyof T & keyof AggregateGrupoimovel]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGrupoimovel[P]>
+      : GetScalarType<T[P], AggregateGrupoimovel[P]>
+  }
+
+
+
+
+  export type grupoimovelGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: grupoimovelWhereInput
+    orderBy?: grupoimovelOrderByWithAggregationInput | grupoimovelOrderByWithAggregationInput[]
+    by: GrupoimovelScalarFieldEnum[] | GrupoimovelScalarFieldEnum
+    having?: grupoimovelScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GrupoimovelCountAggregateInputType | true
+    _avg?: GrupoimovelAvgAggregateInputType
+    _sum?: GrupoimovelSumAggregateInputType
+    _min?: GrupoimovelMinAggregateInputType
+    _max?: GrupoimovelMaxAggregateInputType
+  }
+
+  export type GrupoimovelGroupByOutputType = {
+    id: number
+    nome: string
+    criadoEm: Date
+    _count: GrupoimovelCountAggregateOutputType | null
+    _avg: GrupoimovelAvgAggregateOutputType | null
+    _sum: GrupoimovelSumAggregateOutputType | null
+    _min: GrupoimovelMinAggregateOutputType | null
+    _max: GrupoimovelMaxAggregateOutputType | null
+  }
+
+  type GetGrupoimovelGroupByPayload<T extends grupoimovelGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GrupoimovelGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GrupoimovelGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GrupoimovelGroupByOutputType[P]>
+            : GetScalarType<T[P], GrupoimovelGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type grupoimovelSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    nome?: boolean
+    criadoEm?: boolean
+    imovel?: boolean | grupoimovel$imovelArgs<ExtArgs>
+    _count?: boolean | GrupoimovelCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["grupoimovel"]>
+
+
+
+  export type grupoimovelSelectScalar = {
+    id?: boolean
+    nome?: boolean
+    criadoEm?: boolean
+  }
+
+  export type grupoimovelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "criadoEm", ExtArgs["result"]["grupoimovel"]>
+  export type grupoimovelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    imovel?: boolean | grupoimovel$imovelArgs<ExtArgs>
+    _count?: boolean | GrupoimovelCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $grupoimovelPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "grupoimovel"
+    objects: {
+      imovel: Prisma.$imovelPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      nome: string
+      criadoEm: Date
+    }, ExtArgs["result"]["grupoimovel"]>
+    composites: {}
+  }
+
+  type grupoimovelGetPayload<S extends boolean | null | undefined | grupoimovelDefaultArgs> = $Result.GetResult<Prisma.$grupoimovelPayload, S>
+
+  type grupoimovelCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<grupoimovelFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GrupoimovelCountAggregateInputType | true
+    }
+
+  export interface grupoimovelDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['grupoimovel'], meta: { name: 'grupoimovel' } }
+    /**
+     * Find zero or one Grupoimovel that matches the filter.
+     * @param {grupoimovelFindUniqueArgs} args - Arguments to find a Grupoimovel
+     * @example
+     * // Get one Grupoimovel
+     * const grupoimovel = await prisma.grupoimovel.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends grupoimovelFindUniqueArgs>(args: SelectSubset<T, grupoimovelFindUniqueArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Grupoimovel that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {grupoimovelFindUniqueOrThrowArgs} args - Arguments to find a Grupoimovel
+     * @example
+     * // Get one Grupoimovel
+     * const grupoimovel = await prisma.grupoimovel.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends grupoimovelFindUniqueOrThrowArgs>(args: SelectSubset<T, grupoimovelFindUniqueOrThrowArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Grupoimovel that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {grupoimovelFindFirstArgs} args - Arguments to find a Grupoimovel
+     * @example
+     * // Get one Grupoimovel
+     * const grupoimovel = await prisma.grupoimovel.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends grupoimovelFindFirstArgs>(args?: SelectSubset<T, grupoimovelFindFirstArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Grupoimovel that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {grupoimovelFindFirstOrThrowArgs} args - Arguments to find a Grupoimovel
+     * @example
+     * // Get one Grupoimovel
+     * const grupoimovel = await prisma.grupoimovel.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends grupoimovelFindFirstOrThrowArgs>(args?: SelectSubset<T, grupoimovelFindFirstOrThrowArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Grupoimovels that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {grupoimovelFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Grupoimovels
+     * const grupoimovels = await prisma.grupoimovel.findMany()
+     * 
+     * // Get first 10 Grupoimovels
+     * const grupoimovels = await prisma.grupoimovel.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const grupoimovelWithIdOnly = await prisma.grupoimovel.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends grupoimovelFindManyArgs>(args?: SelectSubset<T, grupoimovelFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Grupoimovel.
+     * @param {grupoimovelCreateArgs} args - Arguments to create a Grupoimovel.
+     * @example
+     * // Create one Grupoimovel
+     * const Grupoimovel = await prisma.grupoimovel.create({
+     *   data: {
+     *     // ... data to create a Grupoimovel
+     *   }
+     * })
+     * 
+     */
+    create<T extends grupoimovelCreateArgs>(args: SelectSubset<T, grupoimovelCreateArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Grupoimovels.
+     * @param {grupoimovelCreateManyArgs} args - Arguments to create many Grupoimovels.
+     * @example
+     * // Create many Grupoimovels
+     * const grupoimovel = await prisma.grupoimovel.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends grupoimovelCreateManyArgs>(args?: SelectSubset<T, grupoimovelCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Grupoimovel.
+     * @param {grupoimovelDeleteArgs} args - Arguments to delete one Grupoimovel.
+     * @example
+     * // Delete one Grupoimovel
+     * const Grupoimovel = await prisma.grupoimovel.delete({
+     *   where: {
+     *     // ... filter to delete one Grupoimovel
+     *   }
+     * })
+     * 
+     */
+    delete<T extends grupoimovelDeleteArgs>(args: SelectSubset<T, grupoimovelDeleteArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Grupoimovel.
+     * @param {grupoimovelUpdateArgs} args - Arguments to update one Grupoimovel.
+     * @example
+     * // Update one Grupoimovel
+     * const grupoimovel = await prisma.grupoimovel.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends grupoimovelUpdateArgs>(args: SelectSubset<T, grupoimovelUpdateArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Grupoimovels.
+     * @param {grupoimovelDeleteManyArgs} args - Arguments to filter Grupoimovels to delete.
+     * @example
+     * // Delete a few Grupoimovels
+     * const { count } = await prisma.grupoimovel.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends grupoimovelDeleteManyArgs>(args?: SelectSubset<T, grupoimovelDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Grupoimovels.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {grupoimovelUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Grupoimovels
+     * const grupoimovel = await prisma.grupoimovel.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends grupoimovelUpdateManyArgs>(args: SelectSubset<T, grupoimovelUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Grupoimovel.
+     * @param {grupoimovelUpsertArgs} args - Arguments to update or create a Grupoimovel.
+     * @example
+     * // Update or create a Grupoimovel
+     * const grupoimovel = await prisma.grupoimovel.upsert({
+     *   create: {
+     *     // ... data to create a Grupoimovel
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Grupoimovel we want to update
+     *   }
+     * })
+     */
+    upsert<T extends grupoimovelUpsertArgs>(args: SelectSubset<T, grupoimovelUpsertArgs<ExtArgs>>): Prisma__grupoimovelClient<$Result.GetResult<Prisma.$grupoimovelPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Grupoimovels.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {grupoimovelCountArgs} args - Arguments to filter Grupoimovels to count.
+     * @example
+     * // Count the number of Grupoimovels
+     * const count = await prisma.grupoimovel.count({
+     *   where: {
+     *     // ... the filter for the Grupoimovels we want to count
+     *   }
+     * })
+    **/
+    count<T extends grupoimovelCountArgs>(
+      args?: Subset<T, grupoimovelCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GrupoimovelCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Grupoimovel.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrupoimovelAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GrupoimovelAggregateArgs>(args: Subset<T, GrupoimovelAggregateArgs>): Prisma.PrismaPromise<GetGrupoimovelAggregateType<T>>
+
+    /**
+     * Group by Grupoimovel.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {grupoimovelGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends grupoimovelGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: grupoimovelGroupByArgs['orderBy'] }
+        : { orderBy?: grupoimovelGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, grupoimovelGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGrupoimovelGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the grupoimovel model
+   */
+  readonly fields: grupoimovelFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for grupoimovel.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__grupoimovelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    imovel<T extends grupoimovel$imovelArgs<ExtArgs> = {}>(args?: Subset<T, grupoimovel$imovelArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$imovelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the grupoimovel model
+   */
+  interface grupoimovelFieldRefs {
+    readonly id: FieldRef<"grupoimovel", 'Int'>
+    readonly nome: FieldRef<"grupoimovel", 'String'>
+    readonly criadoEm: FieldRef<"grupoimovel", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * grupoimovel findUnique
+   */
+  export type grupoimovelFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * Filter, which grupoimovel to fetch.
+     */
+    where: grupoimovelWhereUniqueInput
+  }
+
+  /**
+   * grupoimovel findUniqueOrThrow
+   */
+  export type grupoimovelFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * Filter, which grupoimovel to fetch.
+     */
+    where: grupoimovelWhereUniqueInput
+  }
+
+  /**
+   * grupoimovel findFirst
+   */
+  export type grupoimovelFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * Filter, which grupoimovel to fetch.
+     */
+    where?: grupoimovelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of grupoimovels to fetch.
+     */
+    orderBy?: grupoimovelOrderByWithRelationInput | grupoimovelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for grupoimovels.
+     */
+    cursor?: grupoimovelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` grupoimovels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` grupoimovels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of grupoimovels.
+     */
+    distinct?: GrupoimovelScalarFieldEnum | GrupoimovelScalarFieldEnum[]
+  }
+
+  /**
+   * grupoimovel findFirstOrThrow
+   */
+  export type grupoimovelFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * Filter, which grupoimovel to fetch.
+     */
+    where?: grupoimovelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of grupoimovels to fetch.
+     */
+    orderBy?: grupoimovelOrderByWithRelationInput | grupoimovelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for grupoimovels.
+     */
+    cursor?: grupoimovelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` grupoimovels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` grupoimovels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of grupoimovels.
+     */
+    distinct?: GrupoimovelScalarFieldEnum | GrupoimovelScalarFieldEnum[]
+  }
+
+  /**
+   * grupoimovel findMany
+   */
+  export type grupoimovelFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * Filter, which grupoimovels to fetch.
+     */
+    where?: grupoimovelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of grupoimovels to fetch.
+     */
+    orderBy?: grupoimovelOrderByWithRelationInput | grupoimovelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing grupoimovels.
+     */
+    cursor?: grupoimovelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` grupoimovels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` grupoimovels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of grupoimovels.
+     */
+    distinct?: GrupoimovelScalarFieldEnum | GrupoimovelScalarFieldEnum[]
+  }
+
+  /**
+   * grupoimovel create
+   */
+  export type grupoimovelCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * The data needed to create a grupoimovel.
+     */
+    data: XOR<grupoimovelCreateInput, grupoimovelUncheckedCreateInput>
+  }
+
+  /**
+   * grupoimovel createMany
+   */
+  export type grupoimovelCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many grupoimovels.
+     */
+    data: grupoimovelCreateManyInput | grupoimovelCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * grupoimovel update
+   */
+  export type grupoimovelUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * The data needed to update a grupoimovel.
+     */
+    data: XOR<grupoimovelUpdateInput, grupoimovelUncheckedUpdateInput>
+    /**
+     * Choose, which grupoimovel to update.
+     */
+    where: grupoimovelWhereUniqueInput
+  }
+
+  /**
+   * grupoimovel updateMany
+   */
+  export type grupoimovelUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update grupoimovels.
+     */
+    data: XOR<grupoimovelUpdateManyMutationInput, grupoimovelUncheckedUpdateManyInput>
+    /**
+     * Filter which grupoimovels to update
+     */
+    where?: grupoimovelWhereInput
+    /**
+     * Limit how many grupoimovels to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * grupoimovel upsert
+   */
+  export type grupoimovelUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * The filter to search for the grupoimovel to update in case it exists.
+     */
+    where: grupoimovelWhereUniqueInput
+    /**
+     * In case the grupoimovel found by the `where` argument doesn't exist, create a new grupoimovel with this data.
+     */
+    create: XOR<grupoimovelCreateInput, grupoimovelUncheckedCreateInput>
+    /**
+     * In case the grupoimovel was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<grupoimovelUpdateInput, grupoimovelUncheckedUpdateInput>
+  }
+
+  /**
+   * grupoimovel delete
+   */
+  export type grupoimovelDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+    /**
+     * Filter which grupoimovel to delete.
+     */
+    where: grupoimovelWhereUniqueInput
+  }
+
+  /**
+   * grupoimovel deleteMany
+   */
+  export type grupoimovelDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which grupoimovels to delete
+     */
+    where?: grupoimovelWhereInput
+    /**
+     * Limit how many grupoimovels to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * grupoimovel.imovel
+   */
+  export type grupoimovel$imovelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the imovel
+     */
+    select?: imovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the imovel
+     */
+    omit?: imovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: imovelInclude<ExtArgs> | null
+    where?: imovelWhereInput
+    orderBy?: imovelOrderByWithRelationInput | imovelOrderByWithRelationInput[]
+    cursor?: imovelWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ImovelScalarFieldEnum | ImovelScalarFieldEnum[]
+  }
+
+  /**
+   * grupoimovel without action
+   */
+  export type grupoimovelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the grupoimovel
+     */
+    select?: grupoimovelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the grupoimovel
+     */
+    omit?: grupoimovelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: grupoimovelInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model inscricaoiptu
+   */
+
+  export type AggregateInscricaoiptu = {
+    _count: InscricaoiptuCountAggregateOutputType | null
+    _avg: InscricaoiptuAvgAggregateOutputType | null
+    _sum: InscricaoiptuSumAggregateOutputType | null
+    _min: InscricaoiptuMinAggregateOutputType | null
+    _max: InscricaoiptuMaxAggregateOutputType | null
+  }
+
+  export type InscricaoiptuAvgAggregateOutputType = {
+    id: number | null
+    idImovel: number | null
+  }
+
+  export type InscricaoiptuSumAggregateOutputType = {
+    id: number | null
+    idImovel: number | null
+  }
+
+  export type InscricaoiptuMinAggregateOutputType = {
+    id: number | null
+    idImovel: number | null
+    numero: string | null
+  }
+
+  export type InscricaoiptuMaxAggregateOutputType = {
+    id: number | null
+    idImovel: number | null
+    numero: string | null
+  }
+
+  export type InscricaoiptuCountAggregateOutputType = {
+    id: number
+    idImovel: number
+    numero: number
+    _all: number
+  }
+
+
+  export type InscricaoiptuAvgAggregateInputType = {
+    id?: true
+    idImovel?: true
+  }
+
+  export type InscricaoiptuSumAggregateInputType = {
+    id?: true
+    idImovel?: true
+  }
+
+  export type InscricaoiptuMinAggregateInputType = {
+    id?: true
+    idImovel?: true
+    numero?: true
+  }
+
+  export type InscricaoiptuMaxAggregateInputType = {
+    id?: true
+    idImovel?: true
+    numero?: true
+  }
+
+  export type InscricaoiptuCountAggregateInputType = {
+    id?: true
+    idImovel?: true
+    numero?: true
+    _all?: true
+  }
+
+  export type InscricaoiptuAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which inscricaoiptu to aggregate.
+     */
+    where?: inscricaoiptuWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of inscricaoiptus to fetch.
+     */
+    orderBy?: inscricaoiptuOrderByWithRelationInput | inscricaoiptuOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: inscricaoiptuWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` inscricaoiptus from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` inscricaoiptus.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned inscricaoiptus
+    **/
+    _count?: true | InscricaoiptuCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InscricaoiptuAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InscricaoiptuSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InscricaoiptuMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InscricaoiptuMaxAggregateInputType
+  }
+
+  export type GetInscricaoiptuAggregateType<T extends InscricaoiptuAggregateArgs> = {
+        [P in keyof T & keyof AggregateInscricaoiptu]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInscricaoiptu[P]>
+      : GetScalarType<T[P], AggregateInscricaoiptu[P]>
+  }
+
+
+
+
+  export type inscricaoiptuGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: inscricaoiptuWhereInput
+    orderBy?: inscricaoiptuOrderByWithAggregationInput | inscricaoiptuOrderByWithAggregationInput[]
+    by: InscricaoiptuScalarFieldEnum[] | InscricaoiptuScalarFieldEnum
+    having?: inscricaoiptuScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InscricaoiptuCountAggregateInputType | true
+    _avg?: InscricaoiptuAvgAggregateInputType
+    _sum?: InscricaoiptuSumAggregateInputType
+    _min?: InscricaoiptuMinAggregateInputType
+    _max?: InscricaoiptuMaxAggregateInputType
+  }
+
+  export type InscricaoiptuGroupByOutputType = {
+    id: number
+    idImovel: number
+    numero: string
+    _count: InscricaoiptuCountAggregateOutputType | null
+    _avg: InscricaoiptuAvgAggregateOutputType | null
+    _sum: InscricaoiptuSumAggregateOutputType | null
+    _min: InscricaoiptuMinAggregateOutputType | null
+    _max: InscricaoiptuMaxAggregateOutputType | null
+  }
+
+  type GetInscricaoiptuGroupByPayload<T extends inscricaoiptuGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InscricaoiptuGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InscricaoiptuGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InscricaoiptuGroupByOutputType[P]>
+            : GetScalarType<T[P], InscricaoiptuGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type inscricaoiptuSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idImovel?: boolean
+    numero?: boolean
+    imovel?: boolean | imovelDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["inscricaoiptu"]>
+
+
+
+  export type inscricaoiptuSelectScalar = {
+    id?: boolean
+    idImovel?: boolean
+    numero?: boolean
+  }
+
+  export type inscricaoiptuOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idImovel" | "numero", ExtArgs["result"]["inscricaoiptu"]>
+  export type inscricaoiptuInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    imovel?: boolean | imovelDefaultArgs<ExtArgs>
+  }
+
+  export type $inscricaoiptuPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "inscricaoiptu"
+    objects: {
+      imovel: Prisma.$imovelPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      idImovel: number
+      numero: string
+    }, ExtArgs["result"]["inscricaoiptu"]>
+    composites: {}
+  }
+
+  type inscricaoiptuGetPayload<S extends boolean | null | undefined | inscricaoiptuDefaultArgs> = $Result.GetResult<Prisma.$inscricaoiptuPayload, S>
+
+  type inscricaoiptuCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<inscricaoiptuFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InscricaoiptuCountAggregateInputType | true
+    }
+
+  export interface inscricaoiptuDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['inscricaoiptu'], meta: { name: 'inscricaoiptu' } }
+    /**
+     * Find zero or one Inscricaoiptu that matches the filter.
+     * @param {inscricaoiptuFindUniqueArgs} args - Arguments to find a Inscricaoiptu
+     * @example
+     * // Get one Inscricaoiptu
+     * const inscricaoiptu = await prisma.inscricaoiptu.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends inscricaoiptuFindUniqueArgs>(args: SelectSubset<T, inscricaoiptuFindUniqueArgs<ExtArgs>>): Prisma__inscricaoiptuClient<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Inscricaoiptu that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {inscricaoiptuFindUniqueOrThrowArgs} args - Arguments to find a Inscricaoiptu
+     * @example
+     * // Get one Inscricaoiptu
+     * const inscricaoiptu = await prisma.inscricaoiptu.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends inscricaoiptuFindUniqueOrThrowArgs>(args: SelectSubset<T, inscricaoiptuFindUniqueOrThrowArgs<ExtArgs>>): Prisma__inscricaoiptuClient<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Inscricaoiptu that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaoiptuFindFirstArgs} args - Arguments to find a Inscricaoiptu
+     * @example
+     * // Get one Inscricaoiptu
+     * const inscricaoiptu = await prisma.inscricaoiptu.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends inscricaoiptuFindFirstArgs>(args?: SelectSubset<T, inscricaoiptuFindFirstArgs<ExtArgs>>): Prisma__inscricaoiptuClient<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Inscricaoiptu that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaoiptuFindFirstOrThrowArgs} args - Arguments to find a Inscricaoiptu
+     * @example
+     * // Get one Inscricaoiptu
+     * const inscricaoiptu = await prisma.inscricaoiptu.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends inscricaoiptuFindFirstOrThrowArgs>(args?: SelectSubset<T, inscricaoiptuFindFirstOrThrowArgs<ExtArgs>>): Prisma__inscricaoiptuClient<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Inscricaoiptus that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaoiptuFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Inscricaoiptus
+     * const inscricaoiptus = await prisma.inscricaoiptu.findMany()
+     * 
+     * // Get first 10 Inscricaoiptus
+     * const inscricaoiptus = await prisma.inscricaoiptu.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const inscricaoiptuWithIdOnly = await prisma.inscricaoiptu.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends inscricaoiptuFindManyArgs>(args?: SelectSubset<T, inscricaoiptuFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Inscricaoiptu.
+     * @param {inscricaoiptuCreateArgs} args - Arguments to create a Inscricaoiptu.
+     * @example
+     * // Create one Inscricaoiptu
+     * const Inscricaoiptu = await prisma.inscricaoiptu.create({
+     *   data: {
+     *     // ... data to create a Inscricaoiptu
+     *   }
+     * })
+     * 
+     */
+    create<T extends inscricaoiptuCreateArgs>(args: SelectSubset<T, inscricaoiptuCreateArgs<ExtArgs>>): Prisma__inscricaoiptuClient<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Inscricaoiptus.
+     * @param {inscricaoiptuCreateManyArgs} args - Arguments to create many Inscricaoiptus.
+     * @example
+     * // Create many Inscricaoiptus
+     * const inscricaoiptu = await prisma.inscricaoiptu.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends inscricaoiptuCreateManyArgs>(args?: SelectSubset<T, inscricaoiptuCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Inscricaoiptu.
+     * @param {inscricaoiptuDeleteArgs} args - Arguments to delete one Inscricaoiptu.
+     * @example
+     * // Delete one Inscricaoiptu
+     * const Inscricaoiptu = await prisma.inscricaoiptu.delete({
+     *   where: {
+     *     // ... filter to delete one Inscricaoiptu
+     *   }
+     * })
+     * 
+     */
+    delete<T extends inscricaoiptuDeleteArgs>(args: SelectSubset<T, inscricaoiptuDeleteArgs<ExtArgs>>): Prisma__inscricaoiptuClient<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Inscricaoiptu.
+     * @param {inscricaoiptuUpdateArgs} args - Arguments to update one Inscricaoiptu.
+     * @example
+     * // Update one Inscricaoiptu
+     * const inscricaoiptu = await prisma.inscricaoiptu.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends inscricaoiptuUpdateArgs>(args: SelectSubset<T, inscricaoiptuUpdateArgs<ExtArgs>>): Prisma__inscricaoiptuClient<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Inscricaoiptus.
+     * @param {inscricaoiptuDeleteManyArgs} args - Arguments to filter Inscricaoiptus to delete.
+     * @example
+     * // Delete a few Inscricaoiptus
+     * const { count } = await prisma.inscricaoiptu.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends inscricaoiptuDeleteManyArgs>(args?: SelectSubset<T, inscricaoiptuDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Inscricaoiptus.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaoiptuUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Inscricaoiptus
+     * const inscricaoiptu = await prisma.inscricaoiptu.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends inscricaoiptuUpdateManyArgs>(args: SelectSubset<T, inscricaoiptuUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Inscricaoiptu.
+     * @param {inscricaoiptuUpsertArgs} args - Arguments to update or create a Inscricaoiptu.
+     * @example
+     * // Update or create a Inscricaoiptu
+     * const inscricaoiptu = await prisma.inscricaoiptu.upsert({
+     *   create: {
+     *     // ... data to create a Inscricaoiptu
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Inscricaoiptu we want to update
+     *   }
+     * })
+     */
+    upsert<T extends inscricaoiptuUpsertArgs>(args: SelectSubset<T, inscricaoiptuUpsertArgs<ExtArgs>>): Prisma__inscricaoiptuClient<$Result.GetResult<Prisma.$inscricaoiptuPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Inscricaoiptus.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaoiptuCountArgs} args - Arguments to filter Inscricaoiptus to count.
+     * @example
+     * // Count the number of Inscricaoiptus
+     * const count = await prisma.inscricaoiptu.count({
+     *   where: {
+     *     // ... the filter for the Inscricaoiptus we want to count
+     *   }
+     * })
+    **/
+    count<T extends inscricaoiptuCountArgs>(
+      args?: Subset<T, inscricaoiptuCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InscricaoiptuCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Inscricaoiptu.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InscricaoiptuAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InscricaoiptuAggregateArgs>(args: Subset<T, InscricaoiptuAggregateArgs>): Prisma.PrismaPromise<GetInscricaoiptuAggregateType<T>>
+
+    /**
+     * Group by Inscricaoiptu.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaoiptuGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends inscricaoiptuGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: inscricaoiptuGroupByArgs['orderBy'] }
+        : { orderBy?: inscricaoiptuGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, inscricaoiptuGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInscricaoiptuGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the inscricaoiptu model
+   */
+  readonly fields: inscricaoiptuFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for inscricaoiptu.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__inscricaoiptuClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    imovel<T extends imovelDefaultArgs<ExtArgs> = {}>(args?: Subset<T, imovelDefaultArgs<ExtArgs>>): Prisma__imovelClient<$Result.GetResult<Prisma.$imovelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the inscricaoiptu model
+   */
+  interface inscricaoiptuFieldRefs {
+    readonly id: FieldRef<"inscricaoiptu", 'Int'>
+    readonly idImovel: FieldRef<"inscricaoiptu", 'Int'>
+    readonly numero: FieldRef<"inscricaoiptu", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * inscricaoiptu findUnique
+   */
+  export type inscricaoiptuFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaoiptu to fetch.
+     */
+    where: inscricaoiptuWhereUniqueInput
+  }
+
+  /**
+   * inscricaoiptu findUniqueOrThrow
+   */
+  export type inscricaoiptuFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaoiptu to fetch.
+     */
+    where: inscricaoiptuWhereUniqueInput
+  }
+
+  /**
+   * inscricaoiptu findFirst
+   */
+  export type inscricaoiptuFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaoiptu to fetch.
+     */
+    where?: inscricaoiptuWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of inscricaoiptus to fetch.
+     */
+    orderBy?: inscricaoiptuOrderByWithRelationInput | inscricaoiptuOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for inscricaoiptus.
+     */
+    cursor?: inscricaoiptuWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` inscricaoiptus from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` inscricaoiptus.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of inscricaoiptus.
+     */
+    distinct?: InscricaoiptuScalarFieldEnum | InscricaoiptuScalarFieldEnum[]
+  }
+
+  /**
+   * inscricaoiptu findFirstOrThrow
+   */
+  export type inscricaoiptuFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaoiptu to fetch.
+     */
+    where?: inscricaoiptuWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of inscricaoiptus to fetch.
+     */
+    orderBy?: inscricaoiptuOrderByWithRelationInput | inscricaoiptuOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for inscricaoiptus.
+     */
+    cursor?: inscricaoiptuWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` inscricaoiptus from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` inscricaoiptus.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of inscricaoiptus.
+     */
+    distinct?: InscricaoiptuScalarFieldEnum | InscricaoiptuScalarFieldEnum[]
+  }
+
+  /**
+   * inscricaoiptu findMany
+   */
+  export type inscricaoiptuFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaoiptus to fetch.
+     */
+    where?: inscricaoiptuWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of inscricaoiptus to fetch.
+     */
+    orderBy?: inscricaoiptuOrderByWithRelationInput | inscricaoiptuOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing inscricaoiptus.
+     */
+    cursor?: inscricaoiptuWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` inscricaoiptus from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` inscricaoiptus.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of inscricaoiptus.
+     */
+    distinct?: InscricaoiptuScalarFieldEnum | InscricaoiptuScalarFieldEnum[]
+  }
+
+  /**
+   * inscricaoiptu create
+   */
+  export type inscricaoiptuCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * The data needed to create a inscricaoiptu.
+     */
+    data: XOR<inscricaoiptuCreateInput, inscricaoiptuUncheckedCreateInput>
+  }
+
+  /**
+   * inscricaoiptu createMany
+   */
+  export type inscricaoiptuCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many inscricaoiptus.
+     */
+    data: inscricaoiptuCreateManyInput | inscricaoiptuCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * inscricaoiptu update
+   */
+  export type inscricaoiptuUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * The data needed to update a inscricaoiptu.
+     */
+    data: XOR<inscricaoiptuUpdateInput, inscricaoiptuUncheckedUpdateInput>
+    /**
+     * Choose, which inscricaoiptu to update.
+     */
+    where: inscricaoiptuWhereUniqueInput
+  }
+
+  /**
+   * inscricaoiptu updateMany
+   */
+  export type inscricaoiptuUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update inscricaoiptus.
+     */
+    data: XOR<inscricaoiptuUpdateManyMutationInput, inscricaoiptuUncheckedUpdateManyInput>
+    /**
+     * Filter which inscricaoiptus to update
+     */
+    where?: inscricaoiptuWhereInput
+    /**
+     * Limit how many inscricaoiptus to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * inscricaoiptu upsert
+   */
+  export type inscricaoiptuUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * The filter to search for the inscricaoiptu to update in case it exists.
+     */
+    where: inscricaoiptuWhereUniqueInput
+    /**
+     * In case the inscricaoiptu found by the `where` argument doesn't exist, create a new inscricaoiptu with this data.
+     */
+    create: XOR<inscricaoiptuCreateInput, inscricaoiptuUncheckedCreateInput>
+    /**
+     * In case the inscricaoiptu was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<inscricaoiptuUpdateInput, inscricaoiptuUncheckedUpdateInput>
+  }
+
+  /**
+   * inscricaoiptu delete
+   */
+  export type inscricaoiptuDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+    /**
+     * Filter which inscricaoiptu to delete.
+     */
+    where: inscricaoiptuWhereUniqueInput
+  }
+
+  /**
+   * inscricaoiptu deleteMany
+   */
+  export type inscricaoiptuDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which inscricaoiptus to delete
+     */
+    where?: inscricaoiptuWhereInput
+    /**
+     * Limit how many inscricaoiptus to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * inscricaoiptu without action
+   */
+  export type inscricaoiptuDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaoiptu
+     */
+    select?: inscricaoiptuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaoiptu
+     */
+    omit?: inscricaoiptuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaoiptuInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model inscricaobombeiro
+   */
+
+  export type AggregateInscricaobombeiro = {
+    _count: InscricaobombeiroCountAggregateOutputType | null
+    _avg: InscricaobombeiroAvgAggregateOutputType | null
+    _sum: InscricaobombeiroSumAggregateOutputType | null
+    _min: InscricaobombeiroMinAggregateOutputType | null
+    _max: InscricaobombeiroMaxAggregateOutputType | null
+  }
+
+  export type InscricaobombeiroAvgAggregateOutputType = {
+    id: number | null
+    idImovel: number | null
+  }
+
+  export type InscricaobombeiroSumAggregateOutputType = {
+    id: number | null
+    idImovel: number | null
+  }
+
+  export type InscricaobombeiroMinAggregateOutputType = {
+    id: number | null
+    idImovel: number | null
+    numero: string | null
+  }
+
+  export type InscricaobombeiroMaxAggregateOutputType = {
+    id: number | null
+    idImovel: number | null
+    numero: string | null
+  }
+
+  export type InscricaobombeiroCountAggregateOutputType = {
+    id: number
+    idImovel: number
+    numero: number
+    _all: number
+  }
+
+
+  export type InscricaobombeiroAvgAggregateInputType = {
+    id?: true
+    idImovel?: true
+  }
+
+  export type InscricaobombeiroSumAggregateInputType = {
+    id?: true
+    idImovel?: true
+  }
+
+  export type InscricaobombeiroMinAggregateInputType = {
+    id?: true
+    idImovel?: true
+    numero?: true
+  }
+
+  export type InscricaobombeiroMaxAggregateInputType = {
+    id?: true
+    idImovel?: true
+    numero?: true
+  }
+
+  export type InscricaobombeiroCountAggregateInputType = {
+    id?: true
+    idImovel?: true
+    numero?: true
+    _all?: true
+  }
+
+  export type InscricaobombeiroAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which inscricaobombeiro to aggregate.
+     */
+    where?: inscricaobombeiroWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of inscricaobombeiros to fetch.
+     */
+    orderBy?: inscricaobombeiroOrderByWithRelationInput | inscricaobombeiroOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: inscricaobombeiroWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` inscricaobombeiros from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` inscricaobombeiros.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned inscricaobombeiros
+    **/
+    _count?: true | InscricaobombeiroCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InscricaobombeiroAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InscricaobombeiroSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InscricaobombeiroMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InscricaobombeiroMaxAggregateInputType
+  }
+
+  export type GetInscricaobombeiroAggregateType<T extends InscricaobombeiroAggregateArgs> = {
+        [P in keyof T & keyof AggregateInscricaobombeiro]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInscricaobombeiro[P]>
+      : GetScalarType<T[P], AggregateInscricaobombeiro[P]>
+  }
+
+
+
+
+  export type inscricaobombeiroGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: inscricaobombeiroWhereInput
+    orderBy?: inscricaobombeiroOrderByWithAggregationInput | inscricaobombeiroOrderByWithAggregationInput[]
+    by: InscricaobombeiroScalarFieldEnum[] | InscricaobombeiroScalarFieldEnum
+    having?: inscricaobombeiroScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InscricaobombeiroCountAggregateInputType | true
+    _avg?: InscricaobombeiroAvgAggregateInputType
+    _sum?: InscricaobombeiroSumAggregateInputType
+    _min?: InscricaobombeiroMinAggregateInputType
+    _max?: InscricaobombeiroMaxAggregateInputType
+  }
+
+  export type InscricaobombeiroGroupByOutputType = {
+    id: number
+    idImovel: number
+    numero: string
+    _count: InscricaobombeiroCountAggregateOutputType | null
+    _avg: InscricaobombeiroAvgAggregateOutputType | null
+    _sum: InscricaobombeiroSumAggregateOutputType | null
+    _min: InscricaobombeiroMinAggregateOutputType | null
+    _max: InscricaobombeiroMaxAggregateOutputType | null
+  }
+
+  type GetInscricaobombeiroGroupByPayload<T extends inscricaobombeiroGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InscricaobombeiroGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InscricaobombeiroGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InscricaobombeiroGroupByOutputType[P]>
+            : GetScalarType<T[P], InscricaobombeiroGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type inscricaobombeiroSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idImovel?: boolean
+    numero?: boolean
+    imovel?: boolean | imovelDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["inscricaobombeiro"]>
+
+
+
+  export type inscricaobombeiroSelectScalar = {
+    id?: boolean
+    idImovel?: boolean
+    numero?: boolean
+  }
+
+  export type inscricaobombeiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idImovel" | "numero", ExtArgs["result"]["inscricaobombeiro"]>
+  export type inscricaobombeiroInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    imovel?: boolean | imovelDefaultArgs<ExtArgs>
+  }
+
+  export type $inscricaobombeiroPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "inscricaobombeiro"
+    objects: {
+      imovel: Prisma.$imovelPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      idImovel: number
+      numero: string
+    }, ExtArgs["result"]["inscricaobombeiro"]>
+    composites: {}
+  }
+
+  type inscricaobombeiroGetPayload<S extends boolean | null | undefined | inscricaobombeiroDefaultArgs> = $Result.GetResult<Prisma.$inscricaobombeiroPayload, S>
+
+  type inscricaobombeiroCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<inscricaobombeiroFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InscricaobombeiroCountAggregateInputType | true
+    }
+
+  export interface inscricaobombeiroDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['inscricaobombeiro'], meta: { name: 'inscricaobombeiro' } }
+    /**
+     * Find zero or one Inscricaobombeiro that matches the filter.
+     * @param {inscricaobombeiroFindUniqueArgs} args - Arguments to find a Inscricaobombeiro
+     * @example
+     * // Get one Inscricaobombeiro
+     * const inscricaobombeiro = await prisma.inscricaobombeiro.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends inscricaobombeiroFindUniqueArgs>(args: SelectSubset<T, inscricaobombeiroFindUniqueArgs<ExtArgs>>): Prisma__inscricaobombeiroClient<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Inscricaobombeiro that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {inscricaobombeiroFindUniqueOrThrowArgs} args - Arguments to find a Inscricaobombeiro
+     * @example
+     * // Get one Inscricaobombeiro
+     * const inscricaobombeiro = await prisma.inscricaobombeiro.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends inscricaobombeiroFindUniqueOrThrowArgs>(args: SelectSubset<T, inscricaobombeiroFindUniqueOrThrowArgs<ExtArgs>>): Prisma__inscricaobombeiroClient<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Inscricaobombeiro that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaobombeiroFindFirstArgs} args - Arguments to find a Inscricaobombeiro
+     * @example
+     * // Get one Inscricaobombeiro
+     * const inscricaobombeiro = await prisma.inscricaobombeiro.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends inscricaobombeiroFindFirstArgs>(args?: SelectSubset<T, inscricaobombeiroFindFirstArgs<ExtArgs>>): Prisma__inscricaobombeiroClient<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Inscricaobombeiro that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaobombeiroFindFirstOrThrowArgs} args - Arguments to find a Inscricaobombeiro
+     * @example
+     * // Get one Inscricaobombeiro
+     * const inscricaobombeiro = await prisma.inscricaobombeiro.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends inscricaobombeiroFindFirstOrThrowArgs>(args?: SelectSubset<T, inscricaobombeiroFindFirstOrThrowArgs<ExtArgs>>): Prisma__inscricaobombeiroClient<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Inscricaobombeiros that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaobombeiroFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Inscricaobombeiros
+     * const inscricaobombeiros = await prisma.inscricaobombeiro.findMany()
+     * 
+     * // Get first 10 Inscricaobombeiros
+     * const inscricaobombeiros = await prisma.inscricaobombeiro.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const inscricaobombeiroWithIdOnly = await prisma.inscricaobombeiro.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends inscricaobombeiroFindManyArgs>(args?: SelectSubset<T, inscricaobombeiroFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Inscricaobombeiro.
+     * @param {inscricaobombeiroCreateArgs} args - Arguments to create a Inscricaobombeiro.
+     * @example
+     * // Create one Inscricaobombeiro
+     * const Inscricaobombeiro = await prisma.inscricaobombeiro.create({
+     *   data: {
+     *     // ... data to create a Inscricaobombeiro
+     *   }
+     * })
+     * 
+     */
+    create<T extends inscricaobombeiroCreateArgs>(args: SelectSubset<T, inscricaobombeiroCreateArgs<ExtArgs>>): Prisma__inscricaobombeiroClient<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Inscricaobombeiros.
+     * @param {inscricaobombeiroCreateManyArgs} args - Arguments to create many Inscricaobombeiros.
+     * @example
+     * // Create many Inscricaobombeiros
+     * const inscricaobombeiro = await prisma.inscricaobombeiro.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends inscricaobombeiroCreateManyArgs>(args?: SelectSubset<T, inscricaobombeiroCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Inscricaobombeiro.
+     * @param {inscricaobombeiroDeleteArgs} args - Arguments to delete one Inscricaobombeiro.
+     * @example
+     * // Delete one Inscricaobombeiro
+     * const Inscricaobombeiro = await prisma.inscricaobombeiro.delete({
+     *   where: {
+     *     // ... filter to delete one Inscricaobombeiro
+     *   }
+     * })
+     * 
+     */
+    delete<T extends inscricaobombeiroDeleteArgs>(args: SelectSubset<T, inscricaobombeiroDeleteArgs<ExtArgs>>): Prisma__inscricaobombeiroClient<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Inscricaobombeiro.
+     * @param {inscricaobombeiroUpdateArgs} args - Arguments to update one Inscricaobombeiro.
+     * @example
+     * // Update one Inscricaobombeiro
+     * const inscricaobombeiro = await prisma.inscricaobombeiro.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends inscricaobombeiroUpdateArgs>(args: SelectSubset<T, inscricaobombeiroUpdateArgs<ExtArgs>>): Prisma__inscricaobombeiroClient<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Inscricaobombeiros.
+     * @param {inscricaobombeiroDeleteManyArgs} args - Arguments to filter Inscricaobombeiros to delete.
+     * @example
+     * // Delete a few Inscricaobombeiros
+     * const { count } = await prisma.inscricaobombeiro.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends inscricaobombeiroDeleteManyArgs>(args?: SelectSubset<T, inscricaobombeiroDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Inscricaobombeiros.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaobombeiroUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Inscricaobombeiros
+     * const inscricaobombeiro = await prisma.inscricaobombeiro.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends inscricaobombeiroUpdateManyArgs>(args: SelectSubset<T, inscricaobombeiroUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Inscricaobombeiro.
+     * @param {inscricaobombeiroUpsertArgs} args - Arguments to update or create a Inscricaobombeiro.
+     * @example
+     * // Update or create a Inscricaobombeiro
+     * const inscricaobombeiro = await prisma.inscricaobombeiro.upsert({
+     *   create: {
+     *     // ... data to create a Inscricaobombeiro
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Inscricaobombeiro we want to update
+     *   }
+     * })
+     */
+    upsert<T extends inscricaobombeiroUpsertArgs>(args: SelectSubset<T, inscricaobombeiroUpsertArgs<ExtArgs>>): Prisma__inscricaobombeiroClient<$Result.GetResult<Prisma.$inscricaobombeiroPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Inscricaobombeiros.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaobombeiroCountArgs} args - Arguments to filter Inscricaobombeiros to count.
+     * @example
+     * // Count the number of Inscricaobombeiros
+     * const count = await prisma.inscricaobombeiro.count({
+     *   where: {
+     *     // ... the filter for the Inscricaobombeiros we want to count
+     *   }
+     * })
+    **/
+    count<T extends inscricaobombeiroCountArgs>(
+      args?: Subset<T, inscricaobombeiroCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InscricaobombeiroCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Inscricaobombeiro.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InscricaobombeiroAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InscricaobombeiroAggregateArgs>(args: Subset<T, InscricaobombeiroAggregateArgs>): Prisma.PrismaPromise<GetInscricaobombeiroAggregateType<T>>
+
+    /**
+     * Group by Inscricaobombeiro.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {inscricaobombeiroGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends inscricaobombeiroGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: inscricaobombeiroGroupByArgs['orderBy'] }
+        : { orderBy?: inscricaobombeiroGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, inscricaobombeiroGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInscricaobombeiroGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the inscricaobombeiro model
+   */
+  readonly fields: inscricaobombeiroFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for inscricaobombeiro.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__inscricaobombeiroClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    imovel<T extends imovelDefaultArgs<ExtArgs> = {}>(args?: Subset<T, imovelDefaultArgs<ExtArgs>>): Prisma__imovelClient<$Result.GetResult<Prisma.$imovelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the inscricaobombeiro model
+   */
+  interface inscricaobombeiroFieldRefs {
+    readonly id: FieldRef<"inscricaobombeiro", 'Int'>
+    readonly idImovel: FieldRef<"inscricaobombeiro", 'Int'>
+    readonly numero: FieldRef<"inscricaobombeiro", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * inscricaobombeiro findUnique
+   */
+  export type inscricaobombeiroFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaobombeiro to fetch.
+     */
+    where: inscricaobombeiroWhereUniqueInput
+  }
+
+  /**
+   * inscricaobombeiro findUniqueOrThrow
+   */
+  export type inscricaobombeiroFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaobombeiro to fetch.
+     */
+    where: inscricaobombeiroWhereUniqueInput
+  }
+
+  /**
+   * inscricaobombeiro findFirst
+   */
+  export type inscricaobombeiroFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaobombeiro to fetch.
+     */
+    where?: inscricaobombeiroWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of inscricaobombeiros to fetch.
+     */
+    orderBy?: inscricaobombeiroOrderByWithRelationInput | inscricaobombeiroOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for inscricaobombeiros.
+     */
+    cursor?: inscricaobombeiroWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` inscricaobombeiros from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` inscricaobombeiros.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of inscricaobombeiros.
+     */
+    distinct?: InscricaobombeiroScalarFieldEnum | InscricaobombeiroScalarFieldEnum[]
+  }
+
+  /**
+   * inscricaobombeiro findFirstOrThrow
+   */
+  export type inscricaobombeiroFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaobombeiro to fetch.
+     */
+    where?: inscricaobombeiroWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of inscricaobombeiros to fetch.
+     */
+    orderBy?: inscricaobombeiroOrderByWithRelationInput | inscricaobombeiroOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for inscricaobombeiros.
+     */
+    cursor?: inscricaobombeiroWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` inscricaobombeiros from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` inscricaobombeiros.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of inscricaobombeiros.
+     */
+    distinct?: InscricaobombeiroScalarFieldEnum | InscricaobombeiroScalarFieldEnum[]
+  }
+
+  /**
+   * inscricaobombeiro findMany
+   */
+  export type inscricaobombeiroFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * Filter, which inscricaobombeiros to fetch.
+     */
+    where?: inscricaobombeiroWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of inscricaobombeiros to fetch.
+     */
+    orderBy?: inscricaobombeiroOrderByWithRelationInput | inscricaobombeiroOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing inscricaobombeiros.
+     */
+    cursor?: inscricaobombeiroWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` inscricaobombeiros from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` inscricaobombeiros.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of inscricaobombeiros.
+     */
+    distinct?: InscricaobombeiroScalarFieldEnum | InscricaobombeiroScalarFieldEnum[]
+  }
+
+  /**
+   * inscricaobombeiro create
+   */
+  export type inscricaobombeiroCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * The data needed to create a inscricaobombeiro.
+     */
+    data: XOR<inscricaobombeiroCreateInput, inscricaobombeiroUncheckedCreateInput>
+  }
+
+  /**
+   * inscricaobombeiro createMany
+   */
+  export type inscricaobombeiroCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many inscricaobombeiros.
+     */
+    data: inscricaobombeiroCreateManyInput | inscricaobombeiroCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * inscricaobombeiro update
+   */
+  export type inscricaobombeiroUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * The data needed to update a inscricaobombeiro.
+     */
+    data: XOR<inscricaobombeiroUpdateInput, inscricaobombeiroUncheckedUpdateInput>
+    /**
+     * Choose, which inscricaobombeiro to update.
+     */
+    where: inscricaobombeiroWhereUniqueInput
+  }
+
+  /**
+   * inscricaobombeiro updateMany
+   */
+  export type inscricaobombeiroUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update inscricaobombeiros.
+     */
+    data: XOR<inscricaobombeiroUpdateManyMutationInput, inscricaobombeiroUncheckedUpdateManyInput>
+    /**
+     * Filter which inscricaobombeiros to update
+     */
+    where?: inscricaobombeiroWhereInput
+    /**
+     * Limit how many inscricaobombeiros to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * inscricaobombeiro upsert
+   */
+  export type inscricaobombeiroUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * The filter to search for the inscricaobombeiro to update in case it exists.
+     */
+    where: inscricaobombeiroWhereUniqueInput
+    /**
+     * In case the inscricaobombeiro found by the `where` argument doesn't exist, create a new inscricaobombeiro with this data.
+     */
+    create: XOR<inscricaobombeiroCreateInput, inscricaobombeiroUncheckedCreateInput>
+    /**
+     * In case the inscricaobombeiro was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<inscricaobombeiroUpdateInput, inscricaobombeiroUncheckedUpdateInput>
+  }
+
+  /**
+   * inscricaobombeiro delete
+   */
+  export type inscricaobombeiroDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
+    /**
+     * Filter which inscricaobombeiro to delete.
+     */
+    where: inscricaobombeiroWhereUniqueInput
+  }
+
+  /**
+   * inscricaobombeiro deleteMany
+   */
+  export type inscricaobombeiroDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which inscricaobombeiros to delete
+     */
+    where?: inscricaobombeiroWhereInput
+    /**
+     * Limit how many inscricaobombeiros to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * inscricaobombeiro without action
+   */
+  export type inscricaobombeiroDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the inscricaobombeiro
+     */
+    select?: inscricaobombeiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the inscricaobombeiro
+     */
+    omit?: inscricaobombeiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: inscricaobombeiroInclude<ExtArgs> | null
   }
 
 
@@ -5157,6 +8935,8 @@ export namespace Prisma {
     idLocatario: bigint | null
     dataInicio: Date | null
     dataFim: Date | null
+    dataFimOriginal: Date | null
+    statusAnteriorInativacao: $Enums.status_contrato_enum | null
     dataReajuste: Date | null
     periodicidade: $Enums.periodicidade_reajuste_enum | null
     valorAluguel: Decimal | null
@@ -5173,6 +8953,8 @@ export namespace Prisma {
     idLocatario: bigint | null
     dataInicio: Date | null
     dataFim: Date | null
+    dataFimOriginal: Date | null
+    statusAnteriorInativacao: $Enums.status_contrato_enum | null
     dataReajuste: Date | null
     periodicidade: $Enums.periodicidade_reajuste_enum | null
     valorAluguel: Decimal | null
@@ -5189,6 +8971,8 @@ export namespace Prisma {
     idLocatario: number
     dataInicio: number
     dataFim: number
+    dataFimOriginal: number
+    statusAnteriorInativacao: number
     dataReajuste: number
     periodicidade: number
     valorAluguel: number
@@ -5225,6 +9009,8 @@ export namespace Prisma {
     idLocatario?: true
     dataInicio?: true
     dataFim?: true
+    dataFimOriginal?: true
+    statusAnteriorInativacao?: true
     dataReajuste?: true
     periodicidade?: true
     valorAluguel?: true
@@ -5241,6 +9027,8 @@ export namespace Prisma {
     idLocatario?: true
     dataInicio?: true
     dataFim?: true
+    dataFimOriginal?: true
+    statusAnteriorInativacao?: true
     dataReajuste?: true
     periodicidade?: true
     valorAluguel?: true
@@ -5257,6 +9045,8 @@ export namespace Prisma {
     idLocatario?: true
     dataInicio?: true
     dataFim?: true
+    dataFimOriginal?: true
+    statusAnteriorInativacao?: true
     dataReajuste?: true
     periodicidade?: true
     valorAluguel?: true
@@ -5360,6 +9150,8 @@ export namespace Prisma {
     idLocatario: bigint
     dataInicio: Date
     dataFim: Date | null
+    dataFimOriginal: Date | null
+    statusAnteriorInativacao: $Enums.status_contrato_enum | null
     dataReajuste: Date | null
     periodicidade: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal
@@ -5395,6 +9187,8 @@ export namespace Prisma {
     idLocatario?: boolean
     dataInicio?: boolean
     dataFim?: boolean
+    dataFimOriginal?: boolean
+    statusAnteriorInativacao?: boolean
     dataReajuste?: boolean
     periodicidade?: boolean
     valorAluguel?: boolean
@@ -5405,6 +9199,9 @@ export namespace Prisma {
     despesa?: boolean | contratolocacao$despesaArgs<ExtArgs>
     reajustecontrato?: boolean | contratolocacao$reajustecontratoArgs<ExtArgs>
     memoriacalculo?: boolean | contratolocacao$memoriacalculoArgs<ExtArgs>
+    aditivocontrato?: boolean | contratolocacao$aditivocontratoArgs<ExtArgs>
+    locatarioadicional?: boolean | contratolocacao$locatarioadicionalArgs<ExtArgs>
+    contratoimoveladicional?: boolean | contratolocacao$contratoimoveladicionalArgs<ExtArgs>
     _count?: boolean | ContratolocacaoCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["contratolocacao"]>
 
@@ -5418,6 +9215,8 @@ export namespace Prisma {
     idLocatario?: boolean
     dataInicio?: boolean
     dataFim?: boolean
+    dataFimOriginal?: boolean
+    statusAnteriorInativacao?: boolean
     dataReajuste?: boolean
     periodicidade?: boolean
     valorAluguel?: boolean
@@ -5426,12 +9225,15 @@ export namespace Prisma {
     comissao?: boolean
   }
 
-  export type contratolocacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "idImovel" | "idLocador" | "idLocatario" | "dataInicio" | "dataFim" | "dataReajuste" | "periodicidade" | "valorAluguel" | "status" | "contratoDigitalizado" | "comissao", ExtArgs["result"]["contratolocacao"]>
+  export type contratolocacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "idImovel" | "idLocador" | "idLocatario" | "dataInicio" | "dataFim" | "dataFimOriginal" | "statusAnteriorInativacao" | "dataReajuste" | "periodicidade" | "valorAluguel" | "status" | "contratoDigitalizado" | "comissao", ExtArgs["result"]["contratolocacao"]>
   export type contratolocacaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     imovel?: boolean | imovelDefaultArgs<ExtArgs>
     despesa?: boolean | contratolocacao$despesaArgs<ExtArgs>
     reajustecontrato?: boolean | contratolocacao$reajustecontratoArgs<ExtArgs>
     memoriacalculo?: boolean | contratolocacao$memoriacalculoArgs<ExtArgs>
+    aditivocontrato?: boolean | contratolocacao$aditivocontratoArgs<ExtArgs>
+    locatarioadicional?: boolean | contratolocacao$locatarioadicionalArgs<ExtArgs>
+    contratoimoveladicional?: boolean | contratolocacao$contratoimoveladicionalArgs<ExtArgs>
     _count?: boolean | ContratolocacaoCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -5442,6 +9244,9 @@ export namespace Prisma {
       despesa: Prisma.$despesaPayload<ExtArgs>[]
       reajustecontrato: Prisma.$reajustecontratoPayload<ExtArgs>[]
       memoriacalculo: Prisma.$memoriacalculoPayload<ExtArgs>[]
+      aditivocontrato: Prisma.$aditivocontratoPayload<ExtArgs>[]
+      locatarioadicional: Prisma.$locatarioadicionalPayload<ExtArgs>[]
+      contratoimoveladicional: Prisma.$contratoimoveladicionalPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: bigint
@@ -5451,6 +9256,8 @@ export namespace Prisma {
       idLocatario: bigint
       dataInicio: Date
       dataFim: Date | null
+      dataFimOriginal: Date | null
+      statusAnteriorInativacao: $Enums.status_contrato_enum | null
       dataReajuste: Date | null
       periodicidade: $Enums.periodicidade_reajuste_enum
       valorAluguel: Prisma.Decimal
@@ -5801,6 +9608,9 @@ export namespace Prisma {
     despesa<T extends contratolocacao$despesaArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacao$despesaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$despesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reajustecontrato<T extends contratolocacao$reajustecontratoArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacao$reajustecontratoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$reajustecontratoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     memoriacalculo<T extends contratolocacao$memoriacalculoArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacao$memoriacalculoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$memoriacalculoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    aditivocontrato<T extends contratolocacao$aditivocontratoArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacao$aditivocontratoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    locatarioadicional<T extends contratolocacao$locatarioadicionalArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacao$locatarioadicionalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    contratoimoveladicional<T extends contratolocacao$contratoimoveladicionalArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacao$contratoimoveladicionalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5837,6 +9647,8 @@ export namespace Prisma {
     readonly idLocatario: FieldRef<"contratolocacao", 'BigInt'>
     readonly dataInicio: FieldRef<"contratolocacao", 'DateTime'>
     readonly dataFim: FieldRef<"contratolocacao", 'DateTime'>
+    readonly dataFimOriginal: FieldRef<"contratolocacao", 'DateTime'>
+    readonly statusAnteriorInativacao: FieldRef<"contratolocacao", 'status_contrato_enum'>
     readonly dataReajuste: FieldRef<"contratolocacao", 'DateTime'>
     readonly periodicidade: FieldRef<"contratolocacao", 'periodicidade_reajuste_enum'>
     readonly valorAluguel: FieldRef<"contratolocacao", 'Decimal'>
@@ -6263,6 +10075,78 @@ export namespace Prisma {
   }
 
   /**
+   * contratolocacao.aditivocontrato
+   */
+  export type contratolocacao$aditivocontratoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    where?: aditivocontratoWhereInput
+    orderBy?: aditivocontratoOrderByWithRelationInput | aditivocontratoOrderByWithRelationInput[]
+    cursor?: aditivocontratoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AditivocontratoScalarFieldEnum | AditivocontratoScalarFieldEnum[]
+  }
+
+  /**
+   * contratolocacao.locatarioadicional
+   */
+  export type contratolocacao$locatarioadicionalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    where?: locatarioadicionalWhereInput
+    orderBy?: locatarioadicionalOrderByWithRelationInput | locatarioadicionalOrderByWithRelationInput[]
+    cursor?: locatarioadicionalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LocatarioadicionalScalarFieldEnum | LocatarioadicionalScalarFieldEnum[]
+  }
+
+  /**
+   * contratolocacao.contratoimoveladicional
+   */
+  export type contratolocacao$contratoimoveladicionalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    where?: contratoimoveladicionalWhereInput
+    orderBy?: contratoimoveladicionalOrderByWithRelationInput | contratoimoveladicionalOrderByWithRelationInput[]
+    cursor?: contratoimoveladicionalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ContratoimoveladicionalScalarFieldEnum | ContratoimoveladicionalScalarFieldEnum[]
+  }
+
+  /**
    * contratolocacao without action
    */
   export type contratolocacaoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6278,6 +10162,2945 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: contratolocacaoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model contratoimoveladicional
+   */
+
+  export type AggregateContratoimoveladicional = {
+    _count: ContratoimoveladicionalCountAggregateOutputType | null
+    _avg: ContratoimoveladicionalAvgAggregateOutputType | null
+    _sum: ContratoimoveladicionalSumAggregateOutputType | null
+    _min: ContratoimoveladicionalMinAggregateOutputType | null
+    _max: ContratoimoveladicionalMaxAggregateOutputType | null
+  }
+
+  export type ContratoimoveladicionalAvgAggregateOutputType = {
+    id: number | null
+    idContrato: number | null
+    idImovel: number | null
+  }
+
+  export type ContratoimoveladicionalSumAggregateOutputType = {
+    id: number | null
+    idContrato: bigint | null
+    idImovel: number | null
+  }
+
+  export type ContratoimoveladicionalMinAggregateOutputType = {
+    id: number | null
+    idContrato: bigint | null
+    idImovel: number | null
+    criadoEm: Date | null
+  }
+
+  export type ContratoimoveladicionalMaxAggregateOutputType = {
+    id: number | null
+    idContrato: bigint | null
+    idImovel: number | null
+    criadoEm: Date | null
+  }
+
+  export type ContratoimoveladicionalCountAggregateOutputType = {
+    id: number
+    idContrato: number
+    idImovel: number
+    criadoEm: number
+    _all: number
+  }
+
+
+  export type ContratoimoveladicionalAvgAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idImovel?: true
+  }
+
+  export type ContratoimoveladicionalSumAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idImovel?: true
+  }
+
+  export type ContratoimoveladicionalMinAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idImovel?: true
+    criadoEm?: true
+  }
+
+  export type ContratoimoveladicionalMaxAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idImovel?: true
+    criadoEm?: true
+  }
+
+  export type ContratoimoveladicionalCountAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idImovel?: true
+    criadoEm?: true
+    _all?: true
+  }
+
+  export type ContratoimoveladicionalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which contratoimoveladicional to aggregate.
+     */
+    where?: contratoimoveladicionalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of contratoimoveladicionals to fetch.
+     */
+    orderBy?: contratoimoveladicionalOrderByWithRelationInput | contratoimoveladicionalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: contratoimoveladicionalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` contratoimoveladicionals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` contratoimoveladicionals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned contratoimoveladicionals
+    **/
+    _count?: true | ContratoimoveladicionalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ContratoimoveladicionalAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ContratoimoveladicionalSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ContratoimoveladicionalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ContratoimoveladicionalMaxAggregateInputType
+  }
+
+  export type GetContratoimoveladicionalAggregateType<T extends ContratoimoveladicionalAggregateArgs> = {
+        [P in keyof T & keyof AggregateContratoimoveladicional]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateContratoimoveladicional[P]>
+      : GetScalarType<T[P], AggregateContratoimoveladicional[P]>
+  }
+
+
+
+
+  export type contratoimoveladicionalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: contratoimoveladicionalWhereInput
+    orderBy?: contratoimoveladicionalOrderByWithAggregationInput | contratoimoveladicionalOrderByWithAggregationInput[]
+    by: ContratoimoveladicionalScalarFieldEnum[] | ContratoimoveladicionalScalarFieldEnum
+    having?: contratoimoveladicionalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ContratoimoveladicionalCountAggregateInputType | true
+    _avg?: ContratoimoveladicionalAvgAggregateInputType
+    _sum?: ContratoimoveladicionalSumAggregateInputType
+    _min?: ContratoimoveladicionalMinAggregateInputType
+    _max?: ContratoimoveladicionalMaxAggregateInputType
+  }
+
+  export type ContratoimoveladicionalGroupByOutputType = {
+    id: number
+    idContrato: bigint
+    idImovel: number
+    criadoEm: Date
+    _count: ContratoimoveladicionalCountAggregateOutputType | null
+    _avg: ContratoimoveladicionalAvgAggregateOutputType | null
+    _sum: ContratoimoveladicionalSumAggregateOutputType | null
+    _min: ContratoimoveladicionalMinAggregateOutputType | null
+    _max: ContratoimoveladicionalMaxAggregateOutputType | null
+  }
+
+  type GetContratoimoveladicionalGroupByPayload<T extends contratoimoveladicionalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ContratoimoveladicionalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ContratoimoveladicionalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ContratoimoveladicionalGroupByOutputType[P]>
+            : GetScalarType<T[P], ContratoimoveladicionalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type contratoimoveladicionalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idContrato?: boolean
+    idImovel?: boolean
+    criadoEm?: boolean
+    contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
+    imovel?: boolean | imovelDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["contratoimoveladicional"]>
+
+
+
+  export type contratoimoveladicionalSelectScalar = {
+    id?: boolean
+    idContrato?: boolean
+    idImovel?: boolean
+    criadoEm?: boolean
+  }
+
+  export type contratoimoveladicionalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContrato" | "idImovel" | "criadoEm", ExtArgs["result"]["contratoimoveladicional"]>
+  export type contratoimoveladicionalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
+    imovel?: boolean | imovelDefaultArgs<ExtArgs>
+  }
+
+  export type $contratoimoveladicionalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "contratoimoveladicional"
+    objects: {
+      contratolocacao: Prisma.$contratolocacaoPayload<ExtArgs>
+      imovel: Prisma.$imovelPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      idContrato: bigint
+      idImovel: number
+      criadoEm: Date
+    }, ExtArgs["result"]["contratoimoveladicional"]>
+    composites: {}
+  }
+
+  type contratoimoveladicionalGetPayload<S extends boolean | null | undefined | contratoimoveladicionalDefaultArgs> = $Result.GetResult<Prisma.$contratoimoveladicionalPayload, S>
+
+  type contratoimoveladicionalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<contratoimoveladicionalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ContratoimoveladicionalCountAggregateInputType | true
+    }
+
+  export interface contratoimoveladicionalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['contratoimoveladicional'], meta: { name: 'contratoimoveladicional' } }
+    /**
+     * Find zero or one Contratoimoveladicional that matches the filter.
+     * @param {contratoimoveladicionalFindUniqueArgs} args - Arguments to find a Contratoimoveladicional
+     * @example
+     * // Get one Contratoimoveladicional
+     * const contratoimoveladicional = await prisma.contratoimoveladicional.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends contratoimoveladicionalFindUniqueArgs>(args: SelectSubset<T, contratoimoveladicionalFindUniqueArgs<ExtArgs>>): Prisma__contratoimoveladicionalClient<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Contratoimoveladicional that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {contratoimoveladicionalFindUniqueOrThrowArgs} args - Arguments to find a Contratoimoveladicional
+     * @example
+     * // Get one Contratoimoveladicional
+     * const contratoimoveladicional = await prisma.contratoimoveladicional.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends contratoimoveladicionalFindUniqueOrThrowArgs>(args: SelectSubset<T, contratoimoveladicionalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__contratoimoveladicionalClient<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Contratoimoveladicional that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {contratoimoveladicionalFindFirstArgs} args - Arguments to find a Contratoimoveladicional
+     * @example
+     * // Get one Contratoimoveladicional
+     * const contratoimoveladicional = await prisma.contratoimoveladicional.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends contratoimoveladicionalFindFirstArgs>(args?: SelectSubset<T, contratoimoveladicionalFindFirstArgs<ExtArgs>>): Prisma__contratoimoveladicionalClient<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Contratoimoveladicional that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {contratoimoveladicionalFindFirstOrThrowArgs} args - Arguments to find a Contratoimoveladicional
+     * @example
+     * // Get one Contratoimoveladicional
+     * const contratoimoveladicional = await prisma.contratoimoveladicional.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends contratoimoveladicionalFindFirstOrThrowArgs>(args?: SelectSubset<T, contratoimoveladicionalFindFirstOrThrowArgs<ExtArgs>>): Prisma__contratoimoveladicionalClient<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Contratoimoveladicionals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {contratoimoveladicionalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Contratoimoveladicionals
+     * const contratoimoveladicionals = await prisma.contratoimoveladicional.findMany()
+     * 
+     * // Get first 10 Contratoimoveladicionals
+     * const contratoimoveladicionals = await prisma.contratoimoveladicional.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const contratoimoveladicionalWithIdOnly = await prisma.contratoimoveladicional.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends contratoimoveladicionalFindManyArgs>(args?: SelectSubset<T, contratoimoveladicionalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Contratoimoveladicional.
+     * @param {contratoimoveladicionalCreateArgs} args - Arguments to create a Contratoimoveladicional.
+     * @example
+     * // Create one Contratoimoveladicional
+     * const Contratoimoveladicional = await prisma.contratoimoveladicional.create({
+     *   data: {
+     *     // ... data to create a Contratoimoveladicional
+     *   }
+     * })
+     * 
+     */
+    create<T extends contratoimoveladicionalCreateArgs>(args: SelectSubset<T, contratoimoveladicionalCreateArgs<ExtArgs>>): Prisma__contratoimoveladicionalClient<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Contratoimoveladicionals.
+     * @param {contratoimoveladicionalCreateManyArgs} args - Arguments to create many Contratoimoveladicionals.
+     * @example
+     * // Create many Contratoimoveladicionals
+     * const contratoimoveladicional = await prisma.contratoimoveladicional.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends contratoimoveladicionalCreateManyArgs>(args?: SelectSubset<T, contratoimoveladicionalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Contratoimoveladicional.
+     * @param {contratoimoveladicionalDeleteArgs} args - Arguments to delete one Contratoimoveladicional.
+     * @example
+     * // Delete one Contratoimoveladicional
+     * const Contratoimoveladicional = await prisma.contratoimoveladicional.delete({
+     *   where: {
+     *     // ... filter to delete one Contratoimoveladicional
+     *   }
+     * })
+     * 
+     */
+    delete<T extends contratoimoveladicionalDeleteArgs>(args: SelectSubset<T, contratoimoveladicionalDeleteArgs<ExtArgs>>): Prisma__contratoimoveladicionalClient<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Contratoimoveladicional.
+     * @param {contratoimoveladicionalUpdateArgs} args - Arguments to update one Contratoimoveladicional.
+     * @example
+     * // Update one Contratoimoveladicional
+     * const contratoimoveladicional = await prisma.contratoimoveladicional.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends contratoimoveladicionalUpdateArgs>(args: SelectSubset<T, contratoimoveladicionalUpdateArgs<ExtArgs>>): Prisma__contratoimoveladicionalClient<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Contratoimoveladicionals.
+     * @param {contratoimoveladicionalDeleteManyArgs} args - Arguments to filter Contratoimoveladicionals to delete.
+     * @example
+     * // Delete a few Contratoimoveladicionals
+     * const { count } = await prisma.contratoimoveladicional.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends contratoimoveladicionalDeleteManyArgs>(args?: SelectSubset<T, contratoimoveladicionalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Contratoimoveladicionals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {contratoimoveladicionalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Contratoimoveladicionals
+     * const contratoimoveladicional = await prisma.contratoimoveladicional.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends contratoimoveladicionalUpdateManyArgs>(args: SelectSubset<T, contratoimoveladicionalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Contratoimoveladicional.
+     * @param {contratoimoveladicionalUpsertArgs} args - Arguments to update or create a Contratoimoveladicional.
+     * @example
+     * // Update or create a Contratoimoveladicional
+     * const contratoimoveladicional = await prisma.contratoimoveladicional.upsert({
+     *   create: {
+     *     // ... data to create a Contratoimoveladicional
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Contratoimoveladicional we want to update
+     *   }
+     * })
+     */
+    upsert<T extends contratoimoveladicionalUpsertArgs>(args: SelectSubset<T, contratoimoveladicionalUpsertArgs<ExtArgs>>): Prisma__contratoimoveladicionalClient<$Result.GetResult<Prisma.$contratoimoveladicionalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Contratoimoveladicionals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {contratoimoveladicionalCountArgs} args - Arguments to filter Contratoimoveladicionals to count.
+     * @example
+     * // Count the number of Contratoimoveladicionals
+     * const count = await prisma.contratoimoveladicional.count({
+     *   where: {
+     *     // ... the filter for the Contratoimoveladicionals we want to count
+     *   }
+     * })
+    **/
+    count<T extends contratoimoveladicionalCountArgs>(
+      args?: Subset<T, contratoimoveladicionalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ContratoimoveladicionalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Contratoimoveladicional.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContratoimoveladicionalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ContratoimoveladicionalAggregateArgs>(args: Subset<T, ContratoimoveladicionalAggregateArgs>): Prisma.PrismaPromise<GetContratoimoveladicionalAggregateType<T>>
+
+    /**
+     * Group by Contratoimoveladicional.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {contratoimoveladicionalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends contratoimoveladicionalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: contratoimoveladicionalGroupByArgs['orderBy'] }
+        : { orderBy?: contratoimoveladicionalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, contratoimoveladicionalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetContratoimoveladicionalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the contratoimoveladicional model
+   */
+  readonly fields: contratoimoveladicionalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for contratoimoveladicional.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__contratoimoveladicionalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    contratolocacao<T extends contratolocacaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacaoDefaultArgs<ExtArgs>>): Prisma__contratolocacaoClient<$Result.GetResult<Prisma.$contratolocacaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    imovel<T extends imovelDefaultArgs<ExtArgs> = {}>(args?: Subset<T, imovelDefaultArgs<ExtArgs>>): Prisma__imovelClient<$Result.GetResult<Prisma.$imovelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the contratoimoveladicional model
+   */
+  interface contratoimoveladicionalFieldRefs {
+    readonly id: FieldRef<"contratoimoveladicional", 'Int'>
+    readonly idContrato: FieldRef<"contratoimoveladicional", 'BigInt'>
+    readonly idImovel: FieldRef<"contratoimoveladicional", 'Int'>
+    readonly criadoEm: FieldRef<"contratoimoveladicional", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * contratoimoveladicional findUnique
+   */
+  export type contratoimoveladicionalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which contratoimoveladicional to fetch.
+     */
+    where: contratoimoveladicionalWhereUniqueInput
+  }
+
+  /**
+   * contratoimoveladicional findUniqueOrThrow
+   */
+  export type contratoimoveladicionalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which contratoimoveladicional to fetch.
+     */
+    where: contratoimoveladicionalWhereUniqueInput
+  }
+
+  /**
+   * contratoimoveladicional findFirst
+   */
+  export type contratoimoveladicionalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which contratoimoveladicional to fetch.
+     */
+    where?: contratoimoveladicionalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of contratoimoveladicionals to fetch.
+     */
+    orderBy?: contratoimoveladicionalOrderByWithRelationInput | contratoimoveladicionalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for contratoimoveladicionals.
+     */
+    cursor?: contratoimoveladicionalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` contratoimoveladicionals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` contratoimoveladicionals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of contratoimoveladicionals.
+     */
+    distinct?: ContratoimoveladicionalScalarFieldEnum | ContratoimoveladicionalScalarFieldEnum[]
+  }
+
+  /**
+   * contratoimoveladicional findFirstOrThrow
+   */
+  export type contratoimoveladicionalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which contratoimoveladicional to fetch.
+     */
+    where?: contratoimoveladicionalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of contratoimoveladicionals to fetch.
+     */
+    orderBy?: contratoimoveladicionalOrderByWithRelationInput | contratoimoveladicionalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for contratoimoveladicionals.
+     */
+    cursor?: contratoimoveladicionalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` contratoimoveladicionals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` contratoimoveladicionals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of contratoimoveladicionals.
+     */
+    distinct?: ContratoimoveladicionalScalarFieldEnum | ContratoimoveladicionalScalarFieldEnum[]
+  }
+
+  /**
+   * contratoimoveladicional findMany
+   */
+  export type contratoimoveladicionalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which contratoimoveladicionals to fetch.
+     */
+    where?: contratoimoveladicionalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of contratoimoveladicionals to fetch.
+     */
+    orderBy?: contratoimoveladicionalOrderByWithRelationInput | contratoimoveladicionalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing contratoimoveladicionals.
+     */
+    cursor?: contratoimoveladicionalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` contratoimoveladicionals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` contratoimoveladicionals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of contratoimoveladicionals.
+     */
+    distinct?: ContratoimoveladicionalScalarFieldEnum | ContratoimoveladicionalScalarFieldEnum[]
+  }
+
+  /**
+   * contratoimoveladicional create
+   */
+  export type contratoimoveladicionalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a contratoimoveladicional.
+     */
+    data: XOR<contratoimoveladicionalCreateInput, contratoimoveladicionalUncheckedCreateInput>
+  }
+
+  /**
+   * contratoimoveladicional createMany
+   */
+  export type contratoimoveladicionalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many contratoimoveladicionals.
+     */
+    data: contratoimoveladicionalCreateManyInput | contratoimoveladicionalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * contratoimoveladicional update
+   */
+  export type contratoimoveladicionalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a contratoimoveladicional.
+     */
+    data: XOR<contratoimoveladicionalUpdateInput, contratoimoveladicionalUncheckedUpdateInput>
+    /**
+     * Choose, which contratoimoveladicional to update.
+     */
+    where: contratoimoveladicionalWhereUniqueInput
+  }
+
+  /**
+   * contratoimoveladicional updateMany
+   */
+  export type contratoimoveladicionalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update contratoimoveladicionals.
+     */
+    data: XOR<contratoimoveladicionalUpdateManyMutationInput, contratoimoveladicionalUncheckedUpdateManyInput>
+    /**
+     * Filter which contratoimoveladicionals to update
+     */
+    where?: contratoimoveladicionalWhereInput
+    /**
+     * Limit how many contratoimoveladicionals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * contratoimoveladicional upsert
+   */
+  export type contratoimoveladicionalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the contratoimoveladicional to update in case it exists.
+     */
+    where: contratoimoveladicionalWhereUniqueInput
+    /**
+     * In case the contratoimoveladicional found by the `where` argument doesn't exist, create a new contratoimoveladicional with this data.
+     */
+    create: XOR<contratoimoveladicionalCreateInput, contratoimoveladicionalUncheckedCreateInput>
+    /**
+     * In case the contratoimoveladicional was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<contratoimoveladicionalUpdateInput, contratoimoveladicionalUncheckedUpdateInput>
+  }
+
+  /**
+   * contratoimoveladicional delete
+   */
+  export type contratoimoveladicionalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+    /**
+     * Filter which contratoimoveladicional to delete.
+     */
+    where: contratoimoveladicionalWhereUniqueInput
+  }
+
+  /**
+   * contratoimoveladicional deleteMany
+   */
+  export type contratoimoveladicionalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which contratoimoveladicionals to delete
+     */
+    where?: contratoimoveladicionalWhereInput
+    /**
+     * Limit how many contratoimoveladicionals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * contratoimoveladicional without action
+   */
+  export type contratoimoveladicionalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the contratoimoveladicional
+     */
+    select?: contratoimoveladicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the contratoimoveladicional
+     */
+    omit?: contratoimoveladicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: contratoimoveladicionalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model locatarioadicional
+   */
+
+  export type AggregateLocatarioadicional = {
+    _count: LocatarioadicionalCountAggregateOutputType | null
+    _avg: LocatarioadicionalAvgAggregateOutputType | null
+    _sum: LocatarioadicionalSumAggregateOutputType | null
+    _min: LocatarioadicionalMinAggregateOutputType | null
+    _max: LocatarioadicionalMaxAggregateOutputType | null
+  }
+
+  export type LocatarioadicionalAvgAggregateOutputType = {
+    id: number | null
+    idContrato: number | null
+    idLocatario: number | null
+  }
+
+  export type LocatarioadicionalSumAggregateOutputType = {
+    id: bigint | null
+    idContrato: bigint | null
+    idLocatario: bigint | null
+  }
+
+  export type LocatarioadicionalMinAggregateOutputType = {
+    id: bigint | null
+    idContrato: bigint | null
+    idLocatario: bigint | null
+    criadoEm: Date | null
+  }
+
+  export type LocatarioadicionalMaxAggregateOutputType = {
+    id: bigint | null
+    idContrato: bigint | null
+    idLocatario: bigint | null
+    criadoEm: Date | null
+  }
+
+  export type LocatarioadicionalCountAggregateOutputType = {
+    id: number
+    idContrato: number
+    idLocatario: number
+    criadoEm: number
+    _all: number
+  }
+
+
+  export type LocatarioadicionalAvgAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idLocatario?: true
+  }
+
+  export type LocatarioadicionalSumAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idLocatario?: true
+  }
+
+  export type LocatarioadicionalMinAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idLocatario?: true
+    criadoEm?: true
+  }
+
+  export type LocatarioadicionalMaxAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idLocatario?: true
+    criadoEm?: true
+  }
+
+  export type LocatarioadicionalCountAggregateInputType = {
+    id?: true
+    idContrato?: true
+    idLocatario?: true
+    criadoEm?: true
+    _all?: true
+  }
+
+  export type LocatarioadicionalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which locatarioadicional to aggregate.
+     */
+    where?: locatarioadicionalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of locatarioadicionals to fetch.
+     */
+    orderBy?: locatarioadicionalOrderByWithRelationInput | locatarioadicionalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: locatarioadicionalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` locatarioadicionals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` locatarioadicionals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned locatarioadicionals
+    **/
+    _count?: true | LocatarioadicionalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LocatarioadicionalAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LocatarioadicionalSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LocatarioadicionalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LocatarioadicionalMaxAggregateInputType
+  }
+
+  export type GetLocatarioadicionalAggregateType<T extends LocatarioadicionalAggregateArgs> = {
+        [P in keyof T & keyof AggregateLocatarioadicional]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLocatarioadicional[P]>
+      : GetScalarType<T[P], AggregateLocatarioadicional[P]>
+  }
+
+
+
+
+  export type locatarioadicionalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: locatarioadicionalWhereInput
+    orderBy?: locatarioadicionalOrderByWithAggregationInput | locatarioadicionalOrderByWithAggregationInput[]
+    by: LocatarioadicionalScalarFieldEnum[] | LocatarioadicionalScalarFieldEnum
+    having?: locatarioadicionalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LocatarioadicionalCountAggregateInputType | true
+    _avg?: LocatarioadicionalAvgAggregateInputType
+    _sum?: LocatarioadicionalSumAggregateInputType
+    _min?: LocatarioadicionalMinAggregateInputType
+    _max?: LocatarioadicionalMaxAggregateInputType
+  }
+
+  export type LocatarioadicionalGroupByOutputType = {
+    id: bigint
+    idContrato: bigint
+    idLocatario: bigint
+    criadoEm: Date
+    _count: LocatarioadicionalCountAggregateOutputType | null
+    _avg: LocatarioadicionalAvgAggregateOutputType | null
+    _sum: LocatarioadicionalSumAggregateOutputType | null
+    _min: LocatarioadicionalMinAggregateOutputType | null
+    _max: LocatarioadicionalMaxAggregateOutputType | null
+  }
+
+  type GetLocatarioadicionalGroupByPayload<T extends locatarioadicionalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LocatarioadicionalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LocatarioadicionalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LocatarioadicionalGroupByOutputType[P]>
+            : GetScalarType<T[P], LocatarioadicionalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type locatarioadicionalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idContrato?: boolean
+    idLocatario?: boolean
+    criadoEm?: boolean
+    contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["locatarioadicional"]>
+
+
+
+  export type locatarioadicionalSelectScalar = {
+    id?: boolean
+    idContrato?: boolean
+    idLocatario?: boolean
+    criadoEm?: boolean
+  }
+
+  export type locatarioadicionalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContrato" | "idLocatario" | "criadoEm", ExtArgs["result"]["locatarioadicional"]>
+  export type locatarioadicionalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
+  }
+
+  export type $locatarioadicionalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "locatarioadicional"
+    objects: {
+      contratolocacao: Prisma.$contratolocacaoPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: bigint
+      idContrato: bigint
+      idLocatario: bigint
+      criadoEm: Date
+    }, ExtArgs["result"]["locatarioadicional"]>
+    composites: {}
+  }
+
+  type locatarioadicionalGetPayload<S extends boolean | null | undefined | locatarioadicionalDefaultArgs> = $Result.GetResult<Prisma.$locatarioadicionalPayload, S>
+
+  type locatarioadicionalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<locatarioadicionalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LocatarioadicionalCountAggregateInputType | true
+    }
+
+  export interface locatarioadicionalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['locatarioadicional'], meta: { name: 'locatarioadicional' } }
+    /**
+     * Find zero or one Locatarioadicional that matches the filter.
+     * @param {locatarioadicionalFindUniqueArgs} args - Arguments to find a Locatarioadicional
+     * @example
+     * // Get one Locatarioadicional
+     * const locatarioadicional = await prisma.locatarioadicional.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends locatarioadicionalFindUniqueArgs>(args: SelectSubset<T, locatarioadicionalFindUniqueArgs<ExtArgs>>): Prisma__locatarioadicionalClient<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Locatarioadicional that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {locatarioadicionalFindUniqueOrThrowArgs} args - Arguments to find a Locatarioadicional
+     * @example
+     * // Get one Locatarioadicional
+     * const locatarioadicional = await prisma.locatarioadicional.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends locatarioadicionalFindUniqueOrThrowArgs>(args: SelectSubset<T, locatarioadicionalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__locatarioadicionalClient<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Locatarioadicional that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {locatarioadicionalFindFirstArgs} args - Arguments to find a Locatarioadicional
+     * @example
+     * // Get one Locatarioadicional
+     * const locatarioadicional = await prisma.locatarioadicional.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends locatarioadicionalFindFirstArgs>(args?: SelectSubset<T, locatarioadicionalFindFirstArgs<ExtArgs>>): Prisma__locatarioadicionalClient<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Locatarioadicional that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {locatarioadicionalFindFirstOrThrowArgs} args - Arguments to find a Locatarioadicional
+     * @example
+     * // Get one Locatarioadicional
+     * const locatarioadicional = await prisma.locatarioadicional.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends locatarioadicionalFindFirstOrThrowArgs>(args?: SelectSubset<T, locatarioadicionalFindFirstOrThrowArgs<ExtArgs>>): Prisma__locatarioadicionalClient<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Locatarioadicionals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {locatarioadicionalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Locatarioadicionals
+     * const locatarioadicionals = await prisma.locatarioadicional.findMany()
+     * 
+     * // Get first 10 Locatarioadicionals
+     * const locatarioadicionals = await prisma.locatarioadicional.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const locatarioadicionalWithIdOnly = await prisma.locatarioadicional.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends locatarioadicionalFindManyArgs>(args?: SelectSubset<T, locatarioadicionalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Locatarioadicional.
+     * @param {locatarioadicionalCreateArgs} args - Arguments to create a Locatarioadicional.
+     * @example
+     * // Create one Locatarioadicional
+     * const Locatarioadicional = await prisma.locatarioadicional.create({
+     *   data: {
+     *     // ... data to create a Locatarioadicional
+     *   }
+     * })
+     * 
+     */
+    create<T extends locatarioadicionalCreateArgs>(args: SelectSubset<T, locatarioadicionalCreateArgs<ExtArgs>>): Prisma__locatarioadicionalClient<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Locatarioadicionals.
+     * @param {locatarioadicionalCreateManyArgs} args - Arguments to create many Locatarioadicionals.
+     * @example
+     * // Create many Locatarioadicionals
+     * const locatarioadicional = await prisma.locatarioadicional.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends locatarioadicionalCreateManyArgs>(args?: SelectSubset<T, locatarioadicionalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Locatarioadicional.
+     * @param {locatarioadicionalDeleteArgs} args - Arguments to delete one Locatarioadicional.
+     * @example
+     * // Delete one Locatarioadicional
+     * const Locatarioadicional = await prisma.locatarioadicional.delete({
+     *   where: {
+     *     // ... filter to delete one Locatarioadicional
+     *   }
+     * })
+     * 
+     */
+    delete<T extends locatarioadicionalDeleteArgs>(args: SelectSubset<T, locatarioadicionalDeleteArgs<ExtArgs>>): Prisma__locatarioadicionalClient<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Locatarioadicional.
+     * @param {locatarioadicionalUpdateArgs} args - Arguments to update one Locatarioadicional.
+     * @example
+     * // Update one Locatarioadicional
+     * const locatarioadicional = await prisma.locatarioadicional.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends locatarioadicionalUpdateArgs>(args: SelectSubset<T, locatarioadicionalUpdateArgs<ExtArgs>>): Prisma__locatarioadicionalClient<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Locatarioadicionals.
+     * @param {locatarioadicionalDeleteManyArgs} args - Arguments to filter Locatarioadicionals to delete.
+     * @example
+     * // Delete a few Locatarioadicionals
+     * const { count } = await prisma.locatarioadicional.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends locatarioadicionalDeleteManyArgs>(args?: SelectSubset<T, locatarioadicionalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Locatarioadicionals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {locatarioadicionalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Locatarioadicionals
+     * const locatarioadicional = await prisma.locatarioadicional.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends locatarioadicionalUpdateManyArgs>(args: SelectSubset<T, locatarioadicionalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Locatarioadicional.
+     * @param {locatarioadicionalUpsertArgs} args - Arguments to update or create a Locatarioadicional.
+     * @example
+     * // Update or create a Locatarioadicional
+     * const locatarioadicional = await prisma.locatarioadicional.upsert({
+     *   create: {
+     *     // ... data to create a Locatarioadicional
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Locatarioadicional we want to update
+     *   }
+     * })
+     */
+    upsert<T extends locatarioadicionalUpsertArgs>(args: SelectSubset<T, locatarioadicionalUpsertArgs<ExtArgs>>): Prisma__locatarioadicionalClient<$Result.GetResult<Prisma.$locatarioadicionalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Locatarioadicionals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {locatarioadicionalCountArgs} args - Arguments to filter Locatarioadicionals to count.
+     * @example
+     * // Count the number of Locatarioadicionals
+     * const count = await prisma.locatarioadicional.count({
+     *   where: {
+     *     // ... the filter for the Locatarioadicionals we want to count
+     *   }
+     * })
+    **/
+    count<T extends locatarioadicionalCountArgs>(
+      args?: Subset<T, locatarioadicionalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LocatarioadicionalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Locatarioadicional.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LocatarioadicionalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LocatarioadicionalAggregateArgs>(args: Subset<T, LocatarioadicionalAggregateArgs>): Prisma.PrismaPromise<GetLocatarioadicionalAggregateType<T>>
+
+    /**
+     * Group by Locatarioadicional.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {locatarioadicionalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends locatarioadicionalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: locatarioadicionalGroupByArgs['orderBy'] }
+        : { orderBy?: locatarioadicionalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, locatarioadicionalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLocatarioadicionalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the locatarioadicional model
+   */
+  readonly fields: locatarioadicionalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for locatarioadicional.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__locatarioadicionalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    contratolocacao<T extends contratolocacaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacaoDefaultArgs<ExtArgs>>): Prisma__contratolocacaoClient<$Result.GetResult<Prisma.$contratolocacaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the locatarioadicional model
+   */
+  interface locatarioadicionalFieldRefs {
+    readonly id: FieldRef<"locatarioadicional", 'BigInt'>
+    readonly idContrato: FieldRef<"locatarioadicional", 'BigInt'>
+    readonly idLocatario: FieldRef<"locatarioadicional", 'BigInt'>
+    readonly criadoEm: FieldRef<"locatarioadicional", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * locatarioadicional findUnique
+   */
+  export type locatarioadicionalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which locatarioadicional to fetch.
+     */
+    where: locatarioadicionalWhereUniqueInput
+  }
+
+  /**
+   * locatarioadicional findUniqueOrThrow
+   */
+  export type locatarioadicionalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which locatarioadicional to fetch.
+     */
+    where: locatarioadicionalWhereUniqueInput
+  }
+
+  /**
+   * locatarioadicional findFirst
+   */
+  export type locatarioadicionalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which locatarioadicional to fetch.
+     */
+    where?: locatarioadicionalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of locatarioadicionals to fetch.
+     */
+    orderBy?: locatarioadicionalOrderByWithRelationInput | locatarioadicionalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for locatarioadicionals.
+     */
+    cursor?: locatarioadicionalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` locatarioadicionals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` locatarioadicionals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of locatarioadicionals.
+     */
+    distinct?: LocatarioadicionalScalarFieldEnum | LocatarioadicionalScalarFieldEnum[]
+  }
+
+  /**
+   * locatarioadicional findFirstOrThrow
+   */
+  export type locatarioadicionalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which locatarioadicional to fetch.
+     */
+    where?: locatarioadicionalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of locatarioadicionals to fetch.
+     */
+    orderBy?: locatarioadicionalOrderByWithRelationInput | locatarioadicionalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for locatarioadicionals.
+     */
+    cursor?: locatarioadicionalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` locatarioadicionals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` locatarioadicionals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of locatarioadicionals.
+     */
+    distinct?: LocatarioadicionalScalarFieldEnum | LocatarioadicionalScalarFieldEnum[]
+  }
+
+  /**
+   * locatarioadicional findMany
+   */
+  export type locatarioadicionalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * Filter, which locatarioadicionals to fetch.
+     */
+    where?: locatarioadicionalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of locatarioadicionals to fetch.
+     */
+    orderBy?: locatarioadicionalOrderByWithRelationInput | locatarioadicionalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing locatarioadicionals.
+     */
+    cursor?: locatarioadicionalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` locatarioadicionals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` locatarioadicionals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of locatarioadicionals.
+     */
+    distinct?: LocatarioadicionalScalarFieldEnum | LocatarioadicionalScalarFieldEnum[]
+  }
+
+  /**
+   * locatarioadicional create
+   */
+  export type locatarioadicionalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a locatarioadicional.
+     */
+    data: XOR<locatarioadicionalCreateInput, locatarioadicionalUncheckedCreateInput>
+  }
+
+  /**
+   * locatarioadicional createMany
+   */
+  export type locatarioadicionalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many locatarioadicionals.
+     */
+    data: locatarioadicionalCreateManyInput | locatarioadicionalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * locatarioadicional update
+   */
+  export type locatarioadicionalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a locatarioadicional.
+     */
+    data: XOR<locatarioadicionalUpdateInput, locatarioadicionalUncheckedUpdateInput>
+    /**
+     * Choose, which locatarioadicional to update.
+     */
+    where: locatarioadicionalWhereUniqueInput
+  }
+
+  /**
+   * locatarioadicional updateMany
+   */
+  export type locatarioadicionalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update locatarioadicionals.
+     */
+    data: XOR<locatarioadicionalUpdateManyMutationInput, locatarioadicionalUncheckedUpdateManyInput>
+    /**
+     * Filter which locatarioadicionals to update
+     */
+    where?: locatarioadicionalWhereInput
+    /**
+     * Limit how many locatarioadicionals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * locatarioadicional upsert
+   */
+  export type locatarioadicionalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the locatarioadicional to update in case it exists.
+     */
+    where: locatarioadicionalWhereUniqueInput
+    /**
+     * In case the locatarioadicional found by the `where` argument doesn't exist, create a new locatarioadicional with this data.
+     */
+    create: XOR<locatarioadicionalCreateInput, locatarioadicionalUncheckedCreateInput>
+    /**
+     * In case the locatarioadicional was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<locatarioadicionalUpdateInput, locatarioadicionalUncheckedUpdateInput>
+  }
+
+  /**
+   * locatarioadicional delete
+   */
+  export type locatarioadicionalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+    /**
+     * Filter which locatarioadicional to delete.
+     */
+    where: locatarioadicionalWhereUniqueInput
+  }
+
+  /**
+   * locatarioadicional deleteMany
+   */
+  export type locatarioadicionalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which locatarioadicionals to delete
+     */
+    where?: locatarioadicionalWhereInput
+    /**
+     * Limit how many locatarioadicionals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * locatarioadicional without action
+   */
+  export type locatarioadicionalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the locatarioadicional
+     */
+    select?: locatarioadicionalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the locatarioadicional
+     */
+    omit?: locatarioadicionalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: locatarioadicionalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model aditivocontrato
+   */
+
+  export type AggregateAditivocontrato = {
+    _count: AditivocontratoCountAggregateOutputType | null
+    _avg: AditivocontratoAvgAggregateOutputType | null
+    _sum: AditivocontratoSumAggregateOutputType | null
+    _min: AditivocontratoMinAggregateOutputType | null
+    _max: AditivocontratoMaxAggregateOutputType | null
+  }
+
+  export type AditivocontratoAvgAggregateOutputType = {
+    id: number | null
+    idContrato: number | null
+  }
+
+  export type AditivocontratoSumAggregateOutputType = {
+    id: bigint | null
+    idContrato: bigint | null
+  }
+
+  export type AditivocontratoMinAggregateOutputType = {
+    id: bigint | null
+    idContrato: bigint | null
+    dataInicio: Date | null
+    dataFim: Date | null
+    prorrogacao: boolean | null
+    status: $Enums.status_aditivo_enum | null
+    arquivo: Bytes | null
+    criadoEm: Date | null
+  }
+
+  export type AditivocontratoMaxAggregateOutputType = {
+    id: bigint | null
+    idContrato: bigint | null
+    dataInicio: Date | null
+    dataFim: Date | null
+    prorrogacao: boolean | null
+    status: $Enums.status_aditivo_enum | null
+    arquivo: Bytes | null
+    criadoEm: Date | null
+  }
+
+  export type AditivocontratoCountAggregateOutputType = {
+    id: number
+    idContrato: number
+    dataInicio: number
+    dataFim: number
+    prorrogacao: number
+    status: number
+    arquivo: number
+    criadoEm: number
+    _all: number
+  }
+
+
+  export type AditivocontratoAvgAggregateInputType = {
+    id?: true
+    idContrato?: true
+  }
+
+  export type AditivocontratoSumAggregateInputType = {
+    id?: true
+    idContrato?: true
+  }
+
+  export type AditivocontratoMinAggregateInputType = {
+    id?: true
+    idContrato?: true
+    dataInicio?: true
+    dataFim?: true
+    prorrogacao?: true
+    status?: true
+    arquivo?: true
+    criadoEm?: true
+  }
+
+  export type AditivocontratoMaxAggregateInputType = {
+    id?: true
+    idContrato?: true
+    dataInicio?: true
+    dataFim?: true
+    prorrogacao?: true
+    status?: true
+    arquivo?: true
+    criadoEm?: true
+  }
+
+  export type AditivocontratoCountAggregateInputType = {
+    id?: true
+    idContrato?: true
+    dataInicio?: true
+    dataFim?: true
+    prorrogacao?: true
+    status?: true
+    arquivo?: true
+    criadoEm?: true
+    _all?: true
+  }
+
+  export type AditivocontratoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which aditivocontrato to aggregate.
+     */
+    where?: aditivocontratoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of aditivocontratoes to fetch.
+     */
+    orderBy?: aditivocontratoOrderByWithRelationInput | aditivocontratoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: aditivocontratoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` aditivocontratoes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` aditivocontratoes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned aditivocontratoes
+    **/
+    _count?: true | AditivocontratoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AditivocontratoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AditivocontratoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AditivocontratoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AditivocontratoMaxAggregateInputType
+  }
+
+  export type GetAditivocontratoAggregateType<T extends AditivocontratoAggregateArgs> = {
+        [P in keyof T & keyof AggregateAditivocontrato]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAditivocontrato[P]>
+      : GetScalarType<T[P], AggregateAditivocontrato[P]>
+  }
+
+
+
+
+  export type aditivocontratoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: aditivocontratoWhereInput
+    orderBy?: aditivocontratoOrderByWithAggregationInput | aditivocontratoOrderByWithAggregationInput[]
+    by: AditivocontratoScalarFieldEnum[] | AditivocontratoScalarFieldEnum
+    having?: aditivocontratoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AditivocontratoCountAggregateInputType | true
+    _avg?: AditivocontratoAvgAggregateInputType
+    _sum?: AditivocontratoSumAggregateInputType
+    _min?: AditivocontratoMinAggregateInputType
+    _max?: AditivocontratoMaxAggregateInputType
+  }
+
+  export type AditivocontratoGroupByOutputType = {
+    id: bigint
+    idContrato: bigint
+    dataInicio: Date
+    dataFim: Date
+    prorrogacao: boolean
+    status: $Enums.status_aditivo_enum
+    arquivo: Bytes
+    criadoEm: Date
+    _count: AditivocontratoCountAggregateOutputType | null
+    _avg: AditivocontratoAvgAggregateOutputType | null
+    _sum: AditivocontratoSumAggregateOutputType | null
+    _min: AditivocontratoMinAggregateOutputType | null
+    _max: AditivocontratoMaxAggregateOutputType | null
+  }
+
+  type GetAditivocontratoGroupByPayload<T extends aditivocontratoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AditivocontratoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AditivocontratoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AditivocontratoGroupByOutputType[P]>
+            : GetScalarType<T[P], AditivocontratoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type aditivocontratoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idContrato?: boolean
+    dataInicio?: boolean
+    dataFim?: boolean
+    prorrogacao?: boolean
+    status?: boolean
+    arquivo?: boolean
+    criadoEm?: boolean
+    contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aditivocontrato"]>
+
+
+
+  export type aditivocontratoSelectScalar = {
+    id?: boolean
+    idContrato?: boolean
+    dataInicio?: boolean
+    dataFim?: boolean
+    prorrogacao?: boolean
+    status?: boolean
+    arquivo?: boolean
+    criadoEm?: boolean
+  }
+
+  export type aditivocontratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContrato" | "dataInicio" | "dataFim" | "prorrogacao" | "status" | "arquivo" | "criadoEm", ExtArgs["result"]["aditivocontrato"]>
+  export type aditivocontratoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
+  }
+
+  export type $aditivocontratoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "aditivocontrato"
+    objects: {
+      contratolocacao: Prisma.$contratolocacaoPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: bigint
+      idContrato: bigint
+      dataInicio: Date
+      dataFim: Date
+      prorrogacao: boolean
+      status: $Enums.status_aditivo_enum
+      arquivo: Prisma.Bytes
+      criadoEm: Date
+    }, ExtArgs["result"]["aditivocontrato"]>
+    composites: {}
+  }
+
+  type aditivocontratoGetPayload<S extends boolean | null | undefined | aditivocontratoDefaultArgs> = $Result.GetResult<Prisma.$aditivocontratoPayload, S>
+
+  type aditivocontratoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<aditivocontratoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AditivocontratoCountAggregateInputType | true
+    }
+
+  export interface aditivocontratoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['aditivocontrato'], meta: { name: 'aditivocontrato' } }
+    /**
+     * Find zero or one Aditivocontrato that matches the filter.
+     * @param {aditivocontratoFindUniqueArgs} args - Arguments to find a Aditivocontrato
+     * @example
+     * // Get one Aditivocontrato
+     * const aditivocontrato = await prisma.aditivocontrato.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends aditivocontratoFindUniqueArgs>(args: SelectSubset<T, aditivocontratoFindUniqueArgs<ExtArgs>>): Prisma__aditivocontratoClient<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Aditivocontrato that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {aditivocontratoFindUniqueOrThrowArgs} args - Arguments to find a Aditivocontrato
+     * @example
+     * // Get one Aditivocontrato
+     * const aditivocontrato = await prisma.aditivocontrato.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends aditivocontratoFindUniqueOrThrowArgs>(args: SelectSubset<T, aditivocontratoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__aditivocontratoClient<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Aditivocontrato that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {aditivocontratoFindFirstArgs} args - Arguments to find a Aditivocontrato
+     * @example
+     * // Get one Aditivocontrato
+     * const aditivocontrato = await prisma.aditivocontrato.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends aditivocontratoFindFirstArgs>(args?: SelectSubset<T, aditivocontratoFindFirstArgs<ExtArgs>>): Prisma__aditivocontratoClient<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Aditivocontrato that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {aditivocontratoFindFirstOrThrowArgs} args - Arguments to find a Aditivocontrato
+     * @example
+     * // Get one Aditivocontrato
+     * const aditivocontrato = await prisma.aditivocontrato.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends aditivocontratoFindFirstOrThrowArgs>(args?: SelectSubset<T, aditivocontratoFindFirstOrThrowArgs<ExtArgs>>): Prisma__aditivocontratoClient<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Aditivocontratoes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {aditivocontratoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Aditivocontratoes
+     * const aditivocontratoes = await prisma.aditivocontrato.findMany()
+     * 
+     * // Get first 10 Aditivocontratoes
+     * const aditivocontratoes = await prisma.aditivocontrato.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aditivocontratoWithIdOnly = await prisma.aditivocontrato.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends aditivocontratoFindManyArgs>(args?: SelectSubset<T, aditivocontratoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Aditivocontrato.
+     * @param {aditivocontratoCreateArgs} args - Arguments to create a Aditivocontrato.
+     * @example
+     * // Create one Aditivocontrato
+     * const Aditivocontrato = await prisma.aditivocontrato.create({
+     *   data: {
+     *     // ... data to create a Aditivocontrato
+     *   }
+     * })
+     * 
+     */
+    create<T extends aditivocontratoCreateArgs>(args: SelectSubset<T, aditivocontratoCreateArgs<ExtArgs>>): Prisma__aditivocontratoClient<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Aditivocontratoes.
+     * @param {aditivocontratoCreateManyArgs} args - Arguments to create many Aditivocontratoes.
+     * @example
+     * // Create many Aditivocontratoes
+     * const aditivocontrato = await prisma.aditivocontrato.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends aditivocontratoCreateManyArgs>(args?: SelectSubset<T, aditivocontratoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Aditivocontrato.
+     * @param {aditivocontratoDeleteArgs} args - Arguments to delete one Aditivocontrato.
+     * @example
+     * // Delete one Aditivocontrato
+     * const Aditivocontrato = await prisma.aditivocontrato.delete({
+     *   where: {
+     *     // ... filter to delete one Aditivocontrato
+     *   }
+     * })
+     * 
+     */
+    delete<T extends aditivocontratoDeleteArgs>(args: SelectSubset<T, aditivocontratoDeleteArgs<ExtArgs>>): Prisma__aditivocontratoClient<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Aditivocontrato.
+     * @param {aditivocontratoUpdateArgs} args - Arguments to update one Aditivocontrato.
+     * @example
+     * // Update one Aditivocontrato
+     * const aditivocontrato = await prisma.aditivocontrato.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends aditivocontratoUpdateArgs>(args: SelectSubset<T, aditivocontratoUpdateArgs<ExtArgs>>): Prisma__aditivocontratoClient<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Aditivocontratoes.
+     * @param {aditivocontratoDeleteManyArgs} args - Arguments to filter Aditivocontratoes to delete.
+     * @example
+     * // Delete a few Aditivocontratoes
+     * const { count } = await prisma.aditivocontrato.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends aditivocontratoDeleteManyArgs>(args?: SelectSubset<T, aditivocontratoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Aditivocontratoes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {aditivocontratoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Aditivocontratoes
+     * const aditivocontrato = await prisma.aditivocontrato.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends aditivocontratoUpdateManyArgs>(args: SelectSubset<T, aditivocontratoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Aditivocontrato.
+     * @param {aditivocontratoUpsertArgs} args - Arguments to update or create a Aditivocontrato.
+     * @example
+     * // Update or create a Aditivocontrato
+     * const aditivocontrato = await prisma.aditivocontrato.upsert({
+     *   create: {
+     *     // ... data to create a Aditivocontrato
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Aditivocontrato we want to update
+     *   }
+     * })
+     */
+    upsert<T extends aditivocontratoUpsertArgs>(args: SelectSubset<T, aditivocontratoUpsertArgs<ExtArgs>>): Prisma__aditivocontratoClient<$Result.GetResult<Prisma.$aditivocontratoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Aditivocontratoes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {aditivocontratoCountArgs} args - Arguments to filter Aditivocontratoes to count.
+     * @example
+     * // Count the number of Aditivocontratoes
+     * const count = await prisma.aditivocontrato.count({
+     *   where: {
+     *     // ... the filter for the Aditivocontratoes we want to count
+     *   }
+     * })
+    **/
+    count<T extends aditivocontratoCountArgs>(
+      args?: Subset<T, aditivocontratoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AditivocontratoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Aditivocontrato.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AditivocontratoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AditivocontratoAggregateArgs>(args: Subset<T, AditivocontratoAggregateArgs>): Prisma.PrismaPromise<GetAditivocontratoAggregateType<T>>
+
+    /**
+     * Group by Aditivocontrato.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {aditivocontratoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends aditivocontratoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: aditivocontratoGroupByArgs['orderBy'] }
+        : { orderBy?: aditivocontratoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, aditivocontratoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAditivocontratoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the aditivocontrato model
+   */
+  readonly fields: aditivocontratoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for aditivocontrato.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__aditivocontratoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    contratolocacao<T extends contratolocacaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, contratolocacaoDefaultArgs<ExtArgs>>): Prisma__contratolocacaoClient<$Result.GetResult<Prisma.$contratolocacaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the aditivocontrato model
+   */
+  interface aditivocontratoFieldRefs {
+    readonly id: FieldRef<"aditivocontrato", 'BigInt'>
+    readonly idContrato: FieldRef<"aditivocontrato", 'BigInt'>
+    readonly dataInicio: FieldRef<"aditivocontrato", 'DateTime'>
+    readonly dataFim: FieldRef<"aditivocontrato", 'DateTime'>
+    readonly prorrogacao: FieldRef<"aditivocontrato", 'Boolean'>
+    readonly status: FieldRef<"aditivocontrato", 'status_aditivo_enum'>
+    readonly arquivo: FieldRef<"aditivocontrato", 'Bytes'>
+    readonly criadoEm: FieldRef<"aditivocontrato", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * aditivocontrato findUnique
+   */
+  export type aditivocontratoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * Filter, which aditivocontrato to fetch.
+     */
+    where: aditivocontratoWhereUniqueInput
+  }
+
+  /**
+   * aditivocontrato findUniqueOrThrow
+   */
+  export type aditivocontratoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * Filter, which aditivocontrato to fetch.
+     */
+    where: aditivocontratoWhereUniqueInput
+  }
+
+  /**
+   * aditivocontrato findFirst
+   */
+  export type aditivocontratoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * Filter, which aditivocontrato to fetch.
+     */
+    where?: aditivocontratoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of aditivocontratoes to fetch.
+     */
+    orderBy?: aditivocontratoOrderByWithRelationInput | aditivocontratoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for aditivocontratoes.
+     */
+    cursor?: aditivocontratoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` aditivocontratoes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` aditivocontratoes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of aditivocontratoes.
+     */
+    distinct?: AditivocontratoScalarFieldEnum | AditivocontratoScalarFieldEnum[]
+  }
+
+  /**
+   * aditivocontrato findFirstOrThrow
+   */
+  export type aditivocontratoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * Filter, which aditivocontrato to fetch.
+     */
+    where?: aditivocontratoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of aditivocontratoes to fetch.
+     */
+    orderBy?: aditivocontratoOrderByWithRelationInput | aditivocontratoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for aditivocontratoes.
+     */
+    cursor?: aditivocontratoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` aditivocontratoes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` aditivocontratoes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of aditivocontratoes.
+     */
+    distinct?: AditivocontratoScalarFieldEnum | AditivocontratoScalarFieldEnum[]
+  }
+
+  /**
+   * aditivocontrato findMany
+   */
+  export type aditivocontratoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * Filter, which aditivocontratoes to fetch.
+     */
+    where?: aditivocontratoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of aditivocontratoes to fetch.
+     */
+    orderBy?: aditivocontratoOrderByWithRelationInput | aditivocontratoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing aditivocontratoes.
+     */
+    cursor?: aditivocontratoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` aditivocontratoes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` aditivocontratoes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of aditivocontratoes.
+     */
+    distinct?: AditivocontratoScalarFieldEnum | AditivocontratoScalarFieldEnum[]
+  }
+
+  /**
+   * aditivocontrato create
+   */
+  export type aditivocontratoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a aditivocontrato.
+     */
+    data: XOR<aditivocontratoCreateInput, aditivocontratoUncheckedCreateInput>
+  }
+
+  /**
+   * aditivocontrato createMany
+   */
+  export type aditivocontratoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many aditivocontratoes.
+     */
+    data: aditivocontratoCreateManyInput | aditivocontratoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * aditivocontrato update
+   */
+  export type aditivocontratoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a aditivocontrato.
+     */
+    data: XOR<aditivocontratoUpdateInput, aditivocontratoUncheckedUpdateInput>
+    /**
+     * Choose, which aditivocontrato to update.
+     */
+    where: aditivocontratoWhereUniqueInput
+  }
+
+  /**
+   * aditivocontrato updateMany
+   */
+  export type aditivocontratoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update aditivocontratoes.
+     */
+    data: XOR<aditivocontratoUpdateManyMutationInput, aditivocontratoUncheckedUpdateManyInput>
+    /**
+     * Filter which aditivocontratoes to update
+     */
+    where?: aditivocontratoWhereInput
+    /**
+     * Limit how many aditivocontratoes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * aditivocontrato upsert
+   */
+  export type aditivocontratoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the aditivocontrato to update in case it exists.
+     */
+    where: aditivocontratoWhereUniqueInput
+    /**
+     * In case the aditivocontrato found by the `where` argument doesn't exist, create a new aditivocontrato with this data.
+     */
+    create: XOR<aditivocontratoCreateInput, aditivocontratoUncheckedCreateInput>
+    /**
+     * In case the aditivocontrato was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<aditivocontratoUpdateInput, aditivocontratoUncheckedUpdateInput>
+  }
+
+  /**
+   * aditivocontrato delete
+   */
+  export type aditivocontratoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
+    /**
+     * Filter which aditivocontrato to delete.
+     */
+    where: aditivocontratoWhereUniqueInput
+  }
+
+  /**
+   * aditivocontrato deleteMany
+   */
+  export type aditivocontratoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which aditivocontratoes to delete
+     */
+    where?: aditivocontratoWhereInput
+    /**
+     * Limit how many aditivocontratoes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * aditivocontrato without action
+   */
+  export type aditivocontratoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the aditivocontrato
+     */
+    select?: aditivocontratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the aditivocontrato
+     */
+    omit?: aditivocontratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: aditivocontratoInclude<ExtArgs> | null
   }
 
 
@@ -7330,6 +14153,7 @@ export namespace Prisma {
     reajustePercentual: Decimal | null
     reajusteValorAnterior: Decimal | null
     totalAPagar: Decimal | null
+    valorIrrfRetido: Decimal | null
     geradoPorUsuarioId: number | null
   }
 
@@ -7342,6 +14166,7 @@ export namespace Prisma {
     reajustePercentual: Decimal | null
     reajusteValorAnterior: Decimal | null
     totalAPagar: Decimal | null
+    valorIrrfRetido: Decimal | null
     geradoPorUsuarioId: number | null
   }
 
@@ -7351,6 +14176,7 @@ export namespace Prisma {
     idImovel: number | null
     competencia: Date | null
     valorAluguelBase: Decimal | null
+    descricaoAluguel: string | null
     idContaBancaria: number | null
     contaDescricao: string | null
     contaBanco: string | null
@@ -7364,6 +14190,8 @@ export namespace Prisma {
     reajustePercentual: Decimal | null
     reajusteValorAnterior: Decimal | null
     totalAPagar: Decimal | null
+    locatarioPessoaJuridica: boolean | null
+    valorIrrfRetido: Decimal | null
     geradoPorUsuarioId: number | null
     criadoEm: Date | null
   }
@@ -7374,6 +14202,7 @@ export namespace Prisma {
     idImovel: number | null
     competencia: Date | null
     valorAluguelBase: Decimal | null
+    descricaoAluguel: string | null
     idContaBancaria: number | null
     contaDescricao: string | null
     contaBanco: string | null
@@ -7387,6 +14216,8 @@ export namespace Prisma {
     reajustePercentual: Decimal | null
     reajusteValorAnterior: Decimal | null
     totalAPagar: Decimal | null
+    locatarioPessoaJuridica: boolean | null
+    valorIrrfRetido: Decimal | null
     geradoPorUsuarioId: number | null
     criadoEm: Date | null
   }
@@ -7397,6 +14228,7 @@ export namespace Prisma {
     idImovel: number
     competencia: number
     valorAluguelBase: number
+    descricaoAluguel: number
     idContaBancaria: number
     contaDescricao: number
     contaBanco: number
@@ -7410,6 +14242,8 @@ export namespace Prisma {
     reajustePercentual: number
     reajusteValorAnterior: number
     totalAPagar: number
+    locatarioPessoaJuridica: number
+    valorIrrfRetido: number
     geradoPorUsuarioId: number
     criadoEm: number
     _all: number
@@ -7425,6 +14259,7 @@ export namespace Prisma {
     reajustePercentual?: true
     reajusteValorAnterior?: true
     totalAPagar?: true
+    valorIrrfRetido?: true
     geradoPorUsuarioId?: true
   }
 
@@ -7437,6 +14272,7 @@ export namespace Prisma {
     reajustePercentual?: true
     reajusteValorAnterior?: true
     totalAPagar?: true
+    valorIrrfRetido?: true
     geradoPorUsuarioId?: true
   }
 
@@ -7446,6 +14282,7 @@ export namespace Prisma {
     idImovel?: true
     competencia?: true
     valorAluguelBase?: true
+    descricaoAluguel?: true
     idContaBancaria?: true
     contaDescricao?: true
     contaBanco?: true
@@ -7459,6 +14296,8 @@ export namespace Prisma {
     reajustePercentual?: true
     reajusteValorAnterior?: true
     totalAPagar?: true
+    locatarioPessoaJuridica?: true
+    valorIrrfRetido?: true
     geradoPorUsuarioId?: true
     criadoEm?: true
   }
@@ -7469,6 +14308,7 @@ export namespace Prisma {
     idImovel?: true
     competencia?: true
     valorAluguelBase?: true
+    descricaoAluguel?: true
     idContaBancaria?: true
     contaDescricao?: true
     contaBanco?: true
@@ -7482,6 +14322,8 @@ export namespace Prisma {
     reajustePercentual?: true
     reajusteValorAnterior?: true
     totalAPagar?: true
+    locatarioPessoaJuridica?: true
+    valorIrrfRetido?: true
     geradoPorUsuarioId?: true
     criadoEm?: true
   }
@@ -7492,6 +14334,7 @@ export namespace Prisma {
     idImovel?: true
     competencia?: true
     valorAluguelBase?: true
+    descricaoAluguel?: true
     idContaBancaria?: true
     contaDescricao?: true
     contaBanco?: true
@@ -7505,6 +14348,8 @@ export namespace Prisma {
     reajustePercentual?: true
     reajusteValorAnterior?: true
     totalAPagar?: true
+    locatarioPessoaJuridica?: true
+    valorIrrfRetido?: true
     geradoPorUsuarioId?: true
     criadoEm?: true
     _all?: true
@@ -7602,6 +14447,7 @@ export namespace Prisma {
     idImovel: number
     competencia: Date
     valorAluguelBase: Decimal
+    descricaoAluguel: string | null
     idContaBancaria: number | null
     contaDescricao: string | null
     contaBanco: string | null
@@ -7615,6 +14461,8 @@ export namespace Prisma {
     reajustePercentual: Decimal | null
     reajusteValorAnterior: Decimal | null
     totalAPagar: Decimal
+    locatarioPessoaJuridica: boolean
+    valorIrrfRetido: Decimal
     geradoPorUsuarioId: number
     criadoEm: Date
     _count: MemoriacalculoCountAggregateOutputType | null
@@ -7644,6 +14492,7 @@ export namespace Prisma {
     idImovel?: boolean
     competencia?: boolean
     valorAluguelBase?: boolean
+    descricaoAluguel?: boolean
     idContaBancaria?: boolean
     contaDescricao?: boolean
     contaBanco?: boolean
@@ -7657,6 +14506,8 @@ export namespace Prisma {
     reajustePercentual?: boolean
     reajusteValorAnterior?: boolean
     totalAPagar?: boolean
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: boolean
     geradoPorUsuarioId?: boolean
     criadoEm?: boolean
     contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
@@ -7673,6 +14524,7 @@ export namespace Prisma {
     idImovel?: boolean
     competencia?: boolean
     valorAluguelBase?: boolean
+    descricaoAluguel?: boolean
     idContaBancaria?: boolean
     contaDescricao?: boolean
     contaBanco?: boolean
@@ -7686,11 +14538,13 @@ export namespace Prisma {
     reajustePercentual?: boolean
     reajusteValorAnterior?: boolean
     totalAPagar?: boolean
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: boolean
     geradoPorUsuarioId?: boolean
     criadoEm?: boolean
   }
 
-  export type memoriacalculoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContrato" | "idImovel" | "competencia" | "valorAluguelBase" | "idContaBancaria" | "contaDescricao" | "contaBanco" | "contaAgencia" | "contaNumero" | "contaTipoChavePix" | "contaChavePix" | "contaTitular" | "contaDocumentoTitular" | "reajusteIndice" | "reajustePercentual" | "reajusteValorAnterior" | "totalAPagar" | "geradoPorUsuarioId" | "criadoEm", ExtArgs["result"]["memoriacalculo"]>
+  export type memoriacalculoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContrato" | "idImovel" | "competencia" | "valorAluguelBase" | "descricaoAluguel" | "idContaBancaria" | "contaDescricao" | "contaBanco" | "contaAgencia" | "contaNumero" | "contaTipoChavePix" | "contaChavePix" | "contaTitular" | "contaDocumentoTitular" | "reajusteIndice" | "reajustePercentual" | "reajusteValorAnterior" | "totalAPagar" | "locatarioPessoaJuridica" | "valorIrrfRetido" | "geradoPorUsuarioId" | "criadoEm", ExtArgs["result"]["memoriacalculo"]>
   export type memoriacalculoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
     imovel?: boolean | imovelDefaultArgs<ExtArgs>
@@ -7711,6 +14565,7 @@ export namespace Prisma {
       idImovel: number
       competencia: Date
       valorAluguelBase: Prisma.Decimal
+      descricaoAluguel: string | null
       idContaBancaria: number | null
       contaDescricao: string | null
       contaBanco: string | null
@@ -7724,6 +14579,8 @@ export namespace Prisma {
       reajustePercentual: Prisma.Decimal | null
       reajusteValorAnterior: Prisma.Decimal | null
       totalAPagar: Prisma.Decimal
+      locatarioPessoaJuridica: boolean
+      valorIrrfRetido: Prisma.Decimal
       geradoPorUsuarioId: number
       criadoEm: Date
     }, ExtArgs["result"]["memoriacalculo"]>
@@ -8103,6 +14960,7 @@ export namespace Prisma {
     readonly idImovel: FieldRef<"memoriacalculo", 'Int'>
     readonly competencia: FieldRef<"memoriacalculo", 'DateTime'>
     readonly valorAluguelBase: FieldRef<"memoriacalculo", 'Decimal'>
+    readonly descricaoAluguel: FieldRef<"memoriacalculo", 'String'>
     readonly idContaBancaria: FieldRef<"memoriacalculo", 'Int'>
     readonly contaDescricao: FieldRef<"memoriacalculo", 'String'>
     readonly contaBanco: FieldRef<"memoriacalculo", 'String'>
@@ -8116,6 +14974,8 @@ export namespace Prisma {
     readonly reajustePercentual: FieldRef<"memoriacalculo", 'Decimal'>
     readonly reajusteValorAnterior: FieldRef<"memoriacalculo", 'Decimal'>
     readonly totalAPagar: FieldRef<"memoriacalculo", 'Decimal'>
+    readonly locatarioPessoaJuridica: FieldRef<"memoriacalculo", 'Boolean'>
+    readonly valorIrrfRetido: FieldRef<"memoriacalculo", 'Decimal'>
     readonly geradoPorUsuarioId: FieldRef<"memoriacalculo", 'Int'>
     readonly criadoEm: FieldRef<"memoriacalculo", 'DateTime'>
   }
@@ -9597,6 +16457,2228 @@ export namespace Prisma {
 
 
   /**
+   * Model memoriagrupo
+   */
+
+  export type AggregateMemoriagrupo = {
+    _count: MemoriagrupoCountAggregateOutputType | null
+    _avg: MemoriagrupoAvgAggregateOutputType | null
+    _sum: MemoriagrupoSumAggregateOutputType | null
+    _min: MemoriagrupoMinAggregateOutputType | null
+    _max: MemoriagrupoMaxAggregateOutputType | null
+  }
+
+  export type MemoriagrupoAvgAggregateOutputType = {
+    id: number | null
+    idGrupo: number | null
+    totalAPagar: Decimal | null
+    valorIrrfRetido: Decimal | null
+    geradoPorUsuarioId: number | null
+  }
+
+  export type MemoriagrupoSumAggregateOutputType = {
+    id: number | null
+    idGrupo: number | null
+    totalAPagar: Decimal | null
+    valorIrrfRetido: Decimal | null
+    geradoPorUsuarioId: number | null
+  }
+
+  export type MemoriagrupoMinAggregateOutputType = {
+    id: number | null
+    idGrupo: number | null
+    nomeGrupo: string | null
+    competencia: Date | null
+    totalAPagar: Decimal | null
+    locatarioPessoaJuridica: boolean | null
+    valorIrrfRetido: Decimal | null
+    contaDescricao: string | null
+    contaBanco: string | null
+    contaAgencia: string | null
+    contaNumero: string | null
+    contaTipoChavePix: string | null
+    contaChavePix: string | null
+    contaTitular: string | null
+    contaDocumentoTitular: string | null
+    geradoPorUsuarioId: number | null
+    criadoEm: Date | null
+  }
+
+  export type MemoriagrupoMaxAggregateOutputType = {
+    id: number | null
+    idGrupo: number | null
+    nomeGrupo: string | null
+    competencia: Date | null
+    totalAPagar: Decimal | null
+    locatarioPessoaJuridica: boolean | null
+    valorIrrfRetido: Decimal | null
+    contaDescricao: string | null
+    contaBanco: string | null
+    contaAgencia: string | null
+    contaNumero: string | null
+    contaTipoChavePix: string | null
+    contaChavePix: string | null
+    contaTitular: string | null
+    contaDocumentoTitular: string | null
+    geradoPorUsuarioId: number | null
+    criadoEm: Date | null
+  }
+
+  export type MemoriagrupoCountAggregateOutputType = {
+    id: number
+    idGrupo: number
+    nomeGrupo: number
+    competencia: number
+    totalAPagar: number
+    locatarioPessoaJuridica: number
+    valorIrrfRetido: number
+    detalhamento: number
+    contaDescricao: number
+    contaBanco: number
+    contaAgencia: number
+    contaNumero: number
+    contaTipoChavePix: number
+    contaChavePix: number
+    contaTitular: number
+    contaDocumentoTitular: number
+    geradoPorUsuarioId: number
+    criadoEm: number
+    _all: number
+  }
+
+
+  export type MemoriagrupoAvgAggregateInputType = {
+    id?: true
+    idGrupo?: true
+    totalAPagar?: true
+    valorIrrfRetido?: true
+    geradoPorUsuarioId?: true
+  }
+
+  export type MemoriagrupoSumAggregateInputType = {
+    id?: true
+    idGrupo?: true
+    totalAPagar?: true
+    valorIrrfRetido?: true
+    geradoPorUsuarioId?: true
+  }
+
+  export type MemoriagrupoMinAggregateInputType = {
+    id?: true
+    idGrupo?: true
+    nomeGrupo?: true
+    competencia?: true
+    totalAPagar?: true
+    locatarioPessoaJuridica?: true
+    valorIrrfRetido?: true
+    contaDescricao?: true
+    contaBanco?: true
+    contaAgencia?: true
+    contaNumero?: true
+    contaTipoChavePix?: true
+    contaChavePix?: true
+    contaTitular?: true
+    contaDocumentoTitular?: true
+    geradoPorUsuarioId?: true
+    criadoEm?: true
+  }
+
+  export type MemoriagrupoMaxAggregateInputType = {
+    id?: true
+    idGrupo?: true
+    nomeGrupo?: true
+    competencia?: true
+    totalAPagar?: true
+    locatarioPessoaJuridica?: true
+    valorIrrfRetido?: true
+    contaDescricao?: true
+    contaBanco?: true
+    contaAgencia?: true
+    contaNumero?: true
+    contaTipoChavePix?: true
+    contaChavePix?: true
+    contaTitular?: true
+    contaDocumentoTitular?: true
+    geradoPorUsuarioId?: true
+    criadoEm?: true
+  }
+
+  export type MemoriagrupoCountAggregateInputType = {
+    id?: true
+    idGrupo?: true
+    nomeGrupo?: true
+    competencia?: true
+    totalAPagar?: true
+    locatarioPessoaJuridica?: true
+    valorIrrfRetido?: true
+    detalhamento?: true
+    contaDescricao?: true
+    contaBanco?: true
+    contaAgencia?: true
+    contaNumero?: true
+    contaTipoChavePix?: true
+    contaChavePix?: true
+    contaTitular?: true
+    contaDocumentoTitular?: true
+    geradoPorUsuarioId?: true
+    criadoEm?: true
+    _all?: true
+  }
+
+  export type MemoriagrupoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which memoriagrupo to aggregate.
+     */
+    where?: memoriagrupoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of memoriagrupos to fetch.
+     */
+    orderBy?: memoriagrupoOrderByWithRelationInput | memoriagrupoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: memoriagrupoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` memoriagrupos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` memoriagrupos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned memoriagrupos
+    **/
+    _count?: true | MemoriagrupoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MemoriagrupoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MemoriagrupoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MemoriagrupoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MemoriagrupoMaxAggregateInputType
+  }
+
+  export type GetMemoriagrupoAggregateType<T extends MemoriagrupoAggregateArgs> = {
+        [P in keyof T & keyof AggregateMemoriagrupo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMemoriagrupo[P]>
+      : GetScalarType<T[P], AggregateMemoriagrupo[P]>
+  }
+
+
+
+
+  export type memoriagrupoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: memoriagrupoWhereInput
+    orderBy?: memoriagrupoOrderByWithAggregationInput | memoriagrupoOrderByWithAggregationInput[]
+    by: MemoriagrupoScalarFieldEnum[] | MemoriagrupoScalarFieldEnum
+    having?: memoriagrupoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MemoriagrupoCountAggregateInputType | true
+    _avg?: MemoriagrupoAvgAggregateInputType
+    _sum?: MemoriagrupoSumAggregateInputType
+    _min?: MemoriagrupoMinAggregateInputType
+    _max?: MemoriagrupoMaxAggregateInputType
+  }
+
+  export type MemoriagrupoGroupByOutputType = {
+    id: number
+    idGrupo: number
+    nomeGrupo: string
+    competencia: Date
+    totalAPagar: Decimal
+    locatarioPessoaJuridica: boolean
+    valorIrrfRetido: Decimal
+    detalhamento: JsonValue
+    contaDescricao: string | null
+    contaBanco: string | null
+    contaAgencia: string | null
+    contaNumero: string | null
+    contaTipoChavePix: string | null
+    contaChavePix: string | null
+    contaTitular: string | null
+    contaDocumentoTitular: string | null
+    geradoPorUsuarioId: number
+    criadoEm: Date
+    _count: MemoriagrupoCountAggregateOutputType | null
+    _avg: MemoriagrupoAvgAggregateOutputType | null
+    _sum: MemoriagrupoSumAggregateOutputType | null
+    _min: MemoriagrupoMinAggregateOutputType | null
+    _max: MemoriagrupoMaxAggregateOutputType | null
+  }
+
+  type GetMemoriagrupoGroupByPayload<T extends memoriagrupoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MemoriagrupoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MemoriagrupoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MemoriagrupoGroupByOutputType[P]>
+            : GetScalarType<T[P], MemoriagrupoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type memoriagrupoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idGrupo?: boolean
+    nomeGrupo?: boolean
+    competencia?: boolean
+    totalAPagar?: boolean
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: boolean
+    detalhamento?: boolean
+    contaDescricao?: boolean
+    contaBanco?: boolean
+    contaAgencia?: boolean
+    contaNumero?: boolean
+    contaTipoChavePix?: boolean
+    contaChavePix?: boolean
+    contaTitular?: boolean
+    contaDocumentoTitular?: boolean
+    geradoPorUsuarioId?: boolean
+    criadoEm?: boolean
+    itens?: boolean | memoriagrupo$itensArgs<ExtArgs>
+    _count?: boolean | MemoriagrupoCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["memoriagrupo"]>
+
+
+
+  export type memoriagrupoSelectScalar = {
+    id?: boolean
+    idGrupo?: boolean
+    nomeGrupo?: boolean
+    competencia?: boolean
+    totalAPagar?: boolean
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: boolean
+    detalhamento?: boolean
+    contaDescricao?: boolean
+    contaBanco?: boolean
+    contaAgencia?: boolean
+    contaNumero?: boolean
+    contaTipoChavePix?: boolean
+    contaChavePix?: boolean
+    contaTitular?: boolean
+    contaDocumentoTitular?: boolean
+    geradoPorUsuarioId?: boolean
+    criadoEm?: boolean
+  }
+
+  export type memoriagrupoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idGrupo" | "nomeGrupo" | "competencia" | "totalAPagar" | "locatarioPessoaJuridica" | "valorIrrfRetido" | "detalhamento" | "contaDescricao" | "contaBanco" | "contaAgencia" | "contaNumero" | "contaTipoChavePix" | "contaChavePix" | "contaTitular" | "contaDocumentoTitular" | "geradoPorUsuarioId" | "criadoEm", ExtArgs["result"]["memoriagrupo"]>
+  export type memoriagrupoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    itens?: boolean | memoriagrupo$itensArgs<ExtArgs>
+    _count?: boolean | MemoriagrupoCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $memoriagrupoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "memoriagrupo"
+    objects: {
+      itens: Prisma.$memoriagrupoitemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      idGrupo: number
+      nomeGrupo: string
+      competencia: Date
+      totalAPagar: Prisma.Decimal
+      locatarioPessoaJuridica: boolean
+      valorIrrfRetido: Prisma.Decimal
+      detalhamento: Prisma.JsonValue
+      contaDescricao: string | null
+      contaBanco: string | null
+      contaAgencia: string | null
+      contaNumero: string | null
+      contaTipoChavePix: string | null
+      contaChavePix: string | null
+      contaTitular: string | null
+      contaDocumentoTitular: string | null
+      geradoPorUsuarioId: number
+      criadoEm: Date
+    }, ExtArgs["result"]["memoriagrupo"]>
+    composites: {}
+  }
+
+  type memoriagrupoGetPayload<S extends boolean | null | undefined | memoriagrupoDefaultArgs> = $Result.GetResult<Prisma.$memoriagrupoPayload, S>
+
+  type memoriagrupoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<memoriagrupoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MemoriagrupoCountAggregateInputType | true
+    }
+
+  export interface memoriagrupoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['memoriagrupo'], meta: { name: 'memoriagrupo' } }
+    /**
+     * Find zero or one Memoriagrupo that matches the filter.
+     * @param {memoriagrupoFindUniqueArgs} args - Arguments to find a Memoriagrupo
+     * @example
+     * // Get one Memoriagrupo
+     * const memoriagrupo = await prisma.memoriagrupo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends memoriagrupoFindUniqueArgs>(args: SelectSubset<T, memoriagrupoFindUniqueArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Memoriagrupo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {memoriagrupoFindUniqueOrThrowArgs} args - Arguments to find a Memoriagrupo
+     * @example
+     * // Get one Memoriagrupo
+     * const memoriagrupo = await prisma.memoriagrupo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends memoriagrupoFindUniqueOrThrowArgs>(args: SelectSubset<T, memoriagrupoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Memoriagrupo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoFindFirstArgs} args - Arguments to find a Memoriagrupo
+     * @example
+     * // Get one Memoriagrupo
+     * const memoriagrupo = await prisma.memoriagrupo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends memoriagrupoFindFirstArgs>(args?: SelectSubset<T, memoriagrupoFindFirstArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Memoriagrupo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoFindFirstOrThrowArgs} args - Arguments to find a Memoriagrupo
+     * @example
+     * // Get one Memoriagrupo
+     * const memoriagrupo = await prisma.memoriagrupo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends memoriagrupoFindFirstOrThrowArgs>(args?: SelectSubset<T, memoriagrupoFindFirstOrThrowArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Memoriagrupos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Memoriagrupos
+     * const memoriagrupos = await prisma.memoriagrupo.findMany()
+     * 
+     * // Get first 10 Memoriagrupos
+     * const memoriagrupos = await prisma.memoriagrupo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const memoriagrupoWithIdOnly = await prisma.memoriagrupo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends memoriagrupoFindManyArgs>(args?: SelectSubset<T, memoriagrupoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Memoriagrupo.
+     * @param {memoriagrupoCreateArgs} args - Arguments to create a Memoriagrupo.
+     * @example
+     * // Create one Memoriagrupo
+     * const Memoriagrupo = await prisma.memoriagrupo.create({
+     *   data: {
+     *     // ... data to create a Memoriagrupo
+     *   }
+     * })
+     * 
+     */
+    create<T extends memoriagrupoCreateArgs>(args: SelectSubset<T, memoriagrupoCreateArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Memoriagrupos.
+     * @param {memoriagrupoCreateManyArgs} args - Arguments to create many Memoriagrupos.
+     * @example
+     * // Create many Memoriagrupos
+     * const memoriagrupo = await prisma.memoriagrupo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends memoriagrupoCreateManyArgs>(args?: SelectSubset<T, memoriagrupoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Memoriagrupo.
+     * @param {memoriagrupoDeleteArgs} args - Arguments to delete one Memoriagrupo.
+     * @example
+     * // Delete one Memoriagrupo
+     * const Memoriagrupo = await prisma.memoriagrupo.delete({
+     *   where: {
+     *     // ... filter to delete one Memoriagrupo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends memoriagrupoDeleteArgs>(args: SelectSubset<T, memoriagrupoDeleteArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Memoriagrupo.
+     * @param {memoriagrupoUpdateArgs} args - Arguments to update one Memoriagrupo.
+     * @example
+     * // Update one Memoriagrupo
+     * const memoriagrupo = await prisma.memoriagrupo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends memoriagrupoUpdateArgs>(args: SelectSubset<T, memoriagrupoUpdateArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Memoriagrupos.
+     * @param {memoriagrupoDeleteManyArgs} args - Arguments to filter Memoriagrupos to delete.
+     * @example
+     * // Delete a few Memoriagrupos
+     * const { count } = await prisma.memoriagrupo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends memoriagrupoDeleteManyArgs>(args?: SelectSubset<T, memoriagrupoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Memoriagrupos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Memoriagrupos
+     * const memoriagrupo = await prisma.memoriagrupo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends memoriagrupoUpdateManyArgs>(args: SelectSubset<T, memoriagrupoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Memoriagrupo.
+     * @param {memoriagrupoUpsertArgs} args - Arguments to update or create a Memoriagrupo.
+     * @example
+     * // Update or create a Memoriagrupo
+     * const memoriagrupo = await prisma.memoriagrupo.upsert({
+     *   create: {
+     *     // ... data to create a Memoriagrupo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Memoriagrupo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends memoriagrupoUpsertArgs>(args: SelectSubset<T, memoriagrupoUpsertArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Memoriagrupos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoCountArgs} args - Arguments to filter Memoriagrupos to count.
+     * @example
+     * // Count the number of Memoriagrupos
+     * const count = await prisma.memoriagrupo.count({
+     *   where: {
+     *     // ... the filter for the Memoriagrupos we want to count
+     *   }
+     * })
+    **/
+    count<T extends memoriagrupoCountArgs>(
+      args?: Subset<T, memoriagrupoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MemoriagrupoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Memoriagrupo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MemoriagrupoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MemoriagrupoAggregateArgs>(args: Subset<T, MemoriagrupoAggregateArgs>): Prisma.PrismaPromise<GetMemoriagrupoAggregateType<T>>
+
+    /**
+     * Group by Memoriagrupo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends memoriagrupoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: memoriagrupoGroupByArgs['orderBy'] }
+        : { orderBy?: memoriagrupoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, memoriagrupoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMemoriagrupoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the memoriagrupo model
+   */
+  readonly fields: memoriagrupoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for memoriagrupo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__memoriagrupoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    itens<T extends memoriagrupo$itensArgs<ExtArgs> = {}>(args?: Subset<T, memoriagrupo$itensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the memoriagrupo model
+   */
+  interface memoriagrupoFieldRefs {
+    readonly id: FieldRef<"memoriagrupo", 'Int'>
+    readonly idGrupo: FieldRef<"memoriagrupo", 'Int'>
+    readonly nomeGrupo: FieldRef<"memoriagrupo", 'String'>
+    readonly competencia: FieldRef<"memoriagrupo", 'DateTime'>
+    readonly totalAPagar: FieldRef<"memoriagrupo", 'Decimal'>
+    readonly locatarioPessoaJuridica: FieldRef<"memoriagrupo", 'Boolean'>
+    readonly valorIrrfRetido: FieldRef<"memoriagrupo", 'Decimal'>
+    readonly detalhamento: FieldRef<"memoriagrupo", 'Json'>
+    readonly contaDescricao: FieldRef<"memoriagrupo", 'String'>
+    readonly contaBanco: FieldRef<"memoriagrupo", 'String'>
+    readonly contaAgencia: FieldRef<"memoriagrupo", 'String'>
+    readonly contaNumero: FieldRef<"memoriagrupo", 'String'>
+    readonly contaTipoChavePix: FieldRef<"memoriagrupo", 'String'>
+    readonly contaChavePix: FieldRef<"memoriagrupo", 'String'>
+    readonly contaTitular: FieldRef<"memoriagrupo", 'String'>
+    readonly contaDocumentoTitular: FieldRef<"memoriagrupo", 'String'>
+    readonly geradoPorUsuarioId: FieldRef<"memoriagrupo", 'Int'>
+    readonly criadoEm: FieldRef<"memoriagrupo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * memoriagrupo findUnique
+   */
+  export type memoriagrupoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupo to fetch.
+     */
+    where: memoriagrupoWhereUniqueInput
+  }
+
+  /**
+   * memoriagrupo findUniqueOrThrow
+   */
+  export type memoriagrupoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupo to fetch.
+     */
+    where: memoriagrupoWhereUniqueInput
+  }
+
+  /**
+   * memoriagrupo findFirst
+   */
+  export type memoriagrupoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupo to fetch.
+     */
+    where?: memoriagrupoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of memoriagrupos to fetch.
+     */
+    orderBy?: memoriagrupoOrderByWithRelationInput | memoriagrupoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for memoriagrupos.
+     */
+    cursor?: memoriagrupoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` memoriagrupos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` memoriagrupos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of memoriagrupos.
+     */
+    distinct?: MemoriagrupoScalarFieldEnum | MemoriagrupoScalarFieldEnum[]
+  }
+
+  /**
+   * memoriagrupo findFirstOrThrow
+   */
+  export type memoriagrupoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupo to fetch.
+     */
+    where?: memoriagrupoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of memoriagrupos to fetch.
+     */
+    orderBy?: memoriagrupoOrderByWithRelationInput | memoriagrupoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for memoriagrupos.
+     */
+    cursor?: memoriagrupoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` memoriagrupos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` memoriagrupos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of memoriagrupos.
+     */
+    distinct?: MemoriagrupoScalarFieldEnum | MemoriagrupoScalarFieldEnum[]
+  }
+
+  /**
+   * memoriagrupo findMany
+   */
+  export type memoriagrupoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupos to fetch.
+     */
+    where?: memoriagrupoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of memoriagrupos to fetch.
+     */
+    orderBy?: memoriagrupoOrderByWithRelationInput | memoriagrupoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing memoriagrupos.
+     */
+    cursor?: memoriagrupoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` memoriagrupos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` memoriagrupos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of memoriagrupos.
+     */
+    distinct?: MemoriagrupoScalarFieldEnum | MemoriagrupoScalarFieldEnum[]
+  }
+
+  /**
+   * memoriagrupo create
+   */
+  export type memoriagrupoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a memoriagrupo.
+     */
+    data: XOR<memoriagrupoCreateInput, memoriagrupoUncheckedCreateInput>
+  }
+
+  /**
+   * memoriagrupo createMany
+   */
+  export type memoriagrupoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many memoriagrupos.
+     */
+    data: memoriagrupoCreateManyInput | memoriagrupoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * memoriagrupo update
+   */
+  export type memoriagrupoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a memoriagrupo.
+     */
+    data: XOR<memoriagrupoUpdateInput, memoriagrupoUncheckedUpdateInput>
+    /**
+     * Choose, which memoriagrupo to update.
+     */
+    where: memoriagrupoWhereUniqueInput
+  }
+
+  /**
+   * memoriagrupo updateMany
+   */
+  export type memoriagrupoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update memoriagrupos.
+     */
+    data: XOR<memoriagrupoUpdateManyMutationInput, memoriagrupoUncheckedUpdateManyInput>
+    /**
+     * Filter which memoriagrupos to update
+     */
+    where?: memoriagrupoWhereInput
+    /**
+     * Limit how many memoriagrupos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * memoriagrupo upsert
+   */
+  export type memoriagrupoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the memoriagrupo to update in case it exists.
+     */
+    where: memoriagrupoWhereUniqueInput
+    /**
+     * In case the memoriagrupo found by the `where` argument doesn't exist, create a new memoriagrupo with this data.
+     */
+    create: XOR<memoriagrupoCreateInput, memoriagrupoUncheckedCreateInput>
+    /**
+     * In case the memoriagrupo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<memoriagrupoUpdateInput, memoriagrupoUncheckedUpdateInput>
+  }
+
+  /**
+   * memoriagrupo delete
+   */
+  export type memoriagrupoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+    /**
+     * Filter which memoriagrupo to delete.
+     */
+    where: memoriagrupoWhereUniqueInput
+  }
+
+  /**
+   * memoriagrupo deleteMany
+   */
+  export type memoriagrupoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which memoriagrupos to delete
+     */
+    where?: memoriagrupoWhereInput
+    /**
+     * Limit how many memoriagrupos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * memoriagrupo.itens
+   */
+  export type memoriagrupo$itensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    where?: memoriagrupoitemWhereInput
+    orderBy?: memoriagrupoitemOrderByWithRelationInput | memoriagrupoitemOrderByWithRelationInput[]
+    cursor?: memoriagrupoitemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MemoriagrupoitemScalarFieldEnum | MemoriagrupoitemScalarFieldEnum[]
+  }
+
+  /**
+   * memoriagrupo without action
+   */
+  export type memoriagrupoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupo
+     */
+    select?: memoriagrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupo
+     */
+    omit?: memoriagrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model memoriagrupoitem
+   */
+
+  export type AggregateMemoriagrupoitem = {
+    _count: MemoriagrupoitemCountAggregateOutputType | null
+    _avg: MemoriagrupoitemAvgAggregateOutputType | null
+    _sum: MemoriagrupoitemSumAggregateOutputType | null
+    _min: MemoriagrupoitemMinAggregateOutputType | null
+    _max: MemoriagrupoitemMaxAggregateOutputType | null
+  }
+
+  export type MemoriagrupoitemAvgAggregateOutputType = {
+    id: number | null
+    idMemoriaGrupo: number | null
+    idLocador: number | null
+    valorAluguel: Decimal | null
+    valorReembolsos: Decimal | null
+    valorDescontos: Decimal | null
+    baseCalculoIrrf: Decimal | null
+    valorIrrf: Decimal | null
+    valorAPagar: Decimal | null
+  }
+
+  export type MemoriagrupoitemSumAggregateOutputType = {
+    id: number | null
+    idMemoriaGrupo: number | null
+    idLocador: bigint | null
+    valorAluguel: Decimal | null
+    valorReembolsos: Decimal | null
+    valorDescontos: Decimal | null
+    baseCalculoIrrf: Decimal | null
+    valorIrrf: Decimal | null
+    valorAPagar: Decimal | null
+  }
+
+  export type MemoriagrupoitemMinAggregateOutputType = {
+    id: number | null
+    idMemoriaGrupo: number | null
+    idLocador: bigint | null
+    nomeLocador: string | null
+    documentoLocador: string | null
+    valorAluguel: Decimal | null
+    valorReembolsos: Decimal | null
+    valorDescontos: Decimal | null
+    baseCalculoIrrf: Decimal | null
+    valorIrrf: Decimal | null
+    valorAPagar: Decimal | null
+  }
+
+  export type MemoriagrupoitemMaxAggregateOutputType = {
+    id: number | null
+    idMemoriaGrupo: number | null
+    idLocador: bigint | null
+    nomeLocador: string | null
+    documentoLocador: string | null
+    valorAluguel: Decimal | null
+    valorReembolsos: Decimal | null
+    valorDescontos: Decimal | null
+    baseCalculoIrrf: Decimal | null
+    valorIrrf: Decimal | null
+    valorAPagar: Decimal | null
+  }
+
+  export type MemoriagrupoitemCountAggregateOutputType = {
+    id: number
+    idMemoriaGrupo: number
+    idLocador: number
+    nomeLocador: number
+    documentoLocador: number
+    valorAluguel: number
+    valorReembolsos: number
+    valorDescontos: number
+    baseCalculoIrrf: number
+    valorIrrf: number
+    valorAPagar: number
+    detalhesExtras: number
+    _all: number
+  }
+
+
+  export type MemoriagrupoitemAvgAggregateInputType = {
+    id?: true
+    idMemoriaGrupo?: true
+    idLocador?: true
+    valorAluguel?: true
+    valorReembolsos?: true
+    valorDescontos?: true
+    baseCalculoIrrf?: true
+    valorIrrf?: true
+    valorAPagar?: true
+  }
+
+  export type MemoriagrupoitemSumAggregateInputType = {
+    id?: true
+    idMemoriaGrupo?: true
+    idLocador?: true
+    valorAluguel?: true
+    valorReembolsos?: true
+    valorDescontos?: true
+    baseCalculoIrrf?: true
+    valorIrrf?: true
+    valorAPagar?: true
+  }
+
+  export type MemoriagrupoitemMinAggregateInputType = {
+    id?: true
+    idMemoriaGrupo?: true
+    idLocador?: true
+    nomeLocador?: true
+    documentoLocador?: true
+    valorAluguel?: true
+    valorReembolsos?: true
+    valorDescontos?: true
+    baseCalculoIrrf?: true
+    valorIrrf?: true
+    valorAPagar?: true
+  }
+
+  export type MemoriagrupoitemMaxAggregateInputType = {
+    id?: true
+    idMemoriaGrupo?: true
+    idLocador?: true
+    nomeLocador?: true
+    documentoLocador?: true
+    valorAluguel?: true
+    valorReembolsos?: true
+    valorDescontos?: true
+    baseCalculoIrrf?: true
+    valorIrrf?: true
+    valorAPagar?: true
+  }
+
+  export type MemoriagrupoitemCountAggregateInputType = {
+    id?: true
+    idMemoriaGrupo?: true
+    idLocador?: true
+    nomeLocador?: true
+    documentoLocador?: true
+    valorAluguel?: true
+    valorReembolsos?: true
+    valorDescontos?: true
+    baseCalculoIrrf?: true
+    valorIrrf?: true
+    valorAPagar?: true
+    detalhesExtras?: true
+    _all?: true
+  }
+
+  export type MemoriagrupoitemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which memoriagrupoitem to aggregate.
+     */
+    where?: memoriagrupoitemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of memoriagrupoitems to fetch.
+     */
+    orderBy?: memoriagrupoitemOrderByWithRelationInput | memoriagrupoitemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: memoriagrupoitemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` memoriagrupoitems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` memoriagrupoitems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned memoriagrupoitems
+    **/
+    _count?: true | MemoriagrupoitemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MemoriagrupoitemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MemoriagrupoitemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MemoriagrupoitemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MemoriagrupoitemMaxAggregateInputType
+  }
+
+  export type GetMemoriagrupoitemAggregateType<T extends MemoriagrupoitemAggregateArgs> = {
+        [P in keyof T & keyof AggregateMemoriagrupoitem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMemoriagrupoitem[P]>
+      : GetScalarType<T[P], AggregateMemoriagrupoitem[P]>
+  }
+
+
+
+
+  export type memoriagrupoitemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: memoriagrupoitemWhereInput
+    orderBy?: memoriagrupoitemOrderByWithAggregationInput | memoriagrupoitemOrderByWithAggregationInput[]
+    by: MemoriagrupoitemScalarFieldEnum[] | MemoriagrupoitemScalarFieldEnum
+    having?: memoriagrupoitemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MemoriagrupoitemCountAggregateInputType | true
+    _avg?: MemoriagrupoitemAvgAggregateInputType
+    _sum?: MemoriagrupoitemSumAggregateInputType
+    _min?: MemoriagrupoitemMinAggregateInputType
+    _max?: MemoriagrupoitemMaxAggregateInputType
+  }
+
+  export type MemoriagrupoitemGroupByOutputType = {
+    id: number
+    idMemoriaGrupo: number
+    idLocador: bigint
+    nomeLocador: string
+    documentoLocador: string | null
+    valorAluguel: Decimal
+    valorReembolsos: Decimal
+    valorDescontos: Decimal
+    baseCalculoIrrf: Decimal
+    valorIrrf: Decimal | null
+    valorAPagar: Decimal
+    detalhesExtras: JsonValue | null
+    _count: MemoriagrupoitemCountAggregateOutputType | null
+    _avg: MemoriagrupoitemAvgAggregateOutputType | null
+    _sum: MemoriagrupoitemSumAggregateOutputType | null
+    _min: MemoriagrupoitemMinAggregateOutputType | null
+    _max: MemoriagrupoitemMaxAggregateOutputType | null
+  }
+
+  type GetMemoriagrupoitemGroupByPayload<T extends memoriagrupoitemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MemoriagrupoitemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MemoriagrupoitemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MemoriagrupoitemGroupByOutputType[P]>
+            : GetScalarType<T[P], MemoriagrupoitemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type memoriagrupoitemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idMemoriaGrupo?: boolean
+    idLocador?: boolean
+    nomeLocador?: boolean
+    documentoLocador?: boolean
+    valorAluguel?: boolean
+    valorReembolsos?: boolean
+    valorDescontos?: boolean
+    baseCalculoIrrf?: boolean
+    valorIrrf?: boolean
+    valorAPagar?: boolean
+    detalhesExtras?: boolean
+    memoriagrupo?: boolean | memoriagrupoDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["memoriagrupoitem"]>
+
+
+
+  export type memoriagrupoitemSelectScalar = {
+    id?: boolean
+    idMemoriaGrupo?: boolean
+    idLocador?: boolean
+    nomeLocador?: boolean
+    documentoLocador?: boolean
+    valorAluguel?: boolean
+    valorReembolsos?: boolean
+    valorDescontos?: boolean
+    baseCalculoIrrf?: boolean
+    valorIrrf?: boolean
+    valorAPagar?: boolean
+    detalhesExtras?: boolean
+  }
+
+  export type memoriagrupoitemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idMemoriaGrupo" | "idLocador" | "nomeLocador" | "documentoLocador" | "valorAluguel" | "valorReembolsos" | "valorDescontos" | "baseCalculoIrrf" | "valorIrrf" | "valorAPagar" | "detalhesExtras", ExtArgs["result"]["memoriagrupoitem"]>
+  export type memoriagrupoitemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    memoriagrupo?: boolean | memoriagrupoDefaultArgs<ExtArgs>
+  }
+
+  export type $memoriagrupoitemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "memoriagrupoitem"
+    objects: {
+      memoriagrupo: Prisma.$memoriagrupoPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      idMemoriaGrupo: number
+      idLocador: bigint
+      nomeLocador: string
+      documentoLocador: string | null
+      valorAluguel: Prisma.Decimal
+      valorReembolsos: Prisma.Decimal
+      valorDescontos: Prisma.Decimal
+      baseCalculoIrrf: Prisma.Decimal
+      valorIrrf: Prisma.Decimal | null
+      valorAPagar: Prisma.Decimal
+      detalhesExtras: Prisma.JsonValue | null
+    }, ExtArgs["result"]["memoriagrupoitem"]>
+    composites: {}
+  }
+
+  type memoriagrupoitemGetPayload<S extends boolean | null | undefined | memoriagrupoitemDefaultArgs> = $Result.GetResult<Prisma.$memoriagrupoitemPayload, S>
+
+  type memoriagrupoitemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<memoriagrupoitemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MemoriagrupoitemCountAggregateInputType | true
+    }
+
+  export interface memoriagrupoitemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['memoriagrupoitem'], meta: { name: 'memoriagrupoitem' } }
+    /**
+     * Find zero or one Memoriagrupoitem that matches the filter.
+     * @param {memoriagrupoitemFindUniqueArgs} args - Arguments to find a Memoriagrupoitem
+     * @example
+     * // Get one Memoriagrupoitem
+     * const memoriagrupoitem = await prisma.memoriagrupoitem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends memoriagrupoitemFindUniqueArgs>(args: SelectSubset<T, memoriagrupoitemFindUniqueArgs<ExtArgs>>): Prisma__memoriagrupoitemClient<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Memoriagrupoitem that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {memoriagrupoitemFindUniqueOrThrowArgs} args - Arguments to find a Memoriagrupoitem
+     * @example
+     * // Get one Memoriagrupoitem
+     * const memoriagrupoitem = await prisma.memoriagrupoitem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends memoriagrupoitemFindUniqueOrThrowArgs>(args: SelectSubset<T, memoriagrupoitemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__memoriagrupoitemClient<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Memoriagrupoitem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoitemFindFirstArgs} args - Arguments to find a Memoriagrupoitem
+     * @example
+     * // Get one Memoriagrupoitem
+     * const memoriagrupoitem = await prisma.memoriagrupoitem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends memoriagrupoitemFindFirstArgs>(args?: SelectSubset<T, memoriagrupoitemFindFirstArgs<ExtArgs>>): Prisma__memoriagrupoitemClient<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Memoriagrupoitem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoitemFindFirstOrThrowArgs} args - Arguments to find a Memoriagrupoitem
+     * @example
+     * // Get one Memoriagrupoitem
+     * const memoriagrupoitem = await prisma.memoriagrupoitem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends memoriagrupoitemFindFirstOrThrowArgs>(args?: SelectSubset<T, memoriagrupoitemFindFirstOrThrowArgs<ExtArgs>>): Prisma__memoriagrupoitemClient<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Memoriagrupoitems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoitemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Memoriagrupoitems
+     * const memoriagrupoitems = await prisma.memoriagrupoitem.findMany()
+     * 
+     * // Get first 10 Memoriagrupoitems
+     * const memoriagrupoitems = await prisma.memoriagrupoitem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const memoriagrupoitemWithIdOnly = await prisma.memoriagrupoitem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends memoriagrupoitemFindManyArgs>(args?: SelectSubset<T, memoriagrupoitemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Memoriagrupoitem.
+     * @param {memoriagrupoitemCreateArgs} args - Arguments to create a Memoriagrupoitem.
+     * @example
+     * // Create one Memoriagrupoitem
+     * const Memoriagrupoitem = await prisma.memoriagrupoitem.create({
+     *   data: {
+     *     // ... data to create a Memoriagrupoitem
+     *   }
+     * })
+     * 
+     */
+    create<T extends memoriagrupoitemCreateArgs>(args: SelectSubset<T, memoriagrupoitemCreateArgs<ExtArgs>>): Prisma__memoriagrupoitemClient<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Memoriagrupoitems.
+     * @param {memoriagrupoitemCreateManyArgs} args - Arguments to create many Memoriagrupoitems.
+     * @example
+     * // Create many Memoriagrupoitems
+     * const memoriagrupoitem = await prisma.memoriagrupoitem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends memoriagrupoitemCreateManyArgs>(args?: SelectSubset<T, memoriagrupoitemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Memoriagrupoitem.
+     * @param {memoriagrupoitemDeleteArgs} args - Arguments to delete one Memoriagrupoitem.
+     * @example
+     * // Delete one Memoriagrupoitem
+     * const Memoriagrupoitem = await prisma.memoriagrupoitem.delete({
+     *   where: {
+     *     // ... filter to delete one Memoriagrupoitem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends memoriagrupoitemDeleteArgs>(args: SelectSubset<T, memoriagrupoitemDeleteArgs<ExtArgs>>): Prisma__memoriagrupoitemClient<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Memoriagrupoitem.
+     * @param {memoriagrupoitemUpdateArgs} args - Arguments to update one Memoriagrupoitem.
+     * @example
+     * // Update one Memoriagrupoitem
+     * const memoriagrupoitem = await prisma.memoriagrupoitem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends memoriagrupoitemUpdateArgs>(args: SelectSubset<T, memoriagrupoitemUpdateArgs<ExtArgs>>): Prisma__memoriagrupoitemClient<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Memoriagrupoitems.
+     * @param {memoriagrupoitemDeleteManyArgs} args - Arguments to filter Memoriagrupoitems to delete.
+     * @example
+     * // Delete a few Memoriagrupoitems
+     * const { count } = await prisma.memoriagrupoitem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends memoriagrupoitemDeleteManyArgs>(args?: SelectSubset<T, memoriagrupoitemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Memoriagrupoitems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoitemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Memoriagrupoitems
+     * const memoriagrupoitem = await prisma.memoriagrupoitem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends memoriagrupoitemUpdateManyArgs>(args: SelectSubset<T, memoriagrupoitemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Memoriagrupoitem.
+     * @param {memoriagrupoitemUpsertArgs} args - Arguments to update or create a Memoriagrupoitem.
+     * @example
+     * // Update or create a Memoriagrupoitem
+     * const memoriagrupoitem = await prisma.memoriagrupoitem.upsert({
+     *   create: {
+     *     // ... data to create a Memoriagrupoitem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Memoriagrupoitem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends memoriagrupoitemUpsertArgs>(args: SelectSubset<T, memoriagrupoitemUpsertArgs<ExtArgs>>): Prisma__memoriagrupoitemClient<$Result.GetResult<Prisma.$memoriagrupoitemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Memoriagrupoitems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoitemCountArgs} args - Arguments to filter Memoriagrupoitems to count.
+     * @example
+     * // Count the number of Memoriagrupoitems
+     * const count = await prisma.memoriagrupoitem.count({
+     *   where: {
+     *     // ... the filter for the Memoriagrupoitems we want to count
+     *   }
+     * })
+    **/
+    count<T extends memoriagrupoitemCountArgs>(
+      args?: Subset<T, memoriagrupoitemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MemoriagrupoitemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Memoriagrupoitem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MemoriagrupoitemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MemoriagrupoitemAggregateArgs>(args: Subset<T, MemoriagrupoitemAggregateArgs>): Prisma.PrismaPromise<GetMemoriagrupoitemAggregateType<T>>
+
+    /**
+     * Group by Memoriagrupoitem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {memoriagrupoitemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends memoriagrupoitemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: memoriagrupoitemGroupByArgs['orderBy'] }
+        : { orderBy?: memoriagrupoitemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, memoriagrupoitemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMemoriagrupoitemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the memoriagrupoitem model
+   */
+  readonly fields: memoriagrupoitemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for memoriagrupoitem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__memoriagrupoitemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    memoriagrupo<T extends memoriagrupoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, memoriagrupoDefaultArgs<ExtArgs>>): Prisma__memoriagrupoClient<$Result.GetResult<Prisma.$memoriagrupoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the memoriagrupoitem model
+   */
+  interface memoriagrupoitemFieldRefs {
+    readonly id: FieldRef<"memoriagrupoitem", 'Int'>
+    readonly idMemoriaGrupo: FieldRef<"memoriagrupoitem", 'Int'>
+    readonly idLocador: FieldRef<"memoriagrupoitem", 'BigInt'>
+    readonly nomeLocador: FieldRef<"memoriagrupoitem", 'String'>
+    readonly documentoLocador: FieldRef<"memoriagrupoitem", 'String'>
+    readonly valorAluguel: FieldRef<"memoriagrupoitem", 'Decimal'>
+    readonly valorReembolsos: FieldRef<"memoriagrupoitem", 'Decimal'>
+    readonly valorDescontos: FieldRef<"memoriagrupoitem", 'Decimal'>
+    readonly baseCalculoIrrf: FieldRef<"memoriagrupoitem", 'Decimal'>
+    readonly valorIrrf: FieldRef<"memoriagrupoitem", 'Decimal'>
+    readonly valorAPagar: FieldRef<"memoriagrupoitem", 'Decimal'>
+    readonly detalhesExtras: FieldRef<"memoriagrupoitem", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * memoriagrupoitem findUnique
+   */
+  export type memoriagrupoitemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupoitem to fetch.
+     */
+    where: memoriagrupoitemWhereUniqueInput
+  }
+
+  /**
+   * memoriagrupoitem findUniqueOrThrow
+   */
+  export type memoriagrupoitemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupoitem to fetch.
+     */
+    where: memoriagrupoitemWhereUniqueInput
+  }
+
+  /**
+   * memoriagrupoitem findFirst
+   */
+  export type memoriagrupoitemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupoitem to fetch.
+     */
+    where?: memoriagrupoitemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of memoriagrupoitems to fetch.
+     */
+    orderBy?: memoriagrupoitemOrderByWithRelationInput | memoriagrupoitemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for memoriagrupoitems.
+     */
+    cursor?: memoriagrupoitemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` memoriagrupoitems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` memoriagrupoitems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of memoriagrupoitems.
+     */
+    distinct?: MemoriagrupoitemScalarFieldEnum | MemoriagrupoitemScalarFieldEnum[]
+  }
+
+  /**
+   * memoriagrupoitem findFirstOrThrow
+   */
+  export type memoriagrupoitemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupoitem to fetch.
+     */
+    where?: memoriagrupoitemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of memoriagrupoitems to fetch.
+     */
+    orderBy?: memoriagrupoitemOrderByWithRelationInput | memoriagrupoitemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for memoriagrupoitems.
+     */
+    cursor?: memoriagrupoitemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` memoriagrupoitems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` memoriagrupoitems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of memoriagrupoitems.
+     */
+    distinct?: MemoriagrupoitemScalarFieldEnum | MemoriagrupoitemScalarFieldEnum[]
+  }
+
+  /**
+   * memoriagrupoitem findMany
+   */
+  export type memoriagrupoitemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * Filter, which memoriagrupoitems to fetch.
+     */
+    where?: memoriagrupoitemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of memoriagrupoitems to fetch.
+     */
+    orderBy?: memoriagrupoitemOrderByWithRelationInput | memoriagrupoitemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing memoriagrupoitems.
+     */
+    cursor?: memoriagrupoitemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` memoriagrupoitems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` memoriagrupoitems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of memoriagrupoitems.
+     */
+    distinct?: MemoriagrupoitemScalarFieldEnum | MemoriagrupoitemScalarFieldEnum[]
+  }
+
+  /**
+   * memoriagrupoitem create
+   */
+  export type memoriagrupoitemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a memoriagrupoitem.
+     */
+    data: XOR<memoriagrupoitemCreateInput, memoriagrupoitemUncheckedCreateInput>
+  }
+
+  /**
+   * memoriagrupoitem createMany
+   */
+  export type memoriagrupoitemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many memoriagrupoitems.
+     */
+    data: memoriagrupoitemCreateManyInput | memoriagrupoitemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * memoriagrupoitem update
+   */
+  export type memoriagrupoitemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a memoriagrupoitem.
+     */
+    data: XOR<memoriagrupoitemUpdateInput, memoriagrupoitemUncheckedUpdateInput>
+    /**
+     * Choose, which memoriagrupoitem to update.
+     */
+    where: memoriagrupoitemWhereUniqueInput
+  }
+
+  /**
+   * memoriagrupoitem updateMany
+   */
+  export type memoriagrupoitemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update memoriagrupoitems.
+     */
+    data: XOR<memoriagrupoitemUpdateManyMutationInput, memoriagrupoitemUncheckedUpdateManyInput>
+    /**
+     * Filter which memoriagrupoitems to update
+     */
+    where?: memoriagrupoitemWhereInput
+    /**
+     * Limit how many memoriagrupoitems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * memoriagrupoitem upsert
+   */
+  export type memoriagrupoitemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the memoriagrupoitem to update in case it exists.
+     */
+    where: memoriagrupoitemWhereUniqueInput
+    /**
+     * In case the memoriagrupoitem found by the `where` argument doesn't exist, create a new memoriagrupoitem with this data.
+     */
+    create: XOR<memoriagrupoitemCreateInput, memoriagrupoitemUncheckedCreateInput>
+    /**
+     * In case the memoriagrupoitem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<memoriagrupoitemUpdateInput, memoriagrupoitemUncheckedUpdateInput>
+  }
+
+  /**
+   * memoriagrupoitem delete
+   */
+  export type memoriagrupoitemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+    /**
+     * Filter which memoriagrupoitem to delete.
+     */
+    where: memoriagrupoitemWhereUniqueInput
+  }
+
+  /**
+   * memoriagrupoitem deleteMany
+   */
+  export type memoriagrupoitemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which memoriagrupoitems to delete
+     */
+    where?: memoriagrupoitemWhereInput
+    /**
+     * Limit how many memoriagrupoitems to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * memoriagrupoitem without action
+   */
+  export type memoriagrupoitemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the memoriagrupoitem
+     */
+    select?: memoriagrupoitemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the memoriagrupoitem
+     */
+    omit?: memoriagrupoitemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: memoriagrupoitemInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model despesa
    */
 
@@ -9614,6 +18696,8 @@ export namespace Prisma {
     valor: Decimal | null
     numeroParcela: number | null
     totalParcelas: number | null
+    idImovel: number | null
+    idLocadorDestino: number | null
   }
 
   export type DespesaSumAggregateOutputType = {
@@ -9622,6 +18706,8 @@ export namespace Prisma {
     valor: Decimal | null
     numeroParcela: number | null
     totalParcelas: number | null
+    idImovel: number | null
+    idLocadorDestino: bigint | null
   }
 
   export type DespesaMinAggregateOutputType = {
@@ -9638,6 +18724,9 @@ export namespace Prisma {
     grupoParcelamento: string | null
     numeroParcela: number | null
     totalParcelas: number | null
+    idImovel: number | null
+    grupoReplicacao: string | null
+    idLocadorDestino: bigint | null
   }
 
   export type DespesaMaxAggregateOutputType = {
@@ -9654,6 +18743,9 @@ export namespace Prisma {
     grupoParcelamento: string | null
     numeroParcela: number | null
     totalParcelas: number | null
+    idImovel: number | null
+    grupoReplicacao: string | null
+    idLocadorDestino: bigint | null
   }
 
   export type DespesaCountAggregateOutputType = {
@@ -9670,6 +18762,9 @@ export namespace Prisma {
     grupoParcelamento: number
     numeroParcela: number
     totalParcelas: number
+    idImovel: number
+    grupoReplicacao: number
+    idLocadorDestino: number
     _all: number
   }
 
@@ -9680,6 +18775,8 @@ export namespace Prisma {
     valor?: true
     numeroParcela?: true
     totalParcelas?: true
+    idImovel?: true
+    idLocadorDestino?: true
   }
 
   export type DespesaSumAggregateInputType = {
@@ -9688,6 +18785,8 @@ export namespace Prisma {
     valor?: true
     numeroParcela?: true
     totalParcelas?: true
+    idImovel?: true
+    idLocadorDestino?: true
   }
 
   export type DespesaMinAggregateInputType = {
@@ -9704,6 +18803,9 @@ export namespace Prisma {
     grupoParcelamento?: true
     numeroParcela?: true
     totalParcelas?: true
+    idImovel?: true
+    grupoReplicacao?: true
+    idLocadorDestino?: true
   }
 
   export type DespesaMaxAggregateInputType = {
@@ -9720,6 +18822,9 @@ export namespace Prisma {
     grupoParcelamento?: true
     numeroParcela?: true
     totalParcelas?: true
+    idImovel?: true
+    grupoReplicacao?: true
+    idLocadorDestino?: true
   }
 
   export type DespesaCountAggregateInputType = {
@@ -9736,6 +18841,9 @@ export namespace Prisma {
     grupoParcelamento?: true
     numeroParcela?: true
     totalParcelas?: true
+    idImovel?: true
+    grupoReplicacao?: true
+    idLocadorDestino?: true
     _all?: true
   }
 
@@ -9839,6 +18947,9 @@ export namespace Prisma {
     grupoParcelamento: string | null
     numeroParcela: number | null
     totalParcelas: number | null
+    idImovel: number | null
+    grupoReplicacao: string | null
+    idLocadorDestino: bigint | null
     _count: DespesaCountAggregateOutputType | null
     _avg: DespesaAvgAggregateOutputType | null
     _sum: DespesaSumAggregateOutputType | null
@@ -9874,6 +18985,9 @@ export namespace Prisma {
     grupoParcelamento?: boolean
     numeroParcela?: boolean
     totalParcelas?: boolean
+    idImovel?: boolean
+    grupoReplicacao?: boolean
+    idLocadorDestino?: boolean
     contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["despesa"]>
 
@@ -9893,9 +19007,12 @@ export namespace Prisma {
     grupoParcelamento?: boolean
     numeroParcela?: boolean
     totalParcelas?: boolean
+    idImovel?: boolean
+    grupoReplicacao?: boolean
+    idLocadorDestino?: boolean
   }
 
-  export type despesaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContratoLocacao" | "descricao" | "valor" | "tipo" | "dataVencimento" | "competencia" | "dataPagamento" | "status" | "comprovantePagamento" | "grupoParcelamento" | "numeroParcela" | "totalParcelas", ExtArgs["result"]["despesa"]>
+  export type despesaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idContratoLocacao" | "descricao" | "valor" | "tipo" | "dataVencimento" | "competencia" | "dataPagamento" | "status" | "comprovantePagamento" | "grupoParcelamento" | "numeroParcela" | "totalParcelas" | "idImovel" | "grupoReplicacao" | "idLocadorDestino", ExtArgs["result"]["despesa"]>
   export type despesaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contratolocacao?: boolean | contratolocacaoDefaultArgs<ExtArgs>
   }
@@ -9919,6 +19036,9 @@ export namespace Prisma {
       grupoParcelamento: string | null
       numeroParcela: number | null
       totalParcelas: number | null
+      idImovel: number | null
+      grupoReplicacao: string | null
+      idLocadorDestino: bigint | null
     }, ExtArgs["result"]["despesa"]>
     composites: {}
   }
@@ -10302,6 +19422,9 @@ export namespace Prisma {
     readonly grupoParcelamento: FieldRef<"despesa", 'String'>
     readonly numeroParcela: FieldRef<"despesa", 'Int'>
     readonly totalParcelas: FieldRef<"despesa", 'Int'>
+    readonly idImovel: FieldRef<"despesa", 'Int'>
+    readonly grupoReplicacao: FieldRef<"despesa", 'String'>
+    readonly idLocadorDestino: FieldRef<"despesa", 'BigInt'>
   }
     
 
@@ -13727,6 +22850,7 @@ export namespace Prisma {
     id: 'id',
     rua: 'rua',
     numero: 'numero',
+    complemento: 'complemento',
     bairro: 'bairro',
     cidade: 'cidade',
     estado: 'estado',
@@ -13739,8 +22863,7 @@ export namespace Prisma {
   export const ImovelScalarFieldEnum: {
     id: 'id',
     idEndereco: 'idEndereco',
-    inscricaoIPTU: 'inscricaoIPTU',
-    inscricaoBombeiro: 'inscricaoBombeiro',
+    idGrupo: 'idGrupo',
     metragem: 'metragem',
     dataCadastro: 'dataCadastro',
     classificacao: 'classificacao',
@@ -13749,6 +22872,33 @@ export namespace Prisma {
   };
 
   export type ImovelScalarFieldEnum = (typeof ImovelScalarFieldEnum)[keyof typeof ImovelScalarFieldEnum]
+
+
+  export const GrupoimovelScalarFieldEnum: {
+    id: 'id',
+    nome: 'nome',
+    criadoEm: 'criadoEm'
+  };
+
+  export type GrupoimovelScalarFieldEnum = (typeof GrupoimovelScalarFieldEnum)[keyof typeof GrupoimovelScalarFieldEnum]
+
+
+  export const InscricaoiptuScalarFieldEnum: {
+    id: 'id',
+    idImovel: 'idImovel',
+    numero: 'numero'
+  };
+
+  export type InscricaoiptuScalarFieldEnum = (typeof InscricaoiptuScalarFieldEnum)[keyof typeof InscricaoiptuScalarFieldEnum]
+
+
+  export const InscricaobombeiroScalarFieldEnum: {
+    id: 'id',
+    idImovel: 'idImovel',
+    numero: 'numero'
+  };
+
+  export type InscricaobombeiroScalarFieldEnum = (typeof InscricaobombeiroScalarFieldEnum)[keyof typeof InscricaobombeiroScalarFieldEnum]
 
 
   export const PropriedadeimovelScalarFieldEnum: {
@@ -13769,6 +22919,8 @@ export namespace Prisma {
     idLocatario: 'idLocatario',
     dataInicio: 'dataInicio',
     dataFim: 'dataFim',
+    dataFimOriginal: 'dataFimOriginal',
+    statusAnteriorInativacao: 'statusAnteriorInativacao',
     dataReajuste: 'dataReajuste',
     periodicidade: 'periodicidade',
     valorAluguel: 'valorAluguel',
@@ -13778,6 +22930,40 @@ export namespace Prisma {
   };
 
   export type ContratolocacaoScalarFieldEnum = (typeof ContratolocacaoScalarFieldEnum)[keyof typeof ContratolocacaoScalarFieldEnum]
+
+
+  export const ContratoimoveladicionalScalarFieldEnum: {
+    id: 'id',
+    idContrato: 'idContrato',
+    idImovel: 'idImovel',
+    criadoEm: 'criadoEm'
+  };
+
+  export type ContratoimoveladicionalScalarFieldEnum = (typeof ContratoimoveladicionalScalarFieldEnum)[keyof typeof ContratoimoveladicionalScalarFieldEnum]
+
+
+  export const LocatarioadicionalScalarFieldEnum: {
+    id: 'id',
+    idContrato: 'idContrato',
+    idLocatario: 'idLocatario',
+    criadoEm: 'criadoEm'
+  };
+
+  export type LocatarioadicionalScalarFieldEnum = (typeof LocatarioadicionalScalarFieldEnum)[keyof typeof LocatarioadicionalScalarFieldEnum]
+
+
+  export const AditivocontratoScalarFieldEnum: {
+    id: 'id',
+    idContrato: 'idContrato',
+    dataInicio: 'dataInicio',
+    dataFim: 'dataFim',
+    prorrogacao: 'prorrogacao',
+    status: 'status',
+    arquivo: 'arquivo',
+    criadoEm: 'criadoEm'
+  };
+
+  export type AditivocontratoScalarFieldEnum = (typeof AditivocontratoScalarFieldEnum)[keyof typeof AditivocontratoScalarFieldEnum]
 
 
   export const ReajustecontratoScalarFieldEnum: {
@@ -13801,6 +22987,7 @@ export namespace Prisma {
     idImovel: 'idImovel',
     competencia: 'competencia',
     valorAluguelBase: 'valorAluguelBase',
+    descricaoAluguel: 'descricaoAluguel',
     idContaBancaria: 'idContaBancaria',
     contaDescricao: 'contaDescricao',
     contaBanco: 'contaBanco',
@@ -13814,6 +23001,8 @@ export namespace Prisma {
     reajustePercentual: 'reajustePercentual',
     reajusteValorAnterior: 'reajusteValorAnterior',
     totalAPagar: 'totalAPagar',
+    locatarioPessoaJuridica: 'locatarioPessoaJuridica',
+    valorIrrfRetido: 'valorIrrfRetido',
     geradoPorUsuarioId: 'geradoPorUsuarioId',
     criadoEm: 'criadoEm'
   };
@@ -13840,6 +23029,48 @@ export namespace Prisma {
   export type MemoriacalculoitemScalarFieldEnum = (typeof MemoriacalculoitemScalarFieldEnum)[keyof typeof MemoriacalculoitemScalarFieldEnum]
 
 
+  export const MemoriagrupoScalarFieldEnum: {
+    id: 'id',
+    idGrupo: 'idGrupo',
+    nomeGrupo: 'nomeGrupo',
+    competencia: 'competencia',
+    totalAPagar: 'totalAPagar',
+    locatarioPessoaJuridica: 'locatarioPessoaJuridica',
+    valorIrrfRetido: 'valorIrrfRetido',
+    detalhamento: 'detalhamento',
+    contaDescricao: 'contaDescricao',
+    contaBanco: 'contaBanco',
+    contaAgencia: 'contaAgencia',
+    contaNumero: 'contaNumero',
+    contaTipoChavePix: 'contaTipoChavePix',
+    contaChavePix: 'contaChavePix',
+    contaTitular: 'contaTitular',
+    contaDocumentoTitular: 'contaDocumentoTitular',
+    geradoPorUsuarioId: 'geradoPorUsuarioId',
+    criadoEm: 'criadoEm'
+  };
+
+  export type MemoriagrupoScalarFieldEnum = (typeof MemoriagrupoScalarFieldEnum)[keyof typeof MemoriagrupoScalarFieldEnum]
+
+
+  export const MemoriagrupoitemScalarFieldEnum: {
+    id: 'id',
+    idMemoriaGrupo: 'idMemoriaGrupo',
+    idLocador: 'idLocador',
+    nomeLocador: 'nomeLocador',
+    documentoLocador: 'documentoLocador',
+    valorAluguel: 'valorAluguel',
+    valorReembolsos: 'valorReembolsos',
+    valorDescontos: 'valorDescontos',
+    baseCalculoIrrf: 'baseCalculoIrrf',
+    valorIrrf: 'valorIrrf',
+    valorAPagar: 'valorAPagar',
+    detalhesExtras: 'detalhesExtras'
+  };
+
+  export type MemoriagrupoitemScalarFieldEnum = (typeof MemoriagrupoitemScalarFieldEnum)[keyof typeof MemoriagrupoitemScalarFieldEnum]
+
+
   export const DespesaScalarFieldEnum: {
     id: 'id',
     idContratoLocacao: 'idContratoLocacao',
@@ -13853,7 +23084,10 @@ export namespace Prisma {
     comprovantePagamento: 'comprovantePagamento',
     grupoParcelamento: 'grupoParcelamento',
     numeroParcela: 'numeroParcela',
-    totalParcelas: 'totalParcelas'
+    totalParcelas: 'totalParcelas',
+    idImovel: 'idImovel',
+    grupoReplicacao: 'grupoReplicacao',
+    idLocadorDestino: 'idLocadorDestino'
   };
 
   export type DespesaScalarFieldEnum = (typeof DespesaScalarFieldEnum)[keyof typeof DespesaScalarFieldEnum]
@@ -13918,6 +23152,13 @@ export namespace Prisma {
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
   export const NullsOrder: {
     first: 'first',
     last: 'last'
@@ -13929,6 +23170,7 @@ export namespace Prisma {
   export const enderecoOrderByRelevanceFieldEnum: {
     rua: 'rua',
     numero: 'numero',
+    complemento: 'complemento',
     bairro: 'bairro',
     cidade: 'cidade',
     estado: 'estado',
@@ -13939,12 +23181,31 @@ export namespace Prisma {
 
 
   export const imovelOrderByRelevanceFieldEnum: {
-    inscricaoIPTU: 'inscricaoIPTU',
-    inscricaoBombeiro: 'inscricaoBombeiro',
     metragem: 'metragem'
   };
 
   export type imovelOrderByRelevanceFieldEnum = (typeof imovelOrderByRelevanceFieldEnum)[keyof typeof imovelOrderByRelevanceFieldEnum]
+
+
+  export const grupoimovelOrderByRelevanceFieldEnum: {
+    nome: 'nome'
+  };
+
+  export type grupoimovelOrderByRelevanceFieldEnum = (typeof grupoimovelOrderByRelevanceFieldEnum)[keyof typeof grupoimovelOrderByRelevanceFieldEnum]
+
+
+  export const inscricaoiptuOrderByRelevanceFieldEnum: {
+    numero: 'numero'
+  };
+
+  export type inscricaoiptuOrderByRelevanceFieldEnum = (typeof inscricaoiptuOrderByRelevanceFieldEnum)[keyof typeof inscricaoiptuOrderByRelevanceFieldEnum]
+
+
+  export const inscricaobombeiroOrderByRelevanceFieldEnum: {
+    numero: 'numero'
+  };
+
+  export type inscricaobombeiroOrderByRelevanceFieldEnum = (typeof inscricaobombeiroOrderByRelevanceFieldEnum)[keyof typeof inscricaobombeiroOrderByRelevanceFieldEnum]
 
 
   export const contratolocacaoOrderByRelevanceFieldEnum: {
@@ -13962,6 +23223,7 @@ export namespace Prisma {
 
 
   export const memoriacalculoOrderByRelevanceFieldEnum: {
+    descricaoAluguel: 'descricaoAluguel',
     contaDescricao: 'contaDescricao',
     contaBanco: 'contaBanco',
     contaAgencia: 'contaAgencia',
@@ -14000,9 +23262,33 @@ export namespace Prisma {
   export type memoriacalculoitemOrderByRelevanceFieldEnum = (typeof memoriacalculoitemOrderByRelevanceFieldEnum)[keyof typeof memoriacalculoitemOrderByRelevanceFieldEnum]
 
 
+  export const memoriagrupoOrderByRelevanceFieldEnum: {
+    nomeGrupo: 'nomeGrupo',
+    contaDescricao: 'contaDescricao',
+    contaBanco: 'contaBanco',
+    contaAgencia: 'contaAgencia',
+    contaNumero: 'contaNumero',
+    contaTipoChavePix: 'contaTipoChavePix',
+    contaChavePix: 'contaChavePix',
+    contaTitular: 'contaTitular',
+    contaDocumentoTitular: 'contaDocumentoTitular'
+  };
+
+  export type memoriagrupoOrderByRelevanceFieldEnum = (typeof memoriagrupoOrderByRelevanceFieldEnum)[keyof typeof memoriagrupoOrderByRelevanceFieldEnum]
+
+
+  export const memoriagrupoitemOrderByRelevanceFieldEnum: {
+    nomeLocador: 'nomeLocador',
+    documentoLocador: 'documentoLocador'
+  };
+
+  export type memoriagrupoitemOrderByRelevanceFieldEnum = (typeof memoriagrupoitemOrderByRelevanceFieldEnum)[keyof typeof memoriagrupoitemOrderByRelevanceFieldEnum]
+
+
   export const despesaOrderByRelevanceFieldEnum: {
     descricao: 'descricao',
-    grupoParcelamento: 'grupoParcelamento'
+    grupoParcelamento: 'grupoParcelamento',
+    grupoReplicacao: 'grupoReplicacao'
   };
 
   export type despesaOrderByRelevanceFieldEnum = (typeof despesaOrderByRelevanceFieldEnum)[keyof typeof despesaOrderByRelevanceFieldEnum]
@@ -14077,13 +23363,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'periodicidade_reajuste_enum'
-   */
-  export type Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'periodicidade_reajuste_enum'>
-    
-
-
-  /**
    * Reference to a field of type 'status_contrato_enum'
    */
   export type Enumstatus_contrato_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'status_contrato_enum'>
@@ -14091,9 +23370,30 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'periodicidade_reajuste_enum'
+   */
+  export type Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'periodicidade_reajuste_enum'>
+    
+
+
+  /**
    * Reference to a field of type 'Bytes'
    */
   export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
+   * Reference to a field of type 'status_aditivo_enum'
+   */
+  export type Enumstatus_aditivo_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'status_aditivo_enum'>
     
 
 
@@ -14170,6 +23470,7 @@ export namespace Prisma {
     id?: IntFilter<"endereco"> | number
     rua?: StringFilter<"endereco"> | string
     numero?: StringNullableFilter<"endereco"> | string | null
+    complemento?: StringNullableFilter<"endereco"> | string | null
     bairro?: StringFilter<"endereco"> | string
     cidade?: StringFilter<"endereco"> | string
     estado?: StringFilter<"endereco"> | string
@@ -14181,6 +23482,7 @@ export namespace Prisma {
     id?: SortOrder
     rua?: SortOrder
     numero?: SortOrderInput | SortOrder
+    complemento?: SortOrderInput | SortOrder
     bairro?: SortOrder
     cidade?: SortOrder
     estado?: SortOrder
@@ -14196,6 +23498,7 @@ export namespace Prisma {
     NOT?: enderecoWhereInput | enderecoWhereInput[]
     rua?: StringFilter<"endereco"> | string
     numero?: StringNullableFilter<"endereco"> | string | null
+    complemento?: StringNullableFilter<"endereco"> | string | null
     bairro?: StringFilter<"endereco"> | string
     cidade?: StringFilter<"endereco"> | string
     estado?: StringFilter<"endereco"> | string
@@ -14207,6 +23510,7 @@ export namespace Prisma {
     id?: SortOrder
     rua?: SortOrder
     numero?: SortOrderInput | SortOrder
+    complemento?: SortOrderInput | SortOrder
     bairro?: SortOrder
     cidade?: SortOrder
     estado?: SortOrder
@@ -14225,6 +23529,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"endereco"> | number
     rua?: StringWithAggregatesFilter<"endereco"> | string
     numero?: StringNullableWithAggregatesFilter<"endereco"> | string | null
+    complemento?: StringNullableWithAggregatesFilter<"endereco"> | string | null
     bairro?: StringWithAggregatesFilter<"endereco"> | string
     cidade?: StringWithAggregatesFilter<"endereco"> | string
     estado?: StringWithAggregatesFilter<"endereco"> | string
@@ -14237,60 +23542,68 @@ export namespace Prisma {
     NOT?: imovelWhereInput | imovelWhereInput[]
     id?: IntFilter<"imovel"> | number
     idEndereco?: IntFilter<"imovel"> | number
-    inscricaoIPTU?: StringNullableFilter<"imovel"> | string | null
-    inscricaoBombeiro?: StringNullableFilter<"imovel"> | string | null
+    idGrupo?: IntNullableFilter<"imovel"> | number | null
     metragem?: StringNullableFilter<"imovel"> | string | null
     dataCadastro?: DateTimeFilter<"imovel"> | Date | string
     classificacao?: Enumclassificacao_enumFilter<"imovel"> | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFilter<"imovel"> | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFilter<"imovel"> | $Enums.status_imovel_enum
     endereco?: XOR<EnderecoScalarRelationFilter, enderecoWhereInput>
+    grupo?: XOR<GrupoimovelNullableScalarRelationFilter, grupoimovelWhereInput> | null
     contratolocacao?: ContratolocacaoListRelationFilter
+    contratoimoveladicional?: ContratoimoveladicionalListRelationFilter
     propriedadeimovel?: PropriedadeimovelListRelationFilter
     memoriacalculo?: MemoriacalculoListRelationFilter
+    inscricaoiptu?: InscricaoiptuListRelationFilter
+    inscricaobombeiro?: InscricaobombeiroListRelationFilter
   }
 
   export type imovelOrderByWithRelationInput = {
     id?: SortOrder
     idEndereco?: SortOrder
-    inscricaoIPTU?: SortOrderInput | SortOrder
-    inscricaoBombeiro?: SortOrderInput | SortOrder
+    idGrupo?: SortOrderInput | SortOrder
     metragem?: SortOrderInput | SortOrder
     dataCadastro?: SortOrder
     classificacao?: SortOrder
     tipologia?: SortOrder
     status?: SortOrder
     endereco?: enderecoOrderByWithRelationInput
+    grupo?: grupoimovelOrderByWithRelationInput
     contratolocacao?: contratolocacaoOrderByRelationAggregateInput
+    contratoimoveladicional?: contratoimoveladicionalOrderByRelationAggregateInput
     propriedadeimovel?: propriedadeimovelOrderByRelationAggregateInput
     memoriacalculo?: memoriacalculoOrderByRelationAggregateInput
+    inscricaoiptu?: inscricaoiptuOrderByRelationAggregateInput
+    inscricaobombeiro?: inscricaobombeiroOrderByRelationAggregateInput
     _relevance?: imovelOrderByRelevanceInput
   }
 
   export type imovelWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    inscricaoIPTU?: string
     AND?: imovelWhereInput | imovelWhereInput[]
     OR?: imovelWhereInput[]
     NOT?: imovelWhereInput | imovelWhereInput[]
     idEndereco?: IntFilter<"imovel"> | number
-    inscricaoBombeiro?: StringNullableFilter<"imovel"> | string | null
+    idGrupo?: IntNullableFilter<"imovel"> | number | null
     metragem?: StringNullableFilter<"imovel"> | string | null
     dataCadastro?: DateTimeFilter<"imovel"> | Date | string
     classificacao?: Enumclassificacao_enumFilter<"imovel"> | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFilter<"imovel"> | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFilter<"imovel"> | $Enums.status_imovel_enum
     endereco?: XOR<EnderecoScalarRelationFilter, enderecoWhereInput>
+    grupo?: XOR<GrupoimovelNullableScalarRelationFilter, grupoimovelWhereInput> | null
     contratolocacao?: ContratolocacaoListRelationFilter
+    contratoimoveladicional?: ContratoimoveladicionalListRelationFilter
     propriedadeimovel?: PropriedadeimovelListRelationFilter
     memoriacalculo?: MemoriacalculoListRelationFilter
-  }, "id" | "inscricaoIPTU">
+    inscricaoiptu?: InscricaoiptuListRelationFilter
+    inscricaobombeiro?: InscricaobombeiroListRelationFilter
+  }, "id">
 
   export type imovelOrderByWithAggregationInput = {
     id?: SortOrder
     idEndereco?: SortOrder
-    inscricaoIPTU?: SortOrderInput | SortOrder
-    inscricaoBombeiro?: SortOrderInput | SortOrder
+    idGrupo?: SortOrderInput | SortOrder
     metragem?: SortOrderInput | SortOrder
     dataCadastro?: SortOrder
     classificacao?: SortOrder
@@ -14309,13 +23622,156 @@ export namespace Prisma {
     NOT?: imovelScalarWhereWithAggregatesInput | imovelScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"imovel"> | number
     idEndereco?: IntWithAggregatesFilter<"imovel"> | number
-    inscricaoIPTU?: StringNullableWithAggregatesFilter<"imovel"> | string | null
-    inscricaoBombeiro?: StringNullableWithAggregatesFilter<"imovel"> | string | null
+    idGrupo?: IntNullableWithAggregatesFilter<"imovel"> | number | null
     metragem?: StringNullableWithAggregatesFilter<"imovel"> | string | null
     dataCadastro?: DateTimeWithAggregatesFilter<"imovel"> | Date | string
     classificacao?: Enumclassificacao_enumWithAggregatesFilter<"imovel"> | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumWithAggregatesFilter<"imovel"> | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumWithAggregatesFilter<"imovel"> | $Enums.status_imovel_enum
+  }
+
+  export type grupoimovelWhereInput = {
+    AND?: grupoimovelWhereInput | grupoimovelWhereInput[]
+    OR?: grupoimovelWhereInput[]
+    NOT?: grupoimovelWhereInput | grupoimovelWhereInput[]
+    id?: IntFilter<"grupoimovel"> | number
+    nome?: StringFilter<"grupoimovel"> | string
+    criadoEm?: DateTimeFilter<"grupoimovel"> | Date | string
+    imovel?: ImovelListRelationFilter
+  }
+
+  export type grupoimovelOrderByWithRelationInput = {
+    id?: SortOrder
+    nome?: SortOrder
+    criadoEm?: SortOrder
+    imovel?: imovelOrderByRelationAggregateInput
+    _relevance?: grupoimovelOrderByRelevanceInput
+  }
+
+  export type grupoimovelWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: grupoimovelWhereInput | grupoimovelWhereInput[]
+    OR?: grupoimovelWhereInput[]
+    NOT?: grupoimovelWhereInput | grupoimovelWhereInput[]
+    nome?: StringFilter<"grupoimovel"> | string
+    criadoEm?: DateTimeFilter<"grupoimovel"> | Date | string
+    imovel?: ImovelListRelationFilter
+  }, "id">
+
+  export type grupoimovelOrderByWithAggregationInput = {
+    id?: SortOrder
+    nome?: SortOrder
+    criadoEm?: SortOrder
+    _count?: grupoimovelCountOrderByAggregateInput
+    _avg?: grupoimovelAvgOrderByAggregateInput
+    _max?: grupoimovelMaxOrderByAggregateInput
+    _min?: grupoimovelMinOrderByAggregateInput
+    _sum?: grupoimovelSumOrderByAggregateInput
+  }
+
+  export type grupoimovelScalarWhereWithAggregatesInput = {
+    AND?: grupoimovelScalarWhereWithAggregatesInput | grupoimovelScalarWhereWithAggregatesInput[]
+    OR?: grupoimovelScalarWhereWithAggregatesInput[]
+    NOT?: grupoimovelScalarWhereWithAggregatesInput | grupoimovelScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"grupoimovel"> | number
+    nome?: StringWithAggregatesFilter<"grupoimovel"> | string
+    criadoEm?: DateTimeWithAggregatesFilter<"grupoimovel"> | Date | string
+  }
+
+  export type inscricaoiptuWhereInput = {
+    AND?: inscricaoiptuWhereInput | inscricaoiptuWhereInput[]
+    OR?: inscricaoiptuWhereInput[]
+    NOT?: inscricaoiptuWhereInput | inscricaoiptuWhereInput[]
+    id?: IntFilter<"inscricaoiptu"> | number
+    idImovel?: IntFilter<"inscricaoiptu"> | number
+    numero?: StringFilter<"inscricaoiptu"> | string
+    imovel?: XOR<ImovelScalarRelationFilter, imovelWhereInput>
+  }
+
+  export type inscricaoiptuOrderByWithRelationInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+    imovel?: imovelOrderByWithRelationInput
+    _relevance?: inscricaoiptuOrderByRelevanceInput
+  }
+
+  export type inscricaoiptuWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    numero?: string
+    AND?: inscricaoiptuWhereInput | inscricaoiptuWhereInput[]
+    OR?: inscricaoiptuWhereInput[]
+    NOT?: inscricaoiptuWhereInput | inscricaoiptuWhereInput[]
+    idImovel?: IntFilter<"inscricaoiptu"> | number
+    imovel?: XOR<ImovelScalarRelationFilter, imovelWhereInput>
+  }, "id" | "numero">
+
+  export type inscricaoiptuOrderByWithAggregationInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+    _count?: inscricaoiptuCountOrderByAggregateInput
+    _avg?: inscricaoiptuAvgOrderByAggregateInput
+    _max?: inscricaoiptuMaxOrderByAggregateInput
+    _min?: inscricaoiptuMinOrderByAggregateInput
+    _sum?: inscricaoiptuSumOrderByAggregateInput
+  }
+
+  export type inscricaoiptuScalarWhereWithAggregatesInput = {
+    AND?: inscricaoiptuScalarWhereWithAggregatesInput | inscricaoiptuScalarWhereWithAggregatesInput[]
+    OR?: inscricaoiptuScalarWhereWithAggregatesInput[]
+    NOT?: inscricaoiptuScalarWhereWithAggregatesInput | inscricaoiptuScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"inscricaoiptu"> | number
+    idImovel?: IntWithAggregatesFilter<"inscricaoiptu"> | number
+    numero?: StringWithAggregatesFilter<"inscricaoiptu"> | string
+  }
+
+  export type inscricaobombeiroWhereInput = {
+    AND?: inscricaobombeiroWhereInput | inscricaobombeiroWhereInput[]
+    OR?: inscricaobombeiroWhereInput[]
+    NOT?: inscricaobombeiroWhereInput | inscricaobombeiroWhereInput[]
+    id?: IntFilter<"inscricaobombeiro"> | number
+    idImovel?: IntFilter<"inscricaobombeiro"> | number
+    numero?: StringFilter<"inscricaobombeiro"> | string
+    imovel?: XOR<ImovelScalarRelationFilter, imovelWhereInput>
+  }
+
+  export type inscricaobombeiroOrderByWithRelationInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+    imovel?: imovelOrderByWithRelationInput
+    _relevance?: inscricaobombeiroOrderByRelevanceInput
+  }
+
+  export type inscricaobombeiroWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: inscricaobombeiroWhereInput | inscricaobombeiroWhereInput[]
+    OR?: inscricaobombeiroWhereInput[]
+    NOT?: inscricaobombeiroWhereInput | inscricaobombeiroWhereInput[]
+    idImovel?: IntFilter<"inscricaobombeiro"> | number
+    numero?: StringFilter<"inscricaobombeiro"> | string
+    imovel?: XOR<ImovelScalarRelationFilter, imovelWhereInput>
+  }, "id">
+
+  export type inscricaobombeiroOrderByWithAggregationInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+    _count?: inscricaobombeiroCountOrderByAggregateInput
+    _avg?: inscricaobombeiroAvgOrderByAggregateInput
+    _max?: inscricaobombeiroMaxOrderByAggregateInput
+    _min?: inscricaobombeiroMinOrderByAggregateInput
+    _sum?: inscricaobombeiroSumOrderByAggregateInput
+  }
+
+  export type inscricaobombeiroScalarWhereWithAggregatesInput = {
+    AND?: inscricaobombeiroScalarWhereWithAggregatesInput | inscricaobombeiroScalarWhereWithAggregatesInput[]
+    OR?: inscricaobombeiroScalarWhereWithAggregatesInput[]
+    NOT?: inscricaobombeiroScalarWhereWithAggregatesInput | inscricaobombeiroScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"inscricaobombeiro"> | number
+    idImovel?: IntWithAggregatesFilter<"inscricaobombeiro"> | number
+    numero?: StringWithAggregatesFilter<"inscricaobombeiro"> | string
   }
 
   export type propriedadeimovelWhereInput = {
@@ -14381,6 +23837,8 @@ export namespace Prisma {
     idLocatario?: BigIntFilter<"contratolocacao"> | bigint | number
     dataInicio?: DateTimeFilter<"contratolocacao"> | Date | string
     dataFim?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    dataFimOriginal?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    statusAnteriorInativacao?: Enumstatus_contrato_enumNullableFilter<"contratolocacao"> | $Enums.status_contrato_enum | null
     dataReajuste?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFilter<"contratolocacao"> | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
@@ -14391,6 +23849,9 @@ export namespace Prisma {
     despesa?: DespesaListRelationFilter
     reajustecontrato?: ReajustecontratoListRelationFilter
     memoriacalculo?: MemoriacalculoListRelationFilter
+    aditivocontrato?: AditivocontratoListRelationFilter
+    locatarioadicional?: LocatarioadicionalListRelationFilter
+    contratoimoveladicional?: ContratoimoveladicionalListRelationFilter
   }
 
   export type contratolocacaoOrderByWithRelationInput = {
@@ -14401,6 +23862,8 @@ export namespace Prisma {
     idLocatario?: SortOrder
     dataInicio?: SortOrder
     dataFim?: SortOrderInput | SortOrder
+    dataFimOriginal?: SortOrderInput | SortOrder
+    statusAnteriorInativacao?: SortOrderInput | SortOrder
     dataReajuste?: SortOrderInput | SortOrder
     periodicidade?: SortOrder
     valorAluguel?: SortOrder
@@ -14411,6 +23874,9 @@ export namespace Prisma {
     despesa?: despesaOrderByRelationAggregateInput
     reajustecontrato?: reajustecontratoOrderByRelationAggregateInput
     memoriacalculo?: memoriacalculoOrderByRelationAggregateInput
+    aditivocontrato?: aditivocontratoOrderByRelationAggregateInput
+    locatarioadicional?: locatarioadicionalOrderByRelationAggregateInput
+    contratoimoveladicional?: contratoimoveladicionalOrderByRelationAggregateInput
     _relevance?: contratolocacaoOrderByRelevanceInput
   }
 
@@ -14425,6 +23891,8 @@ export namespace Prisma {
     idLocatario?: BigIntFilter<"contratolocacao"> | bigint | number
     dataInicio?: DateTimeFilter<"contratolocacao"> | Date | string
     dataFim?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    dataFimOriginal?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    statusAnteriorInativacao?: Enumstatus_contrato_enumNullableFilter<"contratolocacao"> | $Enums.status_contrato_enum | null
     dataReajuste?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFilter<"contratolocacao"> | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
@@ -14435,6 +23903,9 @@ export namespace Prisma {
     despesa?: DespesaListRelationFilter
     reajustecontrato?: ReajustecontratoListRelationFilter
     memoriacalculo?: MemoriacalculoListRelationFilter
+    aditivocontrato?: AditivocontratoListRelationFilter
+    locatarioadicional?: LocatarioadicionalListRelationFilter
+    contratoimoveladicional?: ContratoimoveladicionalListRelationFilter
   }, "id">
 
   export type contratolocacaoOrderByWithAggregationInput = {
@@ -14445,6 +23916,8 @@ export namespace Prisma {
     idLocatario?: SortOrder
     dataInicio?: SortOrder
     dataFim?: SortOrderInput | SortOrder
+    dataFimOriginal?: SortOrderInput | SortOrder
+    statusAnteriorInativacao?: SortOrderInput | SortOrder
     dataReajuste?: SortOrderInput | SortOrder
     periodicidade?: SortOrder
     valorAluguel?: SortOrder
@@ -14469,12 +23942,195 @@ export namespace Prisma {
     idLocatario?: BigIntWithAggregatesFilter<"contratolocacao"> | bigint | number
     dataInicio?: DateTimeWithAggregatesFilter<"contratolocacao"> | Date | string
     dataFim?: DateTimeNullableWithAggregatesFilter<"contratolocacao"> | Date | string | null
+    dataFimOriginal?: DateTimeNullableWithAggregatesFilter<"contratolocacao"> | Date | string | null
+    statusAnteriorInativacao?: Enumstatus_contrato_enumNullableWithAggregatesFilter<"contratolocacao"> | $Enums.status_contrato_enum | null
     dataReajuste?: DateTimeNullableWithAggregatesFilter<"contratolocacao"> | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumWithAggregatesFilter<"contratolocacao"> | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalWithAggregatesFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumWithAggregatesFilter<"contratolocacao"> | $Enums.status_contrato_enum
     contratoDigitalizado?: BytesNullableWithAggregatesFilter<"contratolocacao"> | Bytes | null
     comissao?: DecimalWithAggregatesFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type contratoimoveladicionalWhereInput = {
+    AND?: contratoimoveladicionalWhereInput | contratoimoveladicionalWhereInput[]
+    OR?: contratoimoveladicionalWhereInput[]
+    NOT?: contratoimoveladicionalWhereInput | contratoimoveladicionalWhereInput[]
+    id?: IntFilter<"contratoimoveladicional"> | number
+    idContrato?: BigIntFilter<"contratoimoveladicional"> | bigint | number
+    idImovel?: IntFilter<"contratoimoveladicional"> | number
+    criadoEm?: DateTimeFilter<"contratoimoveladicional"> | Date | string
+    contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
+    imovel?: XOR<ImovelScalarRelationFilter, imovelWhereInput>
+  }
+
+  export type contratoimoveladicionalOrderByWithRelationInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idImovel?: SortOrder
+    criadoEm?: SortOrder
+    contratolocacao?: contratolocacaoOrderByWithRelationInput
+    imovel?: imovelOrderByWithRelationInput
+  }
+
+  export type contratoimoveladicionalWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    idContrato_idImovel?: contratoimoveladicionalIdContratoIdImovelCompoundUniqueInput
+    AND?: contratoimoveladicionalWhereInput | contratoimoveladicionalWhereInput[]
+    OR?: contratoimoveladicionalWhereInput[]
+    NOT?: contratoimoveladicionalWhereInput | contratoimoveladicionalWhereInput[]
+    idContrato?: BigIntFilter<"contratoimoveladicional"> | bigint | number
+    idImovel?: IntFilter<"contratoimoveladicional"> | number
+    criadoEm?: DateTimeFilter<"contratoimoveladicional"> | Date | string
+    contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
+    imovel?: XOR<ImovelScalarRelationFilter, imovelWhereInput>
+  }, "id" | "idContrato_idImovel">
+
+  export type contratoimoveladicionalOrderByWithAggregationInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idImovel?: SortOrder
+    criadoEm?: SortOrder
+    _count?: contratoimoveladicionalCountOrderByAggregateInput
+    _avg?: contratoimoveladicionalAvgOrderByAggregateInput
+    _max?: contratoimoveladicionalMaxOrderByAggregateInput
+    _min?: contratoimoveladicionalMinOrderByAggregateInput
+    _sum?: contratoimoveladicionalSumOrderByAggregateInput
+  }
+
+  export type contratoimoveladicionalScalarWhereWithAggregatesInput = {
+    AND?: contratoimoveladicionalScalarWhereWithAggregatesInput | contratoimoveladicionalScalarWhereWithAggregatesInput[]
+    OR?: contratoimoveladicionalScalarWhereWithAggregatesInput[]
+    NOT?: contratoimoveladicionalScalarWhereWithAggregatesInput | contratoimoveladicionalScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"contratoimoveladicional"> | number
+    idContrato?: BigIntWithAggregatesFilter<"contratoimoveladicional"> | bigint | number
+    idImovel?: IntWithAggregatesFilter<"contratoimoveladicional"> | number
+    criadoEm?: DateTimeWithAggregatesFilter<"contratoimoveladicional"> | Date | string
+  }
+
+  export type locatarioadicionalWhereInput = {
+    AND?: locatarioadicionalWhereInput | locatarioadicionalWhereInput[]
+    OR?: locatarioadicionalWhereInput[]
+    NOT?: locatarioadicionalWhereInput | locatarioadicionalWhereInput[]
+    id?: BigIntFilter<"locatarioadicional"> | bigint | number
+    idContrato?: BigIntFilter<"locatarioadicional"> | bigint | number
+    idLocatario?: BigIntFilter<"locatarioadicional"> | bigint | number
+    criadoEm?: DateTimeFilter<"locatarioadicional"> | Date | string
+    contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
+  }
+
+  export type locatarioadicionalOrderByWithRelationInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idLocatario?: SortOrder
+    criadoEm?: SortOrder
+    contratolocacao?: contratolocacaoOrderByWithRelationInput
+  }
+
+  export type locatarioadicionalWhereUniqueInput = Prisma.AtLeast<{
+    id?: bigint | number
+    idContrato_idLocatario?: locatarioadicionalIdContratoIdLocatarioCompoundUniqueInput
+    AND?: locatarioadicionalWhereInput | locatarioadicionalWhereInput[]
+    OR?: locatarioadicionalWhereInput[]
+    NOT?: locatarioadicionalWhereInput | locatarioadicionalWhereInput[]
+    idContrato?: BigIntFilter<"locatarioadicional"> | bigint | number
+    idLocatario?: BigIntFilter<"locatarioadicional"> | bigint | number
+    criadoEm?: DateTimeFilter<"locatarioadicional"> | Date | string
+    contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
+  }, "id" | "idContrato_idLocatario">
+
+  export type locatarioadicionalOrderByWithAggregationInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idLocatario?: SortOrder
+    criadoEm?: SortOrder
+    _count?: locatarioadicionalCountOrderByAggregateInput
+    _avg?: locatarioadicionalAvgOrderByAggregateInput
+    _max?: locatarioadicionalMaxOrderByAggregateInput
+    _min?: locatarioadicionalMinOrderByAggregateInput
+    _sum?: locatarioadicionalSumOrderByAggregateInput
+  }
+
+  export type locatarioadicionalScalarWhereWithAggregatesInput = {
+    AND?: locatarioadicionalScalarWhereWithAggregatesInput | locatarioadicionalScalarWhereWithAggregatesInput[]
+    OR?: locatarioadicionalScalarWhereWithAggregatesInput[]
+    NOT?: locatarioadicionalScalarWhereWithAggregatesInput | locatarioadicionalScalarWhereWithAggregatesInput[]
+    id?: BigIntWithAggregatesFilter<"locatarioadicional"> | bigint | number
+    idContrato?: BigIntWithAggregatesFilter<"locatarioadicional"> | bigint | number
+    idLocatario?: BigIntWithAggregatesFilter<"locatarioadicional"> | bigint | number
+    criadoEm?: DateTimeWithAggregatesFilter<"locatarioadicional"> | Date | string
+  }
+
+  export type aditivocontratoWhereInput = {
+    AND?: aditivocontratoWhereInput | aditivocontratoWhereInput[]
+    OR?: aditivocontratoWhereInput[]
+    NOT?: aditivocontratoWhereInput | aditivocontratoWhereInput[]
+    id?: BigIntFilter<"aditivocontrato"> | bigint | number
+    idContrato?: BigIntFilter<"aditivocontrato"> | bigint | number
+    dataInicio?: DateTimeFilter<"aditivocontrato"> | Date | string
+    dataFim?: DateTimeFilter<"aditivocontrato"> | Date | string
+    prorrogacao?: BoolFilter<"aditivocontrato"> | boolean
+    status?: Enumstatus_aditivo_enumFilter<"aditivocontrato"> | $Enums.status_aditivo_enum
+    arquivo?: BytesFilter<"aditivocontrato"> | Bytes
+    criadoEm?: DateTimeFilter<"aditivocontrato"> | Date | string
+    contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
+  }
+
+  export type aditivocontratoOrderByWithRelationInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    dataInicio?: SortOrder
+    dataFim?: SortOrder
+    prorrogacao?: SortOrder
+    status?: SortOrder
+    arquivo?: SortOrder
+    criadoEm?: SortOrder
+    contratolocacao?: contratolocacaoOrderByWithRelationInput
+  }
+
+  export type aditivocontratoWhereUniqueInput = Prisma.AtLeast<{
+    id?: bigint | number
+    AND?: aditivocontratoWhereInput | aditivocontratoWhereInput[]
+    OR?: aditivocontratoWhereInput[]
+    NOT?: aditivocontratoWhereInput | aditivocontratoWhereInput[]
+    idContrato?: BigIntFilter<"aditivocontrato"> | bigint | number
+    dataInicio?: DateTimeFilter<"aditivocontrato"> | Date | string
+    dataFim?: DateTimeFilter<"aditivocontrato"> | Date | string
+    prorrogacao?: BoolFilter<"aditivocontrato"> | boolean
+    status?: Enumstatus_aditivo_enumFilter<"aditivocontrato"> | $Enums.status_aditivo_enum
+    arquivo?: BytesFilter<"aditivocontrato"> | Bytes
+    criadoEm?: DateTimeFilter<"aditivocontrato"> | Date | string
+    contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
+  }, "id">
+
+  export type aditivocontratoOrderByWithAggregationInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    dataInicio?: SortOrder
+    dataFim?: SortOrder
+    prorrogacao?: SortOrder
+    status?: SortOrder
+    arquivo?: SortOrder
+    criadoEm?: SortOrder
+    _count?: aditivocontratoCountOrderByAggregateInput
+    _avg?: aditivocontratoAvgOrderByAggregateInput
+    _max?: aditivocontratoMaxOrderByAggregateInput
+    _min?: aditivocontratoMinOrderByAggregateInput
+    _sum?: aditivocontratoSumOrderByAggregateInput
+  }
+
+  export type aditivocontratoScalarWhereWithAggregatesInput = {
+    AND?: aditivocontratoScalarWhereWithAggregatesInput | aditivocontratoScalarWhereWithAggregatesInput[]
+    OR?: aditivocontratoScalarWhereWithAggregatesInput[]
+    NOT?: aditivocontratoScalarWhereWithAggregatesInput | aditivocontratoScalarWhereWithAggregatesInput[]
+    id?: BigIntWithAggregatesFilter<"aditivocontrato"> | bigint | number
+    idContrato?: BigIntWithAggregatesFilter<"aditivocontrato"> | bigint | number
+    dataInicio?: DateTimeWithAggregatesFilter<"aditivocontrato"> | Date | string
+    dataFim?: DateTimeWithAggregatesFilter<"aditivocontrato"> | Date | string
+    prorrogacao?: BoolWithAggregatesFilter<"aditivocontrato"> | boolean
+    status?: Enumstatus_aditivo_enumWithAggregatesFilter<"aditivocontrato"> | $Enums.status_aditivo_enum
+    arquivo?: BytesWithAggregatesFilter<"aditivocontrato"> | Bytes
+    criadoEm?: DateTimeWithAggregatesFilter<"aditivocontrato"> | Date | string
   }
 
   export type reajustecontratoWhereInput = {
@@ -14564,6 +24220,7 @@ export namespace Prisma {
     idImovel?: IntFilter<"memoriacalculo"> | number
     competencia?: DateTimeFilter<"memoriacalculo"> | Date | string
     valorAluguelBase?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: StringNullableFilter<"memoriacalculo"> | string | null
     idContaBancaria?: IntNullableFilter<"memoriacalculo"> | number | null
     contaDescricao?: StringNullableFilter<"memoriacalculo"> | string | null
     contaBanco?: StringNullableFilter<"memoriacalculo"> | string | null
@@ -14577,6 +24234,8 @@ export namespace Prisma {
     reajustePercentual?: DecimalNullableFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: DecimalNullableFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFilter<"memoriacalculo"> | boolean
+    valorIrrfRetido?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFilter<"memoriacalculo"> | number
     criadoEm?: DateTimeFilter<"memoriacalculo"> | Date | string
     contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
@@ -14590,6 +24249,7 @@ export namespace Prisma {
     idImovel?: SortOrder
     competencia?: SortOrder
     valorAluguelBase?: SortOrder
+    descricaoAluguel?: SortOrderInput | SortOrder
     idContaBancaria?: SortOrderInput | SortOrder
     contaDescricao?: SortOrderInput | SortOrder
     contaBanco?: SortOrderInput | SortOrder
@@ -14603,6 +24263,8 @@ export namespace Prisma {
     reajustePercentual?: SortOrderInput | SortOrder
     reajusteValorAnterior?: SortOrderInput | SortOrder
     totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
     geradoPorUsuarioId?: SortOrder
     criadoEm?: SortOrder
     contratolocacao?: contratolocacaoOrderByWithRelationInput
@@ -14621,6 +24283,7 @@ export namespace Prisma {
     idImovel?: IntFilter<"memoriacalculo"> | number
     competencia?: DateTimeFilter<"memoriacalculo"> | Date | string
     valorAluguelBase?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: StringNullableFilter<"memoriacalculo"> | string | null
     idContaBancaria?: IntNullableFilter<"memoriacalculo"> | number | null
     contaDescricao?: StringNullableFilter<"memoriacalculo"> | string | null
     contaBanco?: StringNullableFilter<"memoriacalculo"> | string | null
@@ -14634,6 +24297,8 @@ export namespace Prisma {
     reajustePercentual?: DecimalNullableFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: DecimalNullableFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFilter<"memoriacalculo"> | boolean
+    valorIrrfRetido?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFilter<"memoriacalculo"> | number
     criadoEm?: DateTimeFilter<"memoriacalculo"> | Date | string
     contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
@@ -14647,6 +24312,7 @@ export namespace Prisma {
     idImovel?: SortOrder
     competencia?: SortOrder
     valorAluguelBase?: SortOrder
+    descricaoAluguel?: SortOrderInput | SortOrder
     idContaBancaria?: SortOrderInput | SortOrder
     contaDescricao?: SortOrderInput | SortOrder
     contaBanco?: SortOrderInput | SortOrder
@@ -14660,6 +24326,8 @@ export namespace Prisma {
     reajustePercentual?: SortOrderInput | SortOrder
     reajusteValorAnterior?: SortOrderInput | SortOrder
     totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
     geradoPorUsuarioId?: SortOrder
     criadoEm?: SortOrder
     _count?: memoriacalculoCountOrderByAggregateInput
@@ -14678,6 +24346,7 @@ export namespace Prisma {
     idImovel?: IntWithAggregatesFilter<"memoriacalculo"> | number
     competencia?: DateTimeWithAggregatesFilter<"memoriacalculo"> | Date | string
     valorAluguelBase?: DecimalWithAggregatesFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: StringNullableWithAggregatesFilter<"memoriacalculo"> | string | null
     idContaBancaria?: IntNullableWithAggregatesFilter<"memoriacalculo"> | number | null
     contaDescricao?: StringNullableWithAggregatesFilter<"memoriacalculo"> | string | null
     contaBanco?: StringNullableWithAggregatesFilter<"memoriacalculo"> | string | null
@@ -14691,6 +24360,8 @@ export namespace Prisma {
     reajustePercentual?: DecimalNullableWithAggregatesFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: DecimalNullableWithAggregatesFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalWithAggregatesFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolWithAggregatesFilter<"memoriacalculo"> | boolean
+    valorIrrfRetido?: DecimalWithAggregatesFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntWithAggregatesFilter<"memoriacalculo"> | number
     criadoEm?: DateTimeWithAggregatesFilter<"memoriacalculo"> | Date | string
   }
@@ -14793,6 +24464,223 @@ export namespace Prisma {
     detalhesExtras?: JsonNullableWithAggregatesFilter<"memoriacalculoitem">
   }
 
+  export type memoriagrupoWhereInput = {
+    AND?: memoriagrupoWhereInput | memoriagrupoWhereInput[]
+    OR?: memoriagrupoWhereInput[]
+    NOT?: memoriagrupoWhereInput | memoriagrupoWhereInput[]
+    id?: IntFilter<"memoriagrupo"> | number
+    idGrupo?: IntFilter<"memoriagrupo"> | number
+    nomeGrupo?: StringFilter<"memoriagrupo"> | string
+    competencia?: DateTimeFilter<"memoriagrupo"> | Date | string
+    totalAPagar?: DecimalFilter<"memoriagrupo"> | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFilter<"memoriagrupo"> | boolean
+    valorIrrfRetido?: DecimalFilter<"memoriagrupo"> | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonFilter<"memoriagrupo">
+    contaDescricao?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaBanco?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaAgencia?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaNumero?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaTipoChavePix?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaChavePix?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaTitular?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaDocumentoTitular?: StringNullableFilter<"memoriagrupo"> | string | null
+    geradoPorUsuarioId?: IntFilter<"memoriagrupo"> | number
+    criadoEm?: DateTimeFilter<"memoriagrupo"> | Date | string
+    itens?: MemoriagrupoitemListRelationFilter
+  }
+
+  export type memoriagrupoOrderByWithRelationInput = {
+    id?: SortOrder
+    idGrupo?: SortOrder
+    nomeGrupo?: SortOrder
+    competencia?: SortOrder
+    totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
+    detalhamento?: SortOrder
+    contaDescricao?: SortOrderInput | SortOrder
+    contaBanco?: SortOrderInput | SortOrder
+    contaAgencia?: SortOrderInput | SortOrder
+    contaNumero?: SortOrderInput | SortOrder
+    contaTipoChavePix?: SortOrderInput | SortOrder
+    contaChavePix?: SortOrderInput | SortOrder
+    contaTitular?: SortOrderInput | SortOrder
+    contaDocumentoTitular?: SortOrderInput | SortOrder
+    geradoPorUsuarioId?: SortOrder
+    criadoEm?: SortOrder
+    itens?: memoriagrupoitemOrderByRelationAggregateInput
+    _relevance?: memoriagrupoOrderByRelevanceInput
+  }
+
+  export type memoriagrupoWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    idGrupo_competencia?: memoriagrupoIdGrupoCompetenciaCompoundUniqueInput
+    AND?: memoriagrupoWhereInput | memoriagrupoWhereInput[]
+    OR?: memoriagrupoWhereInput[]
+    NOT?: memoriagrupoWhereInput | memoriagrupoWhereInput[]
+    idGrupo?: IntFilter<"memoriagrupo"> | number
+    nomeGrupo?: StringFilter<"memoriagrupo"> | string
+    competencia?: DateTimeFilter<"memoriagrupo"> | Date | string
+    totalAPagar?: DecimalFilter<"memoriagrupo"> | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFilter<"memoriagrupo"> | boolean
+    valorIrrfRetido?: DecimalFilter<"memoriagrupo"> | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonFilter<"memoriagrupo">
+    contaDescricao?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaBanco?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaAgencia?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaNumero?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaTipoChavePix?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaChavePix?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaTitular?: StringNullableFilter<"memoriagrupo"> | string | null
+    contaDocumentoTitular?: StringNullableFilter<"memoriagrupo"> | string | null
+    geradoPorUsuarioId?: IntFilter<"memoriagrupo"> | number
+    criadoEm?: DateTimeFilter<"memoriagrupo"> | Date | string
+    itens?: MemoriagrupoitemListRelationFilter
+  }, "id" | "idGrupo_competencia">
+
+  export type memoriagrupoOrderByWithAggregationInput = {
+    id?: SortOrder
+    idGrupo?: SortOrder
+    nomeGrupo?: SortOrder
+    competencia?: SortOrder
+    totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
+    detalhamento?: SortOrder
+    contaDescricao?: SortOrderInput | SortOrder
+    contaBanco?: SortOrderInput | SortOrder
+    contaAgencia?: SortOrderInput | SortOrder
+    contaNumero?: SortOrderInput | SortOrder
+    contaTipoChavePix?: SortOrderInput | SortOrder
+    contaChavePix?: SortOrderInput | SortOrder
+    contaTitular?: SortOrderInput | SortOrder
+    contaDocumentoTitular?: SortOrderInput | SortOrder
+    geradoPorUsuarioId?: SortOrder
+    criadoEm?: SortOrder
+    _count?: memoriagrupoCountOrderByAggregateInput
+    _avg?: memoriagrupoAvgOrderByAggregateInput
+    _max?: memoriagrupoMaxOrderByAggregateInput
+    _min?: memoriagrupoMinOrderByAggregateInput
+    _sum?: memoriagrupoSumOrderByAggregateInput
+  }
+
+  export type memoriagrupoScalarWhereWithAggregatesInput = {
+    AND?: memoriagrupoScalarWhereWithAggregatesInput | memoriagrupoScalarWhereWithAggregatesInput[]
+    OR?: memoriagrupoScalarWhereWithAggregatesInput[]
+    NOT?: memoriagrupoScalarWhereWithAggregatesInput | memoriagrupoScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"memoriagrupo"> | number
+    idGrupo?: IntWithAggregatesFilter<"memoriagrupo"> | number
+    nomeGrupo?: StringWithAggregatesFilter<"memoriagrupo"> | string
+    competencia?: DateTimeWithAggregatesFilter<"memoriagrupo"> | Date | string
+    totalAPagar?: DecimalWithAggregatesFilter<"memoriagrupo"> | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolWithAggregatesFilter<"memoriagrupo"> | boolean
+    valorIrrfRetido?: DecimalWithAggregatesFilter<"memoriagrupo"> | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonWithAggregatesFilter<"memoriagrupo">
+    contaDescricao?: StringNullableWithAggregatesFilter<"memoriagrupo"> | string | null
+    contaBanco?: StringNullableWithAggregatesFilter<"memoriagrupo"> | string | null
+    contaAgencia?: StringNullableWithAggregatesFilter<"memoriagrupo"> | string | null
+    contaNumero?: StringNullableWithAggregatesFilter<"memoriagrupo"> | string | null
+    contaTipoChavePix?: StringNullableWithAggregatesFilter<"memoriagrupo"> | string | null
+    contaChavePix?: StringNullableWithAggregatesFilter<"memoriagrupo"> | string | null
+    contaTitular?: StringNullableWithAggregatesFilter<"memoriagrupo"> | string | null
+    contaDocumentoTitular?: StringNullableWithAggregatesFilter<"memoriagrupo"> | string | null
+    geradoPorUsuarioId?: IntWithAggregatesFilter<"memoriagrupo"> | number
+    criadoEm?: DateTimeWithAggregatesFilter<"memoriagrupo"> | Date | string
+  }
+
+  export type memoriagrupoitemWhereInput = {
+    AND?: memoriagrupoitemWhereInput | memoriagrupoitemWhereInput[]
+    OR?: memoriagrupoitemWhereInput[]
+    NOT?: memoriagrupoitemWhereInput | memoriagrupoitemWhereInput[]
+    id?: IntFilter<"memoriagrupoitem"> | number
+    idMemoriaGrupo?: IntFilter<"memoriagrupoitem"> | number
+    idLocador?: BigIntFilter<"memoriagrupoitem"> | bigint | number
+    nomeLocador?: StringFilter<"memoriagrupoitem"> | string
+    documentoLocador?: StringNullableFilter<"memoriagrupoitem"> | string | null
+    valorAluguel?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorIrrf?: DecimalNullableFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: JsonNullableFilter<"memoriagrupoitem">
+    memoriagrupo?: XOR<MemoriagrupoScalarRelationFilter, memoriagrupoWhereInput>
+  }
+
+  export type memoriagrupoitemOrderByWithRelationInput = {
+    id?: SortOrder
+    idMemoriaGrupo?: SortOrder
+    idLocador?: SortOrder
+    nomeLocador?: SortOrder
+    documentoLocador?: SortOrderInput | SortOrder
+    valorAluguel?: SortOrder
+    valorReembolsos?: SortOrder
+    valorDescontos?: SortOrder
+    baseCalculoIrrf?: SortOrder
+    valorIrrf?: SortOrderInput | SortOrder
+    valorAPagar?: SortOrder
+    detalhesExtras?: SortOrderInput | SortOrder
+    memoriagrupo?: memoriagrupoOrderByWithRelationInput
+    _relevance?: memoriagrupoitemOrderByRelevanceInput
+  }
+
+  export type memoriagrupoitemWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: memoriagrupoitemWhereInput | memoriagrupoitemWhereInput[]
+    OR?: memoriagrupoitemWhereInput[]
+    NOT?: memoriagrupoitemWhereInput | memoriagrupoitemWhereInput[]
+    idMemoriaGrupo?: IntFilter<"memoriagrupoitem"> | number
+    idLocador?: BigIntFilter<"memoriagrupoitem"> | bigint | number
+    nomeLocador?: StringFilter<"memoriagrupoitem"> | string
+    documentoLocador?: StringNullableFilter<"memoriagrupoitem"> | string | null
+    valorAluguel?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorIrrf?: DecimalNullableFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: JsonNullableFilter<"memoriagrupoitem">
+    memoriagrupo?: XOR<MemoriagrupoScalarRelationFilter, memoriagrupoWhereInput>
+  }, "id">
+
+  export type memoriagrupoitemOrderByWithAggregationInput = {
+    id?: SortOrder
+    idMemoriaGrupo?: SortOrder
+    idLocador?: SortOrder
+    nomeLocador?: SortOrder
+    documentoLocador?: SortOrderInput | SortOrder
+    valorAluguel?: SortOrder
+    valorReembolsos?: SortOrder
+    valorDescontos?: SortOrder
+    baseCalculoIrrf?: SortOrder
+    valorIrrf?: SortOrderInput | SortOrder
+    valorAPagar?: SortOrder
+    detalhesExtras?: SortOrderInput | SortOrder
+    _count?: memoriagrupoitemCountOrderByAggregateInput
+    _avg?: memoriagrupoitemAvgOrderByAggregateInput
+    _max?: memoriagrupoitemMaxOrderByAggregateInput
+    _min?: memoriagrupoitemMinOrderByAggregateInput
+    _sum?: memoriagrupoitemSumOrderByAggregateInput
+  }
+
+  export type memoriagrupoitemScalarWhereWithAggregatesInput = {
+    AND?: memoriagrupoitemScalarWhereWithAggregatesInput | memoriagrupoitemScalarWhereWithAggregatesInput[]
+    OR?: memoriagrupoitemScalarWhereWithAggregatesInput[]
+    NOT?: memoriagrupoitemScalarWhereWithAggregatesInput | memoriagrupoitemScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"memoriagrupoitem"> | number
+    idMemoriaGrupo?: IntWithAggregatesFilter<"memoriagrupoitem"> | number
+    idLocador?: BigIntWithAggregatesFilter<"memoriagrupoitem"> | bigint | number
+    nomeLocador?: StringWithAggregatesFilter<"memoriagrupoitem"> | string
+    documentoLocador?: StringNullableWithAggregatesFilter<"memoriagrupoitem"> | string | null
+    valorAluguel?: DecimalWithAggregatesFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalWithAggregatesFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalWithAggregatesFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalWithAggregatesFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorIrrf?: DecimalNullableWithAggregatesFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalWithAggregatesFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: JsonNullableWithAggregatesFilter<"memoriagrupoitem">
+  }
+
   export type despesaWhereInput = {
     AND?: despesaWhereInput | despesaWhereInput[]
     OR?: despesaWhereInput[]
@@ -14810,6 +24698,9 @@ export namespace Prisma {
     grupoParcelamento?: StringNullableFilter<"despesa"> | string | null
     numeroParcela?: IntNullableFilter<"despesa"> | number | null
     totalParcelas?: IntNullableFilter<"despesa"> | number | null
+    idImovel?: IntNullableFilter<"despesa"> | number | null
+    grupoReplicacao?: StringNullableFilter<"despesa"> | string | null
+    idLocadorDestino?: BigIntNullableFilter<"despesa"> | bigint | number | null
     contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
   }
 
@@ -14827,6 +24718,9 @@ export namespace Prisma {
     grupoParcelamento?: SortOrderInput | SortOrder
     numeroParcela?: SortOrderInput | SortOrder
     totalParcelas?: SortOrderInput | SortOrder
+    idImovel?: SortOrderInput | SortOrder
+    grupoReplicacao?: SortOrderInput | SortOrder
+    idLocadorDestino?: SortOrderInput | SortOrder
     contratolocacao?: contratolocacaoOrderByWithRelationInput
     _relevance?: despesaOrderByRelevanceInput
   }
@@ -14848,6 +24742,9 @@ export namespace Prisma {
     grupoParcelamento?: StringNullableFilter<"despesa"> | string | null
     numeroParcela?: IntNullableFilter<"despesa"> | number | null
     totalParcelas?: IntNullableFilter<"despesa"> | number | null
+    idImovel?: IntNullableFilter<"despesa"> | number | null
+    grupoReplicacao?: StringNullableFilter<"despesa"> | string | null
+    idLocadorDestino?: BigIntNullableFilter<"despesa"> | bigint | number | null
     contratolocacao?: XOR<ContratolocacaoScalarRelationFilter, contratolocacaoWhereInput>
   }, "id">
 
@@ -14865,6 +24762,9 @@ export namespace Prisma {
     grupoParcelamento?: SortOrderInput | SortOrder
     numeroParcela?: SortOrderInput | SortOrder
     totalParcelas?: SortOrderInput | SortOrder
+    idImovel?: SortOrderInput | SortOrder
+    grupoReplicacao?: SortOrderInput | SortOrder
+    idLocadorDestino?: SortOrderInput | SortOrder
     _count?: despesaCountOrderByAggregateInput
     _avg?: despesaAvgOrderByAggregateInput
     _max?: despesaMaxOrderByAggregateInput
@@ -14889,6 +24789,9 @@ export namespace Prisma {
     grupoParcelamento?: StringNullableWithAggregatesFilter<"despesa"> | string | null
     numeroParcela?: IntNullableWithAggregatesFilter<"despesa"> | number | null
     totalParcelas?: IntNullableWithAggregatesFilter<"despesa"> | number | null
+    idImovel?: IntNullableWithAggregatesFilter<"despesa"> | number | null
+    grupoReplicacao?: StringNullableWithAggregatesFilter<"despesa"> | string | null
+    idLocadorDestino?: BigIntNullableWithAggregatesFilter<"despesa"> | bigint | number | null
   }
 
   export type tabelairrfWhereInput = {
@@ -15116,6 +25019,7 @@ export namespace Prisma {
   export type enderecoCreateInput = {
     rua: string
     numero?: string | null
+    complemento?: string | null
     bairro: string
     cidade: string
     estado: string
@@ -15127,6 +25031,7 @@ export namespace Prisma {
     id?: number
     rua: string
     numero?: string | null
+    complemento?: string | null
     bairro: string
     cidade: string
     estado: string
@@ -15137,6 +25042,7 @@ export namespace Prisma {
   export type enderecoUpdateInput = {
     rua?: StringFieldUpdateOperationsInput | string
     numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
     bairro?: StringFieldUpdateOperationsInput | string
     cidade?: StringFieldUpdateOperationsInput | string
     estado?: StringFieldUpdateOperationsInput | string
@@ -15148,6 +25054,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     rua?: StringFieldUpdateOperationsInput | string
     numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
     bairro?: StringFieldUpdateOperationsInput | string
     cidade?: StringFieldUpdateOperationsInput | string
     estado?: StringFieldUpdateOperationsInput | string
@@ -15159,6 +25066,7 @@ export namespace Prisma {
     id?: number
     rua: string
     numero?: string | null
+    complemento?: string | null
     bairro: string
     cidade: string
     estado: string
@@ -15168,6 +25076,7 @@ export namespace Prisma {
   export type enderecoUpdateManyMutationInput = {
     rua?: StringFieldUpdateOperationsInput | string
     numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
     bairro?: StringFieldUpdateOperationsInput | string
     cidade?: StringFieldUpdateOperationsInput | string
     estado?: StringFieldUpdateOperationsInput | string
@@ -15178,6 +25087,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     rua?: StringFieldUpdateOperationsInput | string
     numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
     bairro?: StringFieldUpdateOperationsInput | string
     cidade?: StringFieldUpdateOperationsInput | string
     estado?: StringFieldUpdateOperationsInput | string
@@ -15185,68 +25095,75 @@ export namespace Prisma {
   }
 
   export type imovelCreateInput = {
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
     endereco: enderecoCreateNestedOneWithoutImovelInput
+    grupo?: grupoimovelCreateNestedOneWithoutImovelInput
     contratolocacao?: contratolocacaoCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutImovelInput
     propriedadeimovel?: propriedadeimovelCreateNestedManyWithoutImovelInput
     memoriacalculo?: memoriacalculoCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroCreateNestedManyWithoutImovelInput
   }
 
   export type imovelUncheckedCreateInput = {
     id?: number
     idEndereco: number
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
+    idGrupo?: number | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
     contratolocacao?: contratolocacaoUncheckedCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput
     propriedadeimovel?: propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput
     memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput
   }
 
   export type imovelUpdateInput = {
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
     endereco?: enderecoUpdateOneRequiredWithoutImovelNestedInput
+    grupo?: grupoimovelUpdateOneWithoutImovelNestedInput
     contratolocacao?: contratolocacaoUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutImovelNestedInput
     propriedadeimovel?: propriedadeimovelUpdateManyWithoutImovelNestedInput
     memoriacalculo?: memoriacalculoUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUpdateManyWithoutImovelNestedInput
   }
 
   export type imovelUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     idEndereco?: IntFieldUpdateOperationsInput | number
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
     contratolocacao?: contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput
     propriedadeimovel?: propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput
     memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput
   }
 
   export type imovelCreateManyInput = {
     id?: number
     idEndereco: number
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
+    idGrupo?: number | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
@@ -15255,8 +25172,6 @@ export namespace Prisma {
   }
 
   export type imovelUpdateManyMutationInput = {
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
@@ -15267,13 +25182,131 @@ export namespace Prisma {
   export type imovelUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     idEndereco?: IntFieldUpdateOperationsInput | number
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+  }
+
+  export type grupoimovelCreateInput = {
+    nome: string
+    criadoEm?: Date | string
+    imovel?: imovelCreateNestedManyWithoutGrupoInput
+  }
+
+  export type grupoimovelUncheckedCreateInput = {
+    id?: number
+    nome: string
+    criadoEm?: Date | string
+    imovel?: imovelUncheckedCreateNestedManyWithoutGrupoInput
+  }
+
+  export type grupoimovelUpdateInput = {
+    nome?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    imovel?: imovelUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type grupoimovelUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nome?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    imovel?: imovelUncheckedUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type grupoimovelCreateManyInput = {
+    id?: number
+    nome: string
+    criadoEm?: Date | string
+  }
+
+  export type grupoimovelUpdateManyMutationInput = {
+    nome?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type grupoimovelUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nome?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type inscricaoiptuCreateInput = {
+    numero: string
+    imovel: imovelCreateNestedOneWithoutInscricaoiptuInput
+  }
+
+  export type inscricaoiptuUncheckedCreateInput = {
+    id?: number
+    idImovel: number
+    numero: string
+  }
+
+  export type inscricaoiptuUpdateInput = {
+    numero?: StringFieldUpdateOperationsInput | string
+    imovel?: imovelUpdateOneRequiredWithoutInscricaoiptuNestedInput
+  }
+
+  export type inscricaoiptuUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idImovel?: IntFieldUpdateOperationsInput | number
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaoiptuCreateManyInput = {
+    id?: number
+    idImovel: number
+    numero: string
+  }
+
+  export type inscricaoiptuUpdateManyMutationInput = {
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaoiptuUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idImovel?: IntFieldUpdateOperationsInput | number
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaobombeiroCreateInput = {
+    numero: string
+    imovel: imovelCreateNestedOneWithoutInscricaobombeiroInput
+  }
+
+  export type inscricaobombeiroUncheckedCreateInput = {
+    id?: number
+    idImovel: number
+    numero: string
+  }
+
+  export type inscricaobombeiroUpdateInput = {
+    numero?: StringFieldUpdateOperationsInput | string
+    imovel?: imovelUpdateOneRequiredWithoutInscricaobombeiroNestedInput
+  }
+
+  export type inscricaobombeiroUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idImovel?: IntFieldUpdateOperationsInput | number
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaobombeiroCreateManyInput = {
+    id?: number
+    idImovel: number
+    numero: string
+  }
+
+  export type inscricaobombeiroUpdateManyMutationInput = {
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaobombeiroUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idImovel?: IntFieldUpdateOperationsInput | number
+    numero?: StringFieldUpdateOperationsInput | string
   }
 
   export type propriedadeimovelCreateInput = {
@@ -15328,6 +25361,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -15338,6 +25373,9 @@ export namespace Prisma {
     despesa?: despesaCreateNestedManyWithoutContratolocacaoInput
     reajustecontrato?: reajustecontratoCreateNestedManyWithoutContratolocacaoInput
     memoriacalculo?: memoriacalculoCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoUncheckedCreateInput = {
@@ -15348,6 +25386,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -15357,6 +25397,9 @@ export namespace Prisma {
     despesa?: despesaUncheckedCreateNestedManyWithoutContratolocacaoInput
     reajustecontrato?: reajustecontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
     memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoUpdateInput = {
@@ -15366,6 +25409,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -15376,6 +25421,9 @@ export namespace Prisma {
     despesa?: despesaUpdateManyWithoutContratolocacaoNestedInput
     reajustecontrato?: reajustecontratoUpdateManyWithoutContratolocacaoNestedInput
     memoriacalculo?: memoriacalculoUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type contratolocacaoUncheckedUpdateInput = {
@@ -15386,6 +25434,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -15395,6 +25445,9 @@ export namespace Prisma {
     despesa?: despesaUncheckedUpdateManyWithoutContratolocacaoNestedInput
     reajustecontrato?: reajustecontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
     memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type contratolocacaoCreateManyInput = {
@@ -15405,6 +25458,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -15420,6 +25475,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -15436,12 +25493,182 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
     comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type contratoimoveladicionalCreateInput = {
+    criadoEm?: Date | string
+    contratolocacao: contratolocacaoCreateNestedOneWithoutContratoimoveladicionalInput
+    imovel: imovelCreateNestedOneWithoutContratoimoveladicionalInput
+  }
+
+  export type contratoimoveladicionalUncheckedCreateInput = {
+    id?: number
+    idContrato: bigint | number
+    idImovel: number
+    criadoEm?: Date | string
+  }
+
+  export type contratoimoveladicionalUpdateInput = {
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    contratolocacao?: contratolocacaoUpdateOneRequiredWithoutContratoimoveladicionalNestedInput
+    imovel?: imovelUpdateOneRequiredWithoutContratoimoveladicionalNestedInput
+  }
+
+  export type contratoimoveladicionalUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
+    idImovel?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type contratoimoveladicionalCreateManyInput = {
+    id?: number
+    idContrato: bigint | number
+    idImovel: number
+    criadoEm?: Date | string
+  }
+
+  export type contratoimoveladicionalUpdateManyMutationInput = {
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type contratoimoveladicionalUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
+    idImovel?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type locatarioadicionalCreateInput = {
+    id?: bigint | number
+    idLocatario: bigint | number
+    criadoEm?: Date | string
+    contratolocacao: contratolocacaoCreateNestedOneWithoutLocatarioadicionalInput
+  }
+
+  export type locatarioadicionalUncheckedCreateInput = {
+    id?: bigint | number
+    idContrato: bigint | number
+    idLocatario: bigint | number
+    criadoEm?: Date | string
+  }
+
+  export type locatarioadicionalUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    contratolocacao?: contratolocacaoUpdateOneRequiredWithoutLocatarioadicionalNestedInput
+  }
+
+  export type locatarioadicionalUncheckedUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type locatarioadicionalCreateManyInput = {
+    id?: bigint | number
+    idContrato: bigint | number
+    idLocatario: bigint | number
+    criadoEm?: Date | string
+  }
+
+  export type locatarioadicionalUpdateManyMutationInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type locatarioadicionalUncheckedUpdateManyInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type aditivocontratoCreateInput = {
+    id?: bigint | number
+    dataInicio: Date | string
+    dataFim: Date | string
+    prorrogacao?: boolean
+    status?: $Enums.status_aditivo_enum
+    arquivo: Bytes
+    criadoEm?: Date | string
+    contratolocacao: contratolocacaoCreateNestedOneWithoutAditivocontratoInput
+  }
+
+  export type aditivocontratoUncheckedCreateInput = {
+    id?: bigint | number
+    idContrato: bigint | number
+    dataInicio: Date | string
+    dataFim: Date | string
+    prorrogacao?: boolean
+    status?: $Enums.status_aditivo_enum
+    arquivo: Bytes
+    criadoEm?: Date | string
+  }
+
+  export type aditivocontratoUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: DateTimeFieldUpdateOperationsInput | Date | string
+    prorrogacao?: BoolFieldUpdateOperationsInput | boolean
+    status?: Enumstatus_aditivo_enumFieldUpdateOperationsInput | $Enums.status_aditivo_enum
+    arquivo?: BytesFieldUpdateOperationsInput | Bytes
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    contratolocacao?: contratolocacaoUpdateOneRequiredWithoutAditivocontratoNestedInput
+  }
+
+  export type aditivocontratoUncheckedUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: DateTimeFieldUpdateOperationsInput | Date | string
+    prorrogacao?: BoolFieldUpdateOperationsInput | boolean
+    status?: Enumstatus_aditivo_enumFieldUpdateOperationsInput | $Enums.status_aditivo_enum
+    arquivo?: BytesFieldUpdateOperationsInput | Bytes
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type aditivocontratoCreateManyInput = {
+    id?: bigint | number
+    idContrato: bigint | number
+    dataInicio: Date | string
+    dataFim: Date | string
+    prorrogacao?: boolean
+    status?: $Enums.status_aditivo_enum
+    arquivo: Bytes
+    criadoEm?: Date | string
+  }
+
+  export type aditivocontratoUpdateManyMutationInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: DateTimeFieldUpdateOperationsInput | Date | string
+    prorrogacao?: BoolFieldUpdateOperationsInput | boolean
+    status?: Enumstatus_aditivo_enumFieldUpdateOperationsInput | $Enums.status_aditivo_enum
+    arquivo?: BytesFieldUpdateOperationsInput | Bytes
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type aditivocontratoUncheckedUpdateManyInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: DateTimeFieldUpdateOperationsInput | Date | string
+    prorrogacao?: BoolFieldUpdateOperationsInput | boolean
+    status?: Enumstatus_aditivo_enumFieldUpdateOperationsInput | $Enums.status_aditivo_enum
+    arquivo?: BytesFieldUpdateOperationsInput | Bytes
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type reajustecontratoCreateInput = {
@@ -15530,6 +25757,7 @@ export namespace Prisma {
   export type memoriacalculoCreateInput = {
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -15543,6 +25771,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
     contratolocacao: contratolocacaoCreateNestedOneWithoutMemoriacalculoInput
@@ -15556,6 +25786,7 @@ export namespace Prisma {
     idImovel: number
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -15569,6 +25800,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
     itens?: memoriacalculoitemUncheckedCreateNestedManyWithoutMemoriacalculoInput
@@ -15577,6 +25810,7 @@ export namespace Prisma {
   export type memoriacalculoUpdateInput = {
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15590,6 +25824,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     contratolocacao?: contratolocacaoUpdateOneRequiredWithoutMemoriacalculoNestedInput
@@ -15603,6 +25839,7 @@ export namespace Prisma {
     idImovel?: IntFieldUpdateOperationsInput | number
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15616,6 +25853,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     itens?: memoriacalculoitemUncheckedUpdateManyWithoutMemoriacalculoNestedInput
@@ -15627,6 +25866,7 @@ export namespace Prisma {
     idImovel: number
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -15640,6 +25880,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
   }
@@ -15647,6 +25889,7 @@ export namespace Prisma {
   export type memoriacalculoUpdateManyMutationInput = {
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15660,6 +25903,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -15670,6 +25915,7 @@ export namespace Prisma {
     idImovel?: IntFieldUpdateOperationsInput | number
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15683,6 +25929,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -15795,6 +26043,255 @@ export namespace Prisma {
     detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
   }
 
+  export type memoriagrupoCreateInput = {
+    idGrupo: number
+    nomeGrupo: string
+    competencia: Date | string
+    totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
+    detalhamento: JsonNullValueInput | InputJsonValue
+    contaDescricao?: string | null
+    contaBanco?: string | null
+    contaAgencia?: string | null
+    contaNumero?: string | null
+    contaTipoChavePix?: string | null
+    contaChavePix?: string | null
+    contaTitular?: string | null
+    contaDocumentoTitular?: string | null
+    geradoPorUsuarioId: number
+    criadoEm?: Date | string
+    itens?: memoriagrupoitemCreateNestedManyWithoutMemoriagrupoInput
+  }
+
+  export type memoriagrupoUncheckedCreateInput = {
+    id?: number
+    idGrupo: number
+    nomeGrupo: string
+    competencia: Date | string
+    totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
+    detalhamento: JsonNullValueInput | InputJsonValue
+    contaDescricao?: string | null
+    contaBanco?: string | null
+    contaAgencia?: string | null
+    contaNumero?: string | null
+    contaTipoChavePix?: string | null
+    contaChavePix?: string | null
+    contaTitular?: string | null
+    contaDocumentoTitular?: string | null
+    geradoPorUsuarioId: number
+    criadoEm?: Date | string
+    itens?: memoriagrupoitemUncheckedCreateNestedManyWithoutMemoriagrupoInput
+  }
+
+  export type memoriagrupoUpdateInput = {
+    idGrupo?: IntFieldUpdateOperationsInput | number
+    nomeGrupo?: StringFieldUpdateOperationsInput | string
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonNullValueInput | InputJsonValue
+    contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
+    contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
+    contaAgencia?: NullableStringFieldUpdateOperationsInput | string | null
+    contaNumero?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTipoChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    contaDocumentoTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    itens?: memoriagrupoitemUpdateManyWithoutMemoriagrupoNestedInput
+  }
+
+  export type memoriagrupoUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idGrupo?: IntFieldUpdateOperationsInput | number
+    nomeGrupo?: StringFieldUpdateOperationsInput | string
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonNullValueInput | InputJsonValue
+    contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
+    contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
+    contaAgencia?: NullableStringFieldUpdateOperationsInput | string | null
+    contaNumero?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTipoChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    contaDocumentoTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    itens?: memoriagrupoitemUncheckedUpdateManyWithoutMemoriagrupoNestedInput
+  }
+
+  export type memoriagrupoCreateManyInput = {
+    id?: number
+    idGrupo: number
+    nomeGrupo: string
+    competencia: Date | string
+    totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
+    detalhamento: JsonNullValueInput | InputJsonValue
+    contaDescricao?: string | null
+    contaBanco?: string | null
+    contaAgencia?: string | null
+    contaNumero?: string | null
+    contaTipoChavePix?: string | null
+    contaChavePix?: string | null
+    contaTitular?: string | null
+    contaDocumentoTitular?: string | null
+    geradoPorUsuarioId: number
+    criadoEm?: Date | string
+  }
+
+  export type memoriagrupoUpdateManyMutationInput = {
+    idGrupo?: IntFieldUpdateOperationsInput | number
+    nomeGrupo?: StringFieldUpdateOperationsInput | string
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonNullValueInput | InputJsonValue
+    contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
+    contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
+    contaAgencia?: NullableStringFieldUpdateOperationsInput | string | null
+    contaNumero?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTipoChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    contaDocumentoTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type memoriagrupoUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idGrupo?: IntFieldUpdateOperationsInput | number
+    nomeGrupo?: StringFieldUpdateOperationsInput | string
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonNullValueInput | InputJsonValue
+    contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
+    contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
+    contaAgencia?: NullableStringFieldUpdateOperationsInput | string | null
+    contaNumero?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTipoChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    contaDocumentoTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type memoriagrupoitemCreateInput = {
+    idLocador: bigint | number
+    nomeLocador: string
+    documentoLocador?: string | null
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    valorReembolsos?: Decimal | DecimalJsLike | number | string
+    valorDescontos?: Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
+    valorAPagar: Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+    memoriagrupo: memoriagrupoCreateNestedOneWithoutItensInput
+  }
+
+  export type memoriagrupoitemUncheckedCreateInput = {
+    id?: number
+    idMemoriaGrupo: number
+    idLocador: bigint | number
+    nomeLocador: string
+    documentoLocador?: string | null
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    valorReembolsos?: Decimal | DecimalJsLike | number | string
+    valorDescontos?: Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
+    valorAPagar: Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemUpdateInput = {
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    nomeLocador?: StringFieldUpdateOperationsInput | string
+    documentoLocador?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+    memoriagrupo?: memoriagrupoUpdateOneRequiredWithoutItensNestedInput
+  }
+
+  export type memoriagrupoitemUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idMemoriaGrupo?: IntFieldUpdateOperationsInput | number
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    nomeLocador?: StringFieldUpdateOperationsInput | string
+    documentoLocador?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemCreateManyInput = {
+    id?: number
+    idMemoriaGrupo: number
+    idLocador: bigint | number
+    nomeLocador: string
+    documentoLocador?: string | null
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    valorReembolsos?: Decimal | DecimalJsLike | number | string
+    valorDescontos?: Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
+    valorAPagar: Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemUpdateManyMutationInput = {
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    nomeLocador?: StringFieldUpdateOperationsInput | string
+    documentoLocador?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idMemoriaGrupo?: IntFieldUpdateOperationsInput | number
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    nomeLocador?: StringFieldUpdateOperationsInput | string
+    documentoLocador?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
   export type despesaCreateInput = {
     id?: bigint | number
     descricao: string
@@ -15808,6 +26305,9 @@ export namespace Prisma {
     grupoParcelamento?: string | null
     numeroParcela?: number | null
     totalParcelas?: number | null
+    idImovel?: number | null
+    grupoReplicacao?: string | null
+    idLocadorDestino?: bigint | number | null
     contratolocacao: contratolocacaoCreateNestedOneWithoutDespesaInput
   }
 
@@ -15825,6 +26325,9 @@ export namespace Prisma {
     grupoParcelamento?: string | null
     numeroParcela?: number | null
     totalParcelas?: number | null
+    idImovel?: number | null
+    grupoReplicacao?: string | null
+    idLocadorDestino?: bigint | number | null
   }
 
   export type despesaUpdateInput = {
@@ -15840,6 +26343,9 @@ export namespace Prisma {
     grupoParcelamento?: NullableStringFieldUpdateOperationsInput | string | null
     numeroParcela?: NullableIntFieldUpdateOperationsInput | number | null
     totalParcelas?: NullableIntFieldUpdateOperationsInput | number | null
+    idImovel?: NullableIntFieldUpdateOperationsInput | number | null
+    grupoReplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocadorDestino?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     contratolocacao?: contratolocacaoUpdateOneRequiredWithoutDespesaNestedInput
   }
 
@@ -15857,6 +26363,9 @@ export namespace Prisma {
     grupoParcelamento?: NullableStringFieldUpdateOperationsInput | string | null
     numeroParcela?: NullableIntFieldUpdateOperationsInput | number | null
     totalParcelas?: NullableIntFieldUpdateOperationsInput | number | null
+    idImovel?: NullableIntFieldUpdateOperationsInput | number | null
+    grupoReplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocadorDestino?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type despesaCreateManyInput = {
@@ -15873,6 +26382,9 @@ export namespace Prisma {
     grupoParcelamento?: string | null
     numeroParcela?: number | null
     totalParcelas?: number | null
+    idImovel?: number | null
+    grupoReplicacao?: string | null
+    idLocadorDestino?: bigint | number | null
   }
 
   export type despesaUpdateManyMutationInput = {
@@ -15888,6 +26400,9 @@ export namespace Prisma {
     grupoParcelamento?: NullableStringFieldUpdateOperationsInput | string | null
     numeroParcela?: NullableIntFieldUpdateOperationsInput | number | null
     totalParcelas?: NullableIntFieldUpdateOperationsInput | number | null
+    idImovel?: NullableIntFieldUpdateOperationsInput | number | null
+    grupoReplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocadorDestino?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type despesaUncheckedUpdateManyInput = {
@@ -15904,6 +26419,9 @@ export namespace Prisma {
     grupoParcelamento?: NullableStringFieldUpdateOperationsInput | string | null
     numeroParcela?: NullableIntFieldUpdateOperationsInput | number | null
     totalParcelas?: NullableIntFieldUpdateOperationsInput | number | null
+    idImovel?: NullableIntFieldUpdateOperationsInput | number | null
+    grupoReplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocadorDestino?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type tabelairrfCreateInput = {
@@ -16204,6 +26722,7 @@ export namespace Prisma {
     id?: SortOrder
     rua?: SortOrder
     numero?: SortOrder
+    complemento?: SortOrder
     bairro?: SortOrder
     cidade?: SortOrder
     estado?: SortOrder
@@ -16218,6 +26737,7 @@ export namespace Prisma {
     id?: SortOrder
     rua?: SortOrder
     numero?: SortOrder
+    complemento?: SortOrder
     bairro?: SortOrder
     cidade?: SortOrder
     estado?: SortOrder
@@ -16228,6 +26748,7 @@ export namespace Prisma {
     id?: SortOrder
     rua?: SortOrder
     numero?: SortOrder
+    complemento?: SortOrder
     bairro?: SortOrder
     cidade?: SortOrder
     estado?: SortOrder
@@ -16290,6 +26811,17 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -16327,10 +26859,21 @@ export namespace Prisma {
     isNot?: enderecoWhereInput
   }
 
+  export type GrupoimovelNullableScalarRelationFilter = {
+    is?: grupoimovelWhereInput | null
+    isNot?: grupoimovelWhereInput | null
+  }
+
   export type ContratolocacaoListRelationFilter = {
     every?: contratolocacaoWhereInput
     some?: contratolocacaoWhereInput
     none?: contratolocacaoWhereInput
+  }
+
+  export type ContratoimoveladicionalListRelationFilter = {
+    every?: contratoimoveladicionalWhereInput
+    some?: contratoimoveladicionalWhereInput
+    none?: contratoimoveladicionalWhereInput
   }
 
   export type PropriedadeimovelListRelationFilter = {
@@ -16345,7 +26888,23 @@ export namespace Prisma {
     none?: memoriacalculoWhereInput
   }
 
+  export type InscricaoiptuListRelationFilter = {
+    every?: inscricaoiptuWhereInput
+    some?: inscricaoiptuWhereInput
+    none?: inscricaoiptuWhereInput
+  }
+
+  export type InscricaobombeiroListRelationFilter = {
+    every?: inscricaobombeiroWhereInput
+    some?: inscricaobombeiroWhereInput
+    none?: inscricaobombeiroWhereInput
+  }
+
   export type contratolocacaoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type contratoimoveladicionalOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -16354,6 +26913,14 @@ export namespace Prisma {
   }
 
   export type memoriacalculoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type inscricaoiptuOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type inscricaobombeiroOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -16366,8 +26933,7 @@ export namespace Prisma {
   export type imovelCountOrderByAggregateInput = {
     id?: SortOrder
     idEndereco?: SortOrder
-    inscricaoIPTU?: SortOrder
-    inscricaoBombeiro?: SortOrder
+    idGrupo?: SortOrder
     metragem?: SortOrder
     dataCadastro?: SortOrder
     classificacao?: SortOrder
@@ -16378,13 +26944,13 @@ export namespace Prisma {
   export type imovelAvgOrderByAggregateInput = {
     id?: SortOrder
     idEndereco?: SortOrder
+    idGrupo?: SortOrder
   }
 
   export type imovelMaxOrderByAggregateInput = {
     id?: SortOrder
     idEndereco?: SortOrder
-    inscricaoIPTU?: SortOrder
-    inscricaoBombeiro?: SortOrder
+    idGrupo?: SortOrder
     metragem?: SortOrder
     dataCadastro?: SortOrder
     classificacao?: SortOrder
@@ -16395,8 +26961,7 @@ export namespace Prisma {
   export type imovelMinOrderByAggregateInput = {
     id?: SortOrder
     idEndereco?: SortOrder
-    inscricaoIPTU?: SortOrder
-    inscricaoBombeiro?: SortOrder
+    idGrupo?: SortOrder
     metragem?: SortOrder
     dataCadastro?: SortOrder
     classificacao?: SortOrder
@@ -16407,6 +26972,23 @@ export namespace Prisma {
   export type imovelSumOrderByAggregateInput = {
     id?: SortOrder
     idEndereco?: SortOrder
+    idGrupo?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -16453,6 +27035,111 @@ export namespace Prisma {
     _max?: NestedEnumstatus_imovel_enumFilter<$PrismaModel>
   }
 
+  export type grupoimovelOrderByRelevanceInput = {
+    fields: grupoimovelOrderByRelevanceFieldEnum | grupoimovelOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type grupoimovelCountOrderByAggregateInput = {
+    id?: SortOrder
+    nome?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type grupoimovelAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type grupoimovelMaxOrderByAggregateInput = {
+    id?: SortOrder
+    nome?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type grupoimovelMinOrderByAggregateInput = {
+    id?: SortOrder
+    nome?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type grupoimovelSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type ImovelScalarRelationFilter = {
+    is?: imovelWhereInput
+    isNot?: imovelWhereInput
+  }
+
+  export type inscricaoiptuOrderByRelevanceInput = {
+    fields: inscricaoiptuOrderByRelevanceFieldEnum | inscricaoiptuOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type inscricaoiptuCountOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+  }
+
+  export type inscricaoiptuAvgOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+  }
+
+  export type inscricaoiptuMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+  }
+
+  export type inscricaoiptuMinOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+  }
+
+  export type inscricaoiptuSumOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+  }
+
+  export type inscricaobombeiroOrderByRelevanceInput = {
+    fields: inscricaobombeiroOrderByRelevanceFieldEnum | inscricaobombeiroOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type inscricaobombeiroCountOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+  }
+
+  export type inscricaobombeiroAvgOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+  }
+
+  export type inscricaobombeiroMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+  }
+
+  export type inscricaobombeiroMinOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+    numero?: SortOrder
+  }
+
+  export type inscricaobombeiroSumOrderByAggregateInput = {
+    id?: SortOrder
+    idImovel?: SortOrder
+  }
+
   export type BigIntFilter<$PrismaModel = never> = {
     equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     in?: bigint[] | number[]
@@ -16473,11 +27160,6 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-  }
-
-  export type ImovelScalarRelationFilter = {
-    is?: imovelWhereInput
-    isNot?: imovelWhereInput
   }
 
   export type propriedadeimovelCountOrderByAggregateInput = {
@@ -16558,6 +27240,13 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type Enumstatus_contrato_enumNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.status_contrato_enum | Enumstatus_contrato_enumFieldRefInput<$PrismaModel> | null
+    in?: $Enums.status_contrato_enum[] | null
+    notIn?: $Enums.status_contrato_enum[] | null
+    not?: NestedEnumstatus_contrato_enumNullableFilter<$PrismaModel> | $Enums.status_contrato_enum | null
+  }
+
   export type Enumperiodicidade_reajuste_enumFilter<$PrismaModel = never> = {
     equals?: $Enums.periodicidade_reajuste_enum | Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel>
     in?: $Enums.periodicidade_reajuste_enum[]
@@ -16591,11 +27280,31 @@ export namespace Prisma {
     none?: reajustecontratoWhereInput
   }
 
+  export type AditivocontratoListRelationFilter = {
+    every?: aditivocontratoWhereInput
+    some?: aditivocontratoWhereInput
+    none?: aditivocontratoWhereInput
+  }
+
+  export type LocatarioadicionalListRelationFilter = {
+    every?: locatarioadicionalWhereInput
+    some?: locatarioadicionalWhereInput
+    none?: locatarioadicionalWhereInput
+  }
+
   export type despesaOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type reajustecontratoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type aditivocontratoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type locatarioadicionalOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -16613,6 +27322,8 @@ export namespace Prisma {
     idLocatario?: SortOrder
     dataInicio?: SortOrder
     dataFim?: SortOrder
+    dataFimOriginal?: SortOrder
+    statusAnteriorInativacao?: SortOrder
     dataReajuste?: SortOrder
     periodicidade?: SortOrder
     valorAluguel?: SortOrder
@@ -16638,6 +27349,8 @@ export namespace Prisma {
     idLocatario?: SortOrder
     dataInicio?: SortOrder
     dataFim?: SortOrder
+    dataFimOriginal?: SortOrder
+    statusAnteriorInativacao?: SortOrder
     dataReajuste?: SortOrder
     periodicidade?: SortOrder
     valorAluguel?: SortOrder
@@ -16654,6 +27367,8 @@ export namespace Prisma {
     idLocatario?: SortOrder
     dataInicio?: SortOrder
     dataFim?: SortOrder
+    dataFimOriginal?: SortOrder
+    statusAnteriorInativacao?: SortOrder
     dataReajuste?: SortOrder
     periodicidade?: SortOrder
     valorAluguel?: SortOrder
@@ -16683,6 +27398,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type Enumstatus_contrato_enumNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.status_contrato_enum | Enumstatus_contrato_enumFieldRefInput<$PrismaModel> | null
+    in?: $Enums.status_contrato_enum[] | null
+    notIn?: $Enums.status_contrato_enum[] | null
+    not?: NestedEnumstatus_contrato_enumNullableWithAggregatesFilter<$PrismaModel> | $Enums.status_contrato_enum | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumstatus_contrato_enumNullableFilter<$PrismaModel>
+    _max?: NestedEnumstatus_contrato_enumNullableFilter<$PrismaModel>
   }
 
   export type Enumperiodicidade_reajuste_enumWithAggregatesFilter<$PrismaModel = never> = {
@@ -16715,16 +27440,182 @@ export namespace Prisma {
     _max?: NestedBytesNullableFilter<$PrismaModel>
   }
 
+  export type ContratolocacaoScalarRelationFilter = {
+    is?: contratolocacaoWhereInput
+    isNot?: contratolocacaoWhereInput
+  }
+
+  export type contratoimoveladicionalIdContratoIdImovelCompoundUniqueInput = {
+    idContrato: bigint | number
+    idImovel: number
+  }
+
+  export type contratoimoveladicionalCountOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idImovel?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type contratoimoveladicionalAvgOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idImovel?: SortOrder
+  }
+
+  export type contratoimoveladicionalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idImovel?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type contratoimoveladicionalMinOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idImovel?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type contratoimoveladicionalSumOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idImovel?: SortOrder
+  }
+
+  export type locatarioadicionalIdContratoIdLocatarioCompoundUniqueInput = {
+    idContrato: bigint | number
+    idLocatario: bigint | number
+  }
+
+  export type locatarioadicionalCountOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idLocatario?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type locatarioadicionalAvgOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idLocatario?: SortOrder
+  }
+
+  export type locatarioadicionalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idLocatario?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type locatarioadicionalMinOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idLocatario?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type locatarioadicionalSumOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    idLocatario?: SortOrder
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type Enumstatus_aditivo_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.status_aditivo_enum | Enumstatus_aditivo_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.status_aditivo_enum[]
+    notIn?: $Enums.status_aditivo_enum[]
+    not?: NestedEnumstatus_aditivo_enumFilter<$PrismaModel> | $Enums.status_aditivo_enum
+  }
+
+  export type BytesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[]
+    notIn?: Bytes[]
+    not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type aditivocontratoCountOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    dataInicio?: SortOrder
+    dataFim?: SortOrder
+    prorrogacao?: SortOrder
+    status?: SortOrder
+    arquivo?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type aditivocontratoAvgOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+  }
+
+  export type aditivocontratoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    dataInicio?: SortOrder
+    dataFim?: SortOrder
+    prorrogacao?: SortOrder
+    status?: SortOrder
+    arquivo?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type aditivocontratoMinOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+    dataInicio?: SortOrder
+    dataFim?: SortOrder
+    prorrogacao?: SortOrder
+    status?: SortOrder
+    arquivo?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type aditivocontratoSumOrderByAggregateInput = {
+    id?: SortOrder
+    idContrato?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type Enumstatus_aditivo_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.status_aditivo_enum | Enumstatus_aditivo_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.status_aditivo_enum[]
+    notIn?: $Enums.status_aditivo_enum[]
+    not?: NestedEnumstatus_aditivo_enumWithAggregatesFilter<$PrismaModel> | $Enums.status_aditivo_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumstatus_aditivo_enumFilter<$PrismaModel>
+    _max?: NestedEnumstatus_aditivo_enumFilter<$PrismaModel>
+  }
+
+  export type BytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[]
+    notIn?: Bytes[]
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Bytes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
+  }
+
   export type Enumindice_reajuste_enumFilter<$PrismaModel = never> = {
     equals?: $Enums.indice_reajuste_enum | Enumindice_reajuste_enumFieldRefInput<$PrismaModel>
     in?: $Enums.indice_reajuste_enum[]
     notIn?: $Enums.indice_reajuste_enum[]
     not?: NestedEnumindice_reajuste_enumFilter<$PrismaModel> | $Enums.indice_reajuste_enum
-  }
-
-  export type ContratolocacaoScalarRelationFilter = {
-    is?: contratolocacaoWhereInput
-    isNot?: contratolocacaoWhereInput
   }
 
   export type reajustecontratoOrderByRelevanceInput = {
@@ -16795,17 +27686,6 @@ export namespace Prisma {
     _max?: NestedEnumindice_reajuste_enumFilter<$PrismaModel>
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type Enumindice_reajuste_enumNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.indice_reajuste_enum | Enumindice_reajuste_enumFieldRefInput<$PrismaModel> | null
     in?: $Enums.indice_reajuste_enum[] | null
@@ -16851,6 +27731,7 @@ export namespace Prisma {
     idImovel?: SortOrder
     competencia?: SortOrder
     valorAluguelBase?: SortOrder
+    descricaoAluguel?: SortOrder
     idContaBancaria?: SortOrder
     contaDescricao?: SortOrder
     contaBanco?: SortOrder
@@ -16864,6 +27745,8 @@ export namespace Prisma {
     reajustePercentual?: SortOrder
     reajusteValorAnterior?: SortOrder
     totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
     geradoPorUsuarioId?: SortOrder
     criadoEm?: SortOrder
   }
@@ -16877,6 +27760,7 @@ export namespace Prisma {
     reajustePercentual?: SortOrder
     reajusteValorAnterior?: SortOrder
     totalAPagar?: SortOrder
+    valorIrrfRetido?: SortOrder
     geradoPorUsuarioId?: SortOrder
   }
 
@@ -16886,6 +27770,7 @@ export namespace Prisma {
     idImovel?: SortOrder
     competencia?: SortOrder
     valorAluguelBase?: SortOrder
+    descricaoAluguel?: SortOrder
     idContaBancaria?: SortOrder
     contaDescricao?: SortOrder
     contaBanco?: SortOrder
@@ -16899,6 +27784,8 @@ export namespace Prisma {
     reajustePercentual?: SortOrder
     reajusteValorAnterior?: SortOrder
     totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
     geradoPorUsuarioId?: SortOrder
     criadoEm?: SortOrder
   }
@@ -16909,6 +27796,7 @@ export namespace Prisma {
     idImovel?: SortOrder
     competencia?: SortOrder
     valorAluguelBase?: SortOrder
+    descricaoAluguel?: SortOrder
     idContaBancaria?: SortOrder
     contaDescricao?: SortOrder
     contaBanco?: SortOrder
@@ -16922,6 +27810,8 @@ export namespace Prisma {
     reajustePercentual?: SortOrder
     reajusteValorAnterior?: SortOrder
     totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
     geradoPorUsuarioId?: SortOrder
     criadoEm?: SortOrder
   }
@@ -16935,23 +27825,8 @@ export namespace Prisma {
     reajustePercentual?: SortOrder
     reajusteValorAnterior?: SortOrder
     totalAPagar?: SortOrder
+    valorIrrfRetido?: SortOrder
     geradoPorUsuarioId?: SortOrder
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type Enumindice_reajuste_enumNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -17111,6 +27986,231 @@ export namespace Prisma {
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type MemoriagrupoitemListRelationFilter = {
+    every?: memoriagrupoitemWhereInput
+    some?: memoriagrupoitemWhereInput
+    none?: memoriagrupoitemWhereInput
+  }
+
+  export type memoriagrupoitemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type memoriagrupoOrderByRelevanceInput = {
+    fields: memoriagrupoOrderByRelevanceFieldEnum | memoriagrupoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type memoriagrupoIdGrupoCompetenciaCompoundUniqueInput = {
+    idGrupo: number
+    competencia: Date | string
+  }
+
+  export type memoriagrupoCountOrderByAggregateInput = {
+    id?: SortOrder
+    idGrupo?: SortOrder
+    nomeGrupo?: SortOrder
+    competencia?: SortOrder
+    totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
+    detalhamento?: SortOrder
+    contaDescricao?: SortOrder
+    contaBanco?: SortOrder
+    contaAgencia?: SortOrder
+    contaNumero?: SortOrder
+    contaTipoChavePix?: SortOrder
+    contaChavePix?: SortOrder
+    contaTitular?: SortOrder
+    contaDocumentoTitular?: SortOrder
+    geradoPorUsuarioId?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type memoriagrupoAvgOrderByAggregateInput = {
+    id?: SortOrder
+    idGrupo?: SortOrder
+    totalAPagar?: SortOrder
+    valorIrrfRetido?: SortOrder
+    geradoPorUsuarioId?: SortOrder
+  }
+
+  export type memoriagrupoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idGrupo?: SortOrder
+    nomeGrupo?: SortOrder
+    competencia?: SortOrder
+    totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
+    contaDescricao?: SortOrder
+    contaBanco?: SortOrder
+    contaAgencia?: SortOrder
+    contaNumero?: SortOrder
+    contaTipoChavePix?: SortOrder
+    contaChavePix?: SortOrder
+    contaTitular?: SortOrder
+    contaDocumentoTitular?: SortOrder
+    geradoPorUsuarioId?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type memoriagrupoMinOrderByAggregateInput = {
+    id?: SortOrder
+    idGrupo?: SortOrder
+    nomeGrupo?: SortOrder
+    competencia?: SortOrder
+    totalAPagar?: SortOrder
+    locatarioPessoaJuridica?: SortOrder
+    valorIrrfRetido?: SortOrder
+    contaDescricao?: SortOrder
+    contaBanco?: SortOrder
+    contaAgencia?: SortOrder
+    contaNumero?: SortOrder
+    contaTipoChavePix?: SortOrder
+    contaChavePix?: SortOrder
+    contaTitular?: SortOrder
+    contaDocumentoTitular?: SortOrder
+    geradoPorUsuarioId?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type memoriagrupoSumOrderByAggregateInput = {
+    id?: SortOrder
+    idGrupo?: SortOrder
+    totalAPagar?: SortOrder
+    valorIrrfRetido?: SortOrder
+    geradoPorUsuarioId?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type MemoriagrupoScalarRelationFilter = {
+    is?: memoriagrupoWhereInput
+    isNot?: memoriagrupoWhereInput
+  }
+
+  export type memoriagrupoitemOrderByRelevanceInput = {
+    fields: memoriagrupoitemOrderByRelevanceFieldEnum | memoriagrupoitemOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type memoriagrupoitemCountOrderByAggregateInput = {
+    id?: SortOrder
+    idMemoriaGrupo?: SortOrder
+    idLocador?: SortOrder
+    nomeLocador?: SortOrder
+    documentoLocador?: SortOrder
+    valorAluguel?: SortOrder
+    valorReembolsos?: SortOrder
+    valorDescontos?: SortOrder
+    baseCalculoIrrf?: SortOrder
+    valorIrrf?: SortOrder
+    valorAPagar?: SortOrder
+    detalhesExtras?: SortOrder
+  }
+
+  export type memoriagrupoitemAvgOrderByAggregateInput = {
+    id?: SortOrder
+    idMemoriaGrupo?: SortOrder
+    idLocador?: SortOrder
+    valorAluguel?: SortOrder
+    valorReembolsos?: SortOrder
+    valorDescontos?: SortOrder
+    baseCalculoIrrf?: SortOrder
+    valorIrrf?: SortOrder
+    valorAPagar?: SortOrder
+  }
+
+  export type memoriagrupoitemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idMemoriaGrupo?: SortOrder
+    idLocador?: SortOrder
+    nomeLocador?: SortOrder
+    documentoLocador?: SortOrder
+    valorAluguel?: SortOrder
+    valorReembolsos?: SortOrder
+    valorDescontos?: SortOrder
+    baseCalculoIrrf?: SortOrder
+    valorIrrf?: SortOrder
+    valorAPagar?: SortOrder
+  }
+
+  export type memoriagrupoitemMinOrderByAggregateInput = {
+    id?: SortOrder
+    idMemoriaGrupo?: SortOrder
+    idLocador?: SortOrder
+    nomeLocador?: SortOrder
+    documentoLocador?: SortOrder
+    valorAluguel?: SortOrder
+    valorReembolsos?: SortOrder
+    valorDescontos?: SortOrder
+    baseCalculoIrrf?: SortOrder
+    valorIrrf?: SortOrder
+    valorAPagar?: SortOrder
+  }
+
+  export type memoriagrupoitemSumOrderByAggregateInput = {
+    id?: SortOrder
+    idMemoriaGrupo?: SortOrder
+    idLocador?: SortOrder
+    valorAluguel?: SortOrder
+    valorReembolsos?: SortOrder
+    valorDescontos?: SortOrder
+    baseCalculoIrrf?: SortOrder
+    valorIrrf?: SortOrder
+    valorAPagar?: SortOrder
+  }
 
   export type Enumtipo_despesa_enumFilter<$PrismaModel = never> = {
     equals?: $Enums.tipo_despesa_enum | Enumtipo_despesa_enumFieldRefInput<$PrismaModel>
@@ -17124,6 +28224,17 @@ export namespace Prisma {
     in?: $Enums.status_despesa_enum[]
     notIn?: $Enums.status_despesa_enum[]
     not?: NestedEnumstatus_despesa_enumFilter<$PrismaModel> | $Enums.status_despesa_enum
+  }
+
+  export type BigIntNullableFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | null
+    notIn?: bigint[] | number[] | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableFilter<$PrismaModel> | bigint | number | null
   }
 
   export type despesaOrderByRelevanceInput = {
@@ -17146,6 +28257,9 @@ export namespace Prisma {
     grupoParcelamento?: SortOrder
     numeroParcela?: SortOrder
     totalParcelas?: SortOrder
+    idImovel?: SortOrder
+    grupoReplicacao?: SortOrder
+    idLocadorDestino?: SortOrder
   }
 
   export type despesaAvgOrderByAggregateInput = {
@@ -17154,6 +28268,8 @@ export namespace Prisma {
     valor?: SortOrder
     numeroParcela?: SortOrder
     totalParcelas?: SortOrder
+    idImovel?: SortOrder
+    idLocadorDestino?: SortOrder
   }
 
   export type despesaMaxOrderByAggregateInput = {
@@ -17170,6 +28286,9 @@ export namespace Prisma {
     grupoParcelamento?: SortOrder
     numeroParcela?: SortOrder
     totalParcelas?: SortOrder
+    idImovel?: SortOrder
+    grupoReplicacao?: SortOrder
+    idLocadorDestino?: SortOrder
   }
 
   export type despesaMinOrderByAggregateInput = {
@@ -17186,6 +28305,9 @@ export namespace Prisma {
     grupoParcelamento?: SortOrder
     numeroParcela?: SortOrder
     totalParcelas?: SortOrder
+    idImovel?: SortOrder
+    grupoReplicacao?: SortOrder
+    idLocadorDestino?: SortOrder
   }
 
   export type despesaSumOrderByAggregateInput = {
@@ -17194,6 +28316,8 @@ export namespace Prisma {
     valor?: SortOrder
     numeroParcela?: SortOrder
     totalParcelas?: SortOrder
+    idImovel?: SortOrder
+    idLocadorDestino?: SortOrder
   }
 
   export type Enumtipo_despesa_enumWithAggregatesFilter<$PrismaModel = never> = {
@@ -17214,6 +28338,22 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumstatus_despesa_enumFilter<$PrismaModel>
     _max?: NestedEnumstatus_despesa_enumFilter<$PrismaModel>
+  }
+
+  export type BigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | null
+    notIn?: bigint[] | number[] | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableWithAggregatesFilter<$PrismaModel> | bigint | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedBigIntNullableFilter<$PrismaModel>
+    _min?: NestedBigIntNullableFilter<$PrismaModel>
+    _max?: NestedBigIntNullableFilter<$PrismaModel>
   }
 
   export type Enumtipo_pessoa_irrf_enumFilter<$PrismaModel = never> = {
@@ -17517,11 +28657,24 @@ export namespace Prisma {
     connect?: enderecoWhereUniqueInput
   }
 
+  export type grupoimovelCreateNestedOneWithoutImovelInput = {
+    create?: XOR<grupoimovelCreateWithoutImovelInput, grupoimovelUncheckedCreateWithoutImovelInput>
+    connectOrCreate?: grupoimovelCreateOrConnectWithoutImovelInput
+    connect?: grupoimovelWhereUniqueInput
+  }
+
   export type contratolocacaoCreateNestedManyWithoutImovelInput = {
     create?: XOR<contratolocacaoCreateWithoutImovelInput, contratolocacaoUncheckedCreateWithoutImovelInput> | contratolocacaoCreateWithoutImovelInput[] | contratolocacaoUncheckedCreateWithoutImovelInput[]
     connectOrCreate?: contratolocacaoCreateOrConnectWithoutImovelInput | contratolocacaoCreateOrConnectWithoutImovelInput[]
     createMany?: contratolocacaoCreateManyImovelInputEnvelope
     connect?: contratolocacaoWhereUniqueInput | contratolocacaoWhereUniqueInput[]
+  }
+
+  export type contratoimoveladicionalCreateNestedManyWithoutImovelInput = {
+    create?: XOR<contratoimoveladicionalCreateWithoutImovelInput, contratoimoveladicionalUncheckedCreateWithoutImovelInput> | contratoimoveladicionalCreateWithoutImovelInput[] | contratoimoveladicionalUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: contratoimoveladicionalCreateOrConnectWithoutImovelInput | contratoimoveladicionalCreateOrConnectWithoutImovelInput[]
+    createMany?: contratoimoveladicionalCreateManyImovelInputEnvelope
+    connect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
   }
 
   export type propriedadeimovelCreateNestedManyWithoutImovelInput = {
@@ -17538,11 +28691,32 @@ export namespace Prisma {
     connect?: memoriacalculoWhereUniqueInput | memoriacalculoWhereUniqueInput[]
   }
 
+  export type inscricaoiptuCreateNestedManyWithoutImovelInput = {
+    create?: XOR<inscricaoiptuCreateWithoutImovelInput, inscricaoiptuUncheckedCreateWithoutImovelInput> | inscricaoiptuCreateWithoutImovelInput[] | inscricaoiptuUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: inscricaoiptuCreateOrConnectWithoutImovelInput | inscricaoiptuCreateOrConnectWithoutImovelInput[]
+    createMany?: inscricaoiptuCreateManyImovelInputEnvelope
+    connect?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+  }
+
+  export type inscricaobombeiroCreateNestedManyWithoutImovelInput = {
+    create?: XOR<inscricaobombeiroCreateWithoutImovelInput, inscricaobombeiroUncheckedCreateWithoutImovelInput> | inscricaobombeiroCreateWithoutImovelInput[] | inscricaobombeiroUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: inscricaobombeiroCreateOrConnectWithoutImovelInput | inscricaobombeiroCreateOrConnectWithoutImovelInput[]
+    createMany?: inscricaobombeiroCreateManyImovelInputEnvelope
+    connect?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+  }
+
   export type contratolocacaoUncheckedCreateNestedManyWithoutImovelInput = {
     create?: XOR<contratolocacaoCreateWithoutImovelInput, contratolocacaoUncheckedCreateWithoutImovelInput> | contratolocacaoCreateWithoutImovelInput[] | contratolocacaoUncheckedCreateWithoutImovelInput[]
     connectOrCreate?: contratolocacaoCreateOrConnectWithoutImovelInput | contratolocacaoCreateOrConnectWithoutImovelInput[]
     createMany?: contratolocacaoCreateManyImovelInputEnvelope
     connect?: contratolocacaoWhereUniqueInput | contratolocacaoWhereUniqueInput[]
+  }
+
+  export type contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput = {
+    create?: XOR<contratoimoveladicionalCreateWithoutImovelInput, contratoimoveladicionalUncheckedCreateWithoutImovelInput> | contratoimoveladicionalCreateWithoutImovelInput[] | contratoimoveladicionalUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: contratoimoveladicionalCreateOrConnectWithoutImovelInput | contratoimoveladicionalCreateOrConnectWithoutImovelInput[]
+    createMany?: contratoimoveladicionalCreateManyImovelInputEnvelope
+    connect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
   }
 
   export type propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput = {
@@ -17557,6 +28731,20 @@ export namespace Prisma {
     connectOrCreate?: memoriacalculoCreateOrConnectWithoutImovelInput | memoriacalculoCreateOrConnectWithoutImovelInput[]
     createMany?: memoriacalculoCreateManyImovelInputEnvelope
     connect?: memoriacalculoWhereUniqueInput | memoriacalculoWhereUniqueInput[]
+  }
+
+  export type inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput = {
+    create?: XOR<inscricaoiptuCreateWithoutImovelInput, inscricaoiptuUncheckedCreateWithoutImovelInput> | inscricaoiptuCreateWithoutImovelInput[] | inscricaoiptuUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: inscricaoiptuCreateOrConnectWithoutImovelInput | inscricaoiptuCreateOrConnectWithoutImovelInput[]
+    createMany?: inscricaoiptuCreateManyImovelInputEnvelope
+    connect?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+  }
+
+  export type inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput = {
+    create?: XOR<inscricaobombeiroCreateWithoutImovelInput, inscricaobombeiroUncheckedCreateWithoutImovelInput> | inscricaobombeiroCreateWithoutImovelInput[] | inscricaobombeiroUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: inscricaobombeiroCreateOrConnectWithoutImovelInput | inscricaobombeiroCreateOrConnectWithoutImovelInput[]
+    createMany?: inscricaobombeiroCreateManyImovelInputEnvelope
+    connect?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -17583,6 +28771,16 @@ export namespace Prisma {
     update?: XOR<XOR<enderecoUpdateToOneWithWhereWithoutImovelInput, enderecoUpdateWithoutImovelInput>, enderecoUncheckedUpdateWithoutImovelInput>
   }
 
+  export type grupoimovelUpdateOneWithoutImovelNestedInput = {
+    create?: XOR<grupoimovelCreateWithoutImovelInput, grupoimovelUncheckedCreateWithoutImovelInput>
+    connectOrCreate?: grupoimovelCreateOrConnectWithoutImovelInput
+    upsert?: grupoimovelUpsertWithoutImovelInput
+    disconnect?: grupoimovelWhereInput | boolean
+    delete?: grupoimovelWhereInput | boolean
+    connect?: grupoimovelWhereUniqueInput
+    update?: XOR<XOR<grupoimovelUpdateToOneWithWhereWithoutImovelInput, grupoimovelUpdateWithoutImovelInput>, grupoimovelUncheckedUpdateWithoutImovelInput>
+  }
+
   export type contratolocacaoUpdateManyWithoutImovelNestedInput = {
     create?: XOR<contratolocacaoCreateWithoutImovelInput, contratolocacaoUncheckedCreateWithoutImovelInput> | contratolocacaoCreateWithoutImovelInput[] | contratolocacaoUncheckedCreateWithoutImovelInput[]
     connectOrCreate?: contratolocacaoCreateOrConnectWithoutImovelInput | contratolocacaoCreateOrConnectWithoutImovelInput[]
@@ -17595,6 +28793,20 @@ export namespace Prisma {
     update?: contratolocacaoUpdateWithWhereUniqueWithoutImovelInput | contratolocacaoUpdateWithWhereUniqueWithoutImovelInput[]
     updateMany?: contratolocacaoUpdateManyWithWhereWithoutImovelInput | contratolocacaoUpdateManyWithWhereWithoutImovelInput[]
     deleteMany?: contratolocacaoScalarWhereInput | contratolocacaoScalarWhereInput[]
+  }
+
+  export type contratoimoveladicionalUpdateManyWithoutImovelNestedInput = {
+    create?: XOR<contratoimoveladicionalCreateWithoutImovelInput, contratoimoveladicionalUncheckedCreateWithoutImovelInput> | contratoimoveladicionalCreateWithoutImovelInput[] | contratoimoveladicionalUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: contratoimoveladicionalCreateOrConnectWithoutImovelInput | contratoimoveladicionalCreateOrConnectWithoutImovelInput[]
+    upsert?: contratoimoveladicionalUpsertWithWhereUniqueWithoutImovelInput | contratoimoveladicionalUpsertWithWhereUniqueWithoutImovelInput[]
+    createMany?: contratoimoveladicionalCreateManyImovelInputEnvelope
+    set?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    disconnect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    delete?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    connect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    update?: contratoimoveladicionalUpdateWithWhereUniqueWithoutImovelInput | contratoimoveladicionalUpdateWithWhereUniqueWithoutImovelInput[]
+    updateMany?: contratoimoveladicionalUpdateManyWithWhereWithoutImovelInput | contratoimoveladicionalUpdateManyWithWhereWithoutImovelInput[]
+    deleteMany?: contratoimoveladicionalScalarWhereInput | contratoimoveladicionalScalarWhereInput[]
   }
 
   export type propriedadeimovelUpdateManyWithoutImovelNestedInput = {
@@ -17625,6 +28837,42 @@ export namespace Prisma {
     deleteMany?: memoriacalculoScalarWhereInput | memoriacalculoScalarWhereInput[]
   }
 
+  export type inscricaoiptuUpdateManyWithoutImovelNestedInput = {
+    create?: XOR<inscricaoiptuCreateWithoutImovelInput, inscricaoiptuUncheckedCreateWithoutImovelInput> | inscricaoiptuCreateWithoutImovelInput[] | inscricaoiptuUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: inscricaoiptuCreateOrConnectWithoutImovelInput | inscricaoiptuCreateOrConnectWithoutImovelInput[]
+    upsert?: inscricaoiptuUpsertWithWhereUniqueWithoutImovelInput | inscricaoiptuUpsertWithWhereUniqueWithoutImovelInput[]
+    createMany?: inscricaoiptuCreateManyImovelInputEnvelope
+    set?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+    disconnect?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+    delete?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+    connect?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+    update?: inscricaoiptuUpdateWithWhereUniqueWithoutImovelInput | inscricaoiptuUpdateWithWhereUniqueWithoutImovelInput[]
+    updateMany?: inscricaoiptuUpdateManyWithWhereWithoutImovelInput | inscricaoiptuUpdateManyWithWhereWithoutImovelInput[]
+    deleteMany?: inscricaoiptuScalarWhereInput | inscricaoiptuScalarWhereInput[]
+  }
+
+  export type inscricaobombeiroUpdateManyWithoutImovelNestedInput = {
+    create?: XOR<inscricaobombeiroCreateWithoutImovelInput, inscricaobombeiroUncheckedCreateWithoutImovelInput> | inscricaobombeiroCreateWithoutImovelInput[] | inscricaobombeiroUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: inscricaobombeiroCreateOrConnectWithoutImovelInput | inscricaobombeiroCreateOrConnectWithoutImovelInput[]
+    upsert?: inscricaobombeiroUpsertWithWhereUniqueWithoutImovelInput | inscricaobombeiroUpsertWithWhereUniqueWithoutImovelInput[]
+    createMany?: inscricaobombeiroCreateManyImovelInputEnvelope
+    set?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+    disconnect?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+    delete?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+    connect?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+    update?: inscricaobombeiroUpdateWithWhereUniqueWithoutImovelInput | inscricaobombeiroUpdateWithWhereUniqueWithoutImovelInput[]
+    updateMany?: inscricaobombeiroUpdateManyWithWhereWithoutImovelInput | inscricaobombeiroUpdateManyWithWhereWithoutImovelInput[]
+    deleteMany?: inscricaobombeiroScalarWhereInput | inscricaobombeiroScalarWhereInput[]
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput = {
     create?: XOR<contratolocacaoCreateWithoutImovelInput, contratolocacaoUncheckedCreateWithoutImovelInput> | contratolocacaoCreateWithoutImovelInput[] | contratolocacaoUncheckedCreateWithoutImovelInput[]
     connectOrCreate?: contratolocacaoCreateOrConnectWithoutImovelInput | contratolocacaoCreateOrConnectWithoutImovelInput[]
@@ -17637,6 +28885,20 @@ export namespace Prisma {
     update?: contratolocacaoUpdateWithWhereUniqueWithoutImovelInput | contratolocacaoUpdateWithWhereUniqueWithoutImovelInput[]
     updateMany?: contratolocacaoUpdateManyWithWhereWithoutImovelInput | contratolocacaoUpdateManyWithWhereWithoutImovelInput[]
     deleteMany?: contratolocacaoScalarWhereInput | contratolocacaoScalarWhereInput[]
+  }
+
+  export type contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput = {
+    create?: XOR<contratoimoveladicionalCreateWithoutImovelInput, contratoimoveladicionalUncheckedCreateWithoutImovelInput> | contratoimoveladicionalCreateWithoutImovelInput[] | contratoimoveladicionalUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: contratoimoveladicionalCreateOrConnectWithoutImovelInput | contratoimoveladicionalCreateOrConnectWithoutImovelInput[]
+    upsert?: contratoimoveladicionalUpsertWithWhereUniqueWithoutImovelInput | contratoimoveladicionalUpsertWithWhereUniqueWithoutImovelInput[]
+    createMany?: contratoimoveladicionalCreateManyImovelInputEnvelope
+    set?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    disconnect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    delete?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    connect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    update?: contratoimoveladicionalUpdateWithWhereUniqueWithoutImovelInput | contratoimoveladicionalUpdateWithWhereUniqueWithoutImovelInput[]
+    updateMany?: contratoimoveladicionalUpdateManyWithWhereWithoutImovelInput | contratoimoveladicionalUpdateManyWithWhereWithoutImovelInput[]
+    deleteMany?: contratoimoveladicionalScalarWhereInput | contratoimoveladicionalScalarWhereInput[]
   }
 
   export type propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput = {
@@ -17665,6 +28927,104 @@ export namespace Prisma {
     update?: memoriacalculoUpdateWithWhereUniqueWithoutImovelInput | memoriacalculoUpdateWithWhereUniqueWithoutImovelInput[]
     updateMany?: memoriacalculoUpdateManyWithWhereWithoutImovelInput | memoriacalculoUpdateManyWithWhereWithoutImovelInput[]
     deleteMany?: memoriacalculoScalarWhereInput | memoriacalculoScalarWhereInput[]
+  }
+
+  export type inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput = {
+    create?: XOR<inscricaoiptuCreateWithoutImovelInput, inscricaoiptuUncheckedCreateWithoutImovelInput> | inscricaoiptuCreateWithoutImovelInput[] | inscricaoiptuUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: inscricaoiptuCreateOrConnectWithoutImovelInput | inscricaoiptuCreateOrConnectWithoutImovelInput[]
+    upsert?: inscricaoiptuUpsertWithWhereUniqueWithoutImovelInput | inscricaoiptuUpsertWithWhereUniqueWithoutImovelInput[]
+    createMany?: inscricaoiptuCreateManyImovelInputEnvelope
+    set?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+    disconnect?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+    delete?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+    connect?: inscricaoiptuWhereUniqueInput | inscricaoiptuWhereUniqueInput[]
+    update?: inscricaoiptuUpdateWithWhereUniqueWithoutImovelInput | inscricaoiptuUpdateWithWhereUniqueWithoutImovelInput[]
+    updateMany?: inscricaoiptuUpdateManyWithWhereWithoutImovelInput | inscricaoiptuUpdateManyWithWhereWithoutImovelInput[]
+    deleteMany?: inscricaoiptuScalarWhereInput | inscricaoiptuScalarWhereInput[]
+  }
+
+  export type inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput = {
+    create?: XOR<inscricaobombeiroCreateWithoutImovelInput, inscricaobombeiroUncheckedCreateWithoutImovelInput> | inscricaobombeiroCreateWithoutImovelInput[] | inscricaobombeiroUncheckedCreateWithoutImovelInput[]
+    connectOrCreate?: inscricaobombeiroCreateOrConnectWithoutImovelInput | inscricaobombeiroCreateOrConnectWithoutImovelInput[]
+    upsert?: inscricaobombeiroUpsertWithWhereUniqueWithoutImovelInput | inscricaobombeiroUpsertWithWhereUniqueWithoutImovelInput[]
+    createMany?: inscricaobombeiroCreateManyImovelInputEnvelope
+    set?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+    disconnect?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+    delete?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+    connect?: inscricaobombeiroWhereUniqueInput | inscricaobombeiroWhereUniqueInput[]
+    update?: inscricaobombeiroUpdateWithWhereUniqueWithoutImovelInput | inscricaobombeiroUpdateWithWhereUniqueWithoutImovelInput[]
+    updateMany?: inscricaobombeiroUpdateManyWithWhereWithoutImovelInput | inscricaobombeiroUpdateManyWithWhereWithoutImovelInput[]
+    deleteMany?: inscricaobombeiroScalarWhereInput | inscricaobombeiroScalarWhereInput[]
+  }
+
+  export type imovelCreateNestedManyWithoutGrupoInput = {
+    create?: XOR<imovelCreateWithoutGrupoInput, imovelUncheckedCreateWithoutGrupoInput> | imovelCreateWithoutGrupoInput[] | imovelUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: imovelCreateOrConnectWithoutGrupoInput | imovelCreateOrConnectWithoutGrupoInput[]
+    createMany?: imovelCreateManyGrupoInputEnvelope
+    connect?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+  }
+
+  export type imovelUncheckedCreateNestedManyWithoutGrupoInput = {
+    create?: XOR<imovelCreateWithoutGrupoInput, imovelUncheckedCreateWithoutGrupoInput> | imovelCreateWithoutGrupoInput[] | imovelUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: imovelCreateOrConnectWithoutGrupoInput | imovelCreateOrConnectWithoutGrupoInput[]
+    createMany?: imovelCreateManyGrupoInputEnvelope
+    connect?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+  }
+
+  export type imovelUpdateManyWithoutGrupoNestedInput = {
+    create?: XOR<imovelCreateWithoutGrupoInput, imovelUncheckedCreateWithoutGrupoInput> | imovelCreateWithoutGrupoInput[] | imovelUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: imovelCreateOrConnectWithoutGrupoInput | imovelCreateOrConnectWithoutGrupoInput[]
+    upsert?: imovelUpsertWithWhereUniqueWithoutGrupoInput | imovelUpsertWithWhereUniqueWithoutGrupoInput[]
+    createMany?: imovelCreateManyGrupoInputEnvelope
+    set?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+    disconnect?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+    delete?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+    connect?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+    update?: imovelUpdateWithWhereUniqueWithoutGrupoInput | imovelUpdateWithWhereUniqueWithoutGrupoInput[]
+    updateMany?: imovelUpdateManyWithWhereWithoutGrupoInput | imovelUpdateManyWithWhereWithoutGrupoInput[]
+    deleteMany?: imovelScalarWhereInput | imovelScalarWhereInput[]
+  }
+
+  export type imovelUncheckedUpdateManyWithoutGrupoNestedInput = {
+    create?: XOR<imovelCreateWithoutGrupoInput, imovelUncheckedCreateWithoutGrupoInput> | imovelCreateWithoutGrupoInput[] | imovelUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: imovelCreateOrConnectWithoutGrupoInput | imovelCreateOrConnectWithoutGrupoInput[]
+    upsert?: imovelUpsertWithWhereUniqueWithoutGrupoInput | imovelUpsertWithWhereUniqueWithoutGrupoInput[]
+    createMany?: imovelCreateManyGrupoInputEnvelope
+    set?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+    disconnect?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+    delete?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+    connect?: imovelWhereUniqueInput | imovelWhereUniqueInput[]
+    update?: imovelUpdateWithWhereUniqueWithoutGrupoInput | imovelUpdateWithWhereUniqueWithoutGrupoInput[]
+    updateMany?: imovelUpdateManyWithWhereWithoutGrupoInput | imovelUpdateManyWithWhereWithoutGrupoInput[]
+    deleteMany?: imovelScalarWhereInput | imovelScalarWhereInput[]
+  }
+
+  export type imovelCreateNestedOneWithoutInscricaoiptuInput = {
+    create?: XOR<imovelCreateWithoutInscricaoiptuInput, imovelUncheckedCreateWithoutInscricaoiptuInput>
+    connectOrCreate?: imovelCreateOrConnectWithoutInscricaoiptuInput
+    connect?: imovelWhereUniqueInput
+  }
+
+  export type imovelUpdateOneRequiredWithoutInscricaoiptuNestedInput = {
+    create?: XOR<imovelCreateWithoutInscricaoiptuInput, imovelUncheckedCreateWithoutInscricaoiptuInput>
+    connectOrCreate?: imovelCreateOrConnectWithoutInscricaoiptuInput
+    upsert?: imovelUpsertWithoutInscricaoiptuInput
+    connect?: imovelWhereUniqueInput
+    update?: XOR<XOR<imovelUpdateToOneWithWhereWithoutInscricaoiptuInput, imovelUpdateWithoutInscricaoiptuInput>, imovelUncheckedUpdateWithoutInscricaoiptuInput>
+  }
+
+  export type imovelCreateNestedOneWithoutInscricaobombeiroInput = {
+    create?: XOR<imovelCreateWithoutInscricaobombeiroInput, imovelUncheckedCreateWithoutInscricaobombeiroInput>
+    connectOrCreate?: imovelCreateOrConnectWithoutInscricaobombeiroInput
+    connect?: imovelWhereUniqueInput
+  }
+
+  export type imovelUpdateOneRequiredWithoutInscricaobombeiroNestedInput = {
+    create?: XOR<imovelCreateWithoutInscricaobombeiroInput, imovelUncheckedCreateWithoutInscricaobombeiroInput>
+    connectOrCreate?: imovelCreateOrConnectWithoutInscricaobombeiroInput
+    upsert?: imovelUpsertWithoutInscricaobombeiroInput
+    connect?: imovelWhereUniqueInput
+    update?: XOR<XOR<imovelUpdateToOneWithWhereWithoutInscricaobombeiroInput, imovelUpdateWithoutInscricaobombeiroInput>, imovelUncheckedUpdateWithoutInscricaobombeiroInput>
   }
 
   export type imovelCreateNestedOneWithoutPropriedadeimovelInput = {
@@ -17724,6 +29084,27 @@ export namespace Prisma {
     connect?: memoriacalculoWhereUniqueInput | memoriacalculoWhereUniqueInput[]
   }
 
+  export type aditivocontratoCreateNestedManyWithoutContratolocacaoInput = {
+    create?: XOR<aditivocontratoCreateWithoutContratolocacaoInput, aditivocontratoUncheckedCreateWithoutContratolocacaoInput> | aditivocontratoCreateWithoutContratolocacaoInput[] | aditivocontratoUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: aditivocontratoCreateOrConnectWithoutContratolocacaoInput | aditivocontratoCreateOrConnectWithoutContratolocacaoInput[]
+    createMany?: aditivocontratoCreateManyContratolocacaoInputEnvelope
+    connect?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+  }
+
+  export type locatarioadicionalCreateNestedManyWithoutContratolocacaoInput = {
+    create?: XOR<locatarioadicionalCreateWithoutContratolocacaoInput, locatarioadicionalUncheckedCreateWithoutContratolocacaoInput> | locatarioadicionalCreateWithoutContratolocacaoInput[] | locatarioadicionalUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: locatarioadicionalCreateOrConnectWithoutContratolocacaoInput | locatarioadicionalCreateOrConnectWithoutContratolocacaoInput[]
+    createMany?: locatarioadicionalCreateManyContratolocacaoInputEnvelope
+    connect?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+  }
+
+  export type contratoimoveladicionalCreateNestedManyWithoutContratolocacaoInput = {
+    create?: XOR<contratoimoveladicionalCreateWithoutContratolocacaoInput, contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput> | contratoimoveladicionalCreateWithoutContratolocacaoInput[] | contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput | contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput[]
+    createMany?: contratoimoveladicionalCreateManyContratolocacaoInputEnvelope
+    connect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+  }
+
   export type despesaUncheckedCreateNestedManyWithoutContratolocacaoInput = {
     create?: XOR<despesaCreateWithoutContratolocacaoInput, despesaUncheckedCreateWithoutContratolocacaoInput> | despesaCreateWithoutContratolocacaoInput[] | despesaUncheckedCreateWithoutContratolocacaoInput[]
     connectOrCreate?: despesaCreateOrConnectWithoutContratolocacaoInput | despesaCreateOrConnectWithoutContratolocacaoInput[]
@@ -17745,8 +29126,33 @@ export namespace Prisma {
     connect?: memoriacalculoWhereUniqueInput | memoriacalculoWhereUniqueInput[]
   }
 
+  export type aditivocontratoUncheckedCreateNestedManyWithoutContratolocacaoInput = {
+    create?: XOR<aditivocontratoCreateWithoutContratolocacaoInput, aditivocontratoUncheckedCreateWithoutContratolocacaoInput> | aditivocontratoCreateWithoutContratolocacaoInput[] | aditivocontratoUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: aditivocontratoCreateOrConnectWithoutContratolocacaoInput | aditivocontratoCreateOrConnectWithoutContratolocacaoInput[]
+    createMany?: aditivocontratoCreateManyContratolocacaoInputEnvelope
+    connect?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+  }
+
+  export type locatarioadicionalUncheckedCreateNestedManyWithoutContratolocacaoInput = {
+    create?: XOR<locatarioadicionalCreateWithoutContratolocacaoInput, locatarioadicionalUncheckedCreateWithoutContratolocacaoInput> | locatarioadicionalCreateWithoutContratolocacaoInput[] | locatarioadicionalUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: locatarioadicionalCreateOrConnectWithoutContratolocacaoInput | locatarioadicionalCreateOrConnectWithoutContratolocacaoInput[]
+    createMany?: locatarioadicionalCreateManyContratolocacaoInputEnvelope
+    connect?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+  }
+
+  export type contratoimoveladicionalUncheckedCreateNestedManyWithoutContratolocacaoInput = {
+    create?: XOR<contratoimoveladicionalCreateWithoutContratolocacaoInput, contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput> | contratoimoveladicionalCreateWithoutContratolocacaoInput[] | contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput | contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput[]
+    createMany?: contratoimoveladicionalCreateManyContratolocacaoInputEnvelope
+    connect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+  }
+
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type NullableEnumstatus_contrato_enumFieldUpdateOperationsInput = {
+    set?: $Enums.status_contrato_enum | null
   }
 
   export type Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput = {
@@ -17811,6 +29217,48 @@ export namespace Prisma {
     deleteMany?: memoriacalculoScalarWhereInput | memoriacalculoScalarWhereInput[]
   }
 
+  export type aditivocontratoUpdateManyWithoutContratolocacaoNestedInput = {
+    create?: XOR<aditivocontratoCreateWithoutContratolocacaoInput, aditivocontratoUncheckedCreateWithoutContratolocacaoInput> | aditivocontratoCreateWithoutContratolocacaoInput[] | aditivocontratoUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: aditivocontratoCreateOrConnectWithoutContratolocacaoInput | aditivocontratoCreateOrConnectWithoutContratolocacaoInput[]
+    upsert?: aditivocontratoUpsertWithWhereUniqueWithoutContratolocacaoInput | aditivocontratoUpsertWithWhereUniqueWithoutContratolocacaoInput[]
+    createMany?: aditivocontratoCreateManyContratolocacaoInputEnvelope
+    set?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+    disconnect?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+    delete?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+    connect?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+    update?: aditivocontratoUpdateWithWhereUniqueWithoutContratolocacaoInput | aditivocontratoUpdateWithWhereUniqueWithoutContratolocacaoInput[]
+    updateMany?: aditivocontratoUpdateManyWithWhereWithoutContratolocacaoInput | aditivocontratoUpdateManyWithWhereWithoutContratolocacaoInput[]
+    deleteMany?: aditivocontratoScalarWhereInput | aditivocontratoScalarWhereInput[]
+  }
+
+  export type locatarioadicionalUpdateManyWithoutContratolocacaoNestedInput = {
+    create?: XOR<locatarioadicionalCreateWithoutContratolocacaoInput, locatarioadicionalUncheckedCreateWithoutContratolocacaoInput> | locatarioadicionalCreateWithoutContratolocacaoInput[] | locatarioadicionalUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: locatarioadicionalCreateOrConnectWithoutContratolocacaoInput | locatarioadicionalCreateOrConnectWithoutContratolocacaoInput[]
+    upsert?: locatarioadicionalUpsertWithWhereUniqueWithoutContratolocacaoInput | locatarioadicionalUpsertWithWhereUniqueWithoutContratolocacaoInput[]
+    createMany?: locatarioadicionalCreateManyContratolocacaoInputEnvelope
+    set?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+    disconnect?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+    delete?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+    connect?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+    update?: locatarioadicionalUpdateWithWhereUniqueWithoutContratolocacaoInput | locatarioadicionalUpdateWithWhereUniqueWithoutContratolocacaoInput[]
+    updateMany?: locatarioadicionalUpdateManyWithWhereWithoutContratolocacaoInput | locatarioadicionalUpdateManyWithWhereWithoutContratolocacaoInput[]
+    deleteMany?: locatarioadicionalScalarWhereInput | locatarioadicionalScalarWhereInput[]
+  }
+
+  export type contratoimoveladicionalUpdateManyWithoutContratolocacaoNestedInput = {
+    create?: XOR<contratoimoveladicionalCreateWithoutContratolocacaoInput, contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput> | contratoimoveladicionalCreateWithoutContratolocacaoInput[] | contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput | contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput[]
+    upsert?: contratoimoveladicionalUpsertWithWhereUniqueWithoutContratolocacaoInput | contratoimoveladicionalUpsertWithWhereUniqueWithoutContratolocacaoInput[]
+    createMany?: contratoimoveladicionalCreateManyContratolocacaoInputEnvelope
+    set?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    disconnect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    delete?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    connect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    update?: contratoimoveladicionalUpdateWithWhereUniqueWithoutContratolocacaoInput | contratoimoveladicionalUpdateWithWhereUniqueWithoutContratolocacaoInput[]
+    updateMany?: contratoimoveladicionalUpdateManyWithWhereWithoutContratolocacaoInput | contratoimoveladicionalUpdateManyWithWhereWithoutContratolocacaoInput[]
+    deleteMany?: contratoimoveladicionalScalarWhereInput | contratoimoveladicionalScalarWhereInput[]
+  }
+
   export type despesaUncheckedUpdateManyWithoutContratolocacaoNestedInput = {
     create?: XOR<despesaCreateWithoutContratolocacaoInput, despesaUncheckedCreateWithoutContratolocacaoInput> | despesaCreateWithoutContratolocacaoInput[] | despesaUncheckedCreateWithoutContratolocacaoInput[]
     connectOrCreate?: despesaCreateOrConnectWithoutContratolocacaoInput | despesaCreateOrConnectWithoutContratolocacaoInput[]
@@ -17851,6 +29299,116 @@ export namespace Prisma {
     update?: memoriacalculoUpdateWithWhereUniqueWithoutContratolocacaoInput | memoriacalculoUpdateWithWhereUniqueWithoutContratolocacaoInput[]
     updateMany?: memoriacalculoUpdateManyWithWhereWithoutContratolocacaoInput | memoriacalculoUpdateManyWithWhereWithoutContratolocacaoInput[]
     deleteMany?: memoriacalculoScalarWhereInput | memoriacalculoScalarWhereInput[]
+  }
+
+  export type aditivocontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput = {
+    create?: XOR<aditivocontratoCreateWithoutContratolocacaoInput, aditivocontratoUncheckedCreateWithoutContratolocacaoInput> | aditivocontratoCreateWithoutContratolocacaoInput[] | aditivocontratoUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: aditivocontratoCreateOrConnectWithoutContratolocacaoInput | aditivocontratoCreateOrConnectWithoutContratolocacaoInput[]
+    upsert?: aditivocontratoUpsertWithWhereUniqueWithoutContratolocacaoInput | aditivocontratoUpsertWithWhereUniqueWithoutContratolocacaoInput[]
+    createMany?: aditivocontratoCreateManyContratolocacaoInputEnvelope
+    set?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+    disconnect?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+    delete?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+    connect?: aditivocontratoWhereUniqueInput | aditivocontratoWhereUniqueInput[]
+    update?: aditivocontratoUpdateWithWhereUniqueWithoutContratolocacaoInput | aditivocontratoUpdateWithWhereUniqueWithoutContratolocacaoInput[]
+    updateMany?: aditivocontratoUpdateManyWithWhereWithoutContratolocacaoInput | aditivocontratoUpdateManyWithWhereWithoutContratolocacaoInput[]
+    deleteMany?: aditivocontratoScalarWhereInput | aditivocontratoScalarWhereInput[]
+  }
+
+  export type locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput = {
+    create?: XOR<locatarioadicionalCreateWithoutContratolocacaoInput, locatarioadicionalUncheckedCreateWithoutContratolocacaoInput> | locatarioadicionalCreateWithoutContratolocacaoInput[] | locatarioadicionalUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: locatarioadicionalCreateOrConnectWithoutContratolocacaoInput | locatarioadicionalCreateOrConnectWithoutContratolocacaoInput[]
+    upsert?: locatarioadicionalUpsertWithWhereUniqueWithoutContratolocacaoInput | locatarioadicionalUpsertWithWhereUniqueWithoutContratolocacaoInput[]
+    createMany?: locatarioadicionalCreateManyContratolocacaoInputEnvelope
+    set?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+    disconnect?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+    delete?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+    connect?: locatarioadicionalWhereUniqueInput | locatarioadicionalWhereUniqueInput[]
+    update?: locatarioadicionalUpdateWithWhereUniqueWithoutContratolocacaoInput | locatarioadicionalUpdateWithWhereUniqueWithoutContratolocacaoInput[]
+    updateMany?: locatarioadicionalUpdateManyWithWhereWithoutContratolocacaoInput | locatarioadicionalUpdateManyWithWhereWithoutContratolocacaoInput[]
+    deleteMany?: locatarioadicionalScalarWhereInput | locatarioadicionalScalarWhereInput[]
+  }
+
+  export type contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput = {
+    create?: XOR<contratoimoveladicionalCreateWithoutContratolocacaoInput, contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput> | contratoimoveladicionalCreateWithoutContratolocacaoInput[] | contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput[]
+    connectOrCreate?: contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput | contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput[]
+    upsert?: contratoimoveladicionalUpsertWithWhereUniqueWithoutContratolocacaoInput | contratoimoveladicionalUpsertWithWhereUniqueWithoutContratolocacaoInput[]
+    createMany?: contratoimoveladicionalCreateManyContratolocacaoInputEnvelope
+    set?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    disconnect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    delete?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    connect?: contratoimoveladicionalWhereUniqueInput | contratoimoveladicionalWhereUniqueInput[]
+    update?: contratoimoveladicionalUpdateWithWhereUniqueWithoutContratolocacaoInput | contratoimoveladicionalUpdateWithWhereUniqueWithoutContratolocacaoInput[]
+    updateMany?: contratoimoveladicionalUpdateManyWithWhereWithoutContratolocacaoInput | contratoimoveladicionalUpdateManyWithWhereWithoutContratolocacaoInput[]
+    deleteMany?: contratoimoveladicionalScalarWhereInput | contratoimoveladicionalScalarWhereInput[]
+  }
+
+  export type contratolocacaoCreateNestedOneWithoutContratoimoveladicionalInput = {
+    create?: XOR<contratolocacaoCreateWithoutContratoimoveladicionalInput, contratolocacaoUncheckedCreateWithoutContratoimoveladicionalInput>
+    connectOrCreate?: contratolocacaoCreateOrConnectWithoutContratoimoveladicionalInput
+    connect?: contratolocacaoWhereUniqueInput
+  }
+
+  export type imovelCreateNestedOneWithoutContratoimoveladicionalInput = {
+    create?: XOR<imovelCreateWithoutContratoimoveladicionalInput, imovelUncheckedCreateWithoutContratoimoveladicionalInput>
+    connectOrCreate?: imovelCreateOrConnectWithoutContratoimoveladicionalInput
+    connect?: imovelWhereUniqueInput
+  }
+
+  export type contratolocacaoUpdateOneRequiredWithoutContratoimoveladicionalNestedInput = {
+    create?: XOR<contratolocacaoCreateWithoutContratoimoveladicionalInput, contratolocacaoUncheckedCreateWithoutContratoimoveladicionalInput>
+    connectOrCreate?: contratolocacaoCreateOrConnectWithoutContratoimoveladicionalInput
+    upsert?: contratolocacaoUpsertWithoutContratoimoveladicionalInput
+    connect?: contratolocacaoWhereUniqueInput
+    update?: XOR<XOR<contratolocacaoUpdateToOneWithWhereWithoutContratoimoveladicionalInput, contratolocacaoUpdateWithoutContratoimoveladicionalInput>, contratolocacaoUncheckedUpdateWithoutContratoimoveladicionalInput>
+  }
+
+  export type imovelUpdateOneRequiredWithoutContratoimoveladicionalNestedInput = {
+    create?: XOR<imovelCreateWithoutContratoimoveladicionalInput, imovelUncheckedCreateWithoutContratoimoveladicionalInput>
+    connectOrCreate?: imovelCreateOrConnectWithoutContratoimoveladicionalInput
+    upsert?: imovelUpsertWithoutContratoimoveladicionalInput
+    connect?: imovelWhereUniqueInput
+    update?: XOR<XOR<imovelUpdateToOneWithWhereWithoutContratoimoveladicionalInput, imovelUpdateWithoutContratoimoveladicionalInput>, imovelUncheckedUpdateWithoutContratoimoveladicionalInput>
+  }
+
+  export type contratolocacaoCreateNestedOneWithoutLocatarioadicionalInput = {
+    create?: XOR<contratolocacaoCreateWithoutLocatarioadicionalInput, contratolocacaoUncheckedCreateWithoutLocatarioadicionalInput>
+    connectOrCreate?: contratolocacaoCreateOrConnectWithoutLocatarioadicionalInput
+    connect?: contratolocacaoWhereUniqueInput
+  }
+
+  export type contratolocacaoUpdateOneRequiredWithoutLocatarioadicionalNestedInput = {
+    create?: XOR<contratolocacaoCreateWithoutLocatarioadicionalInput, contratolocacaoUncheckedCreateWithoutLocatarioadicionalInput>
+    connectOrCreate?: contratolocacaoCreateOrConnectWithoutLocatarioadicionalInput
+    upsert?: contratolocacaoUpsertWithoutLocatarioadicionalInput
+    connect?: contratolocacaoWhereUniqueInput
+    update?: XOR<XOR<contratolocacaoUpdateToOneWithWhereWithoutLocatarioadicionalInput, contratolocacaoUpdateWithoutLocatarioadicionalInput>, contratolocacaoUncheckedUpdateWithoutLocatarioadicionalInput>
+  }
+
+  export type contratolocacaoCreateNestedOneWithoutAditivocontratoInput = {
+    create?: XOR<contratolocacaoCreateWithoutAditivocontratoInput, contratolocacaoUncheckedCreateWithoutAditivocontratoInput>
+    connectOrCreate?: contratolocacaoCreateOrConnectWithoutAditivocontratoInput
+    connect?: contratolocacaoWhereUniqueInput
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type Enumstatus_aditivo_enumFieldUpdateOperationsInput = {
+    set?: $Enums.status_aditivo_enum
+  }
+
+  export type BytesFieldUpdateOperationsInput = {
+    set?: Bytes
+  }
+
+  export type contratolocacaoUpdateOneRequiredWithoutAditivocontratoNestedInput = {
+    create?: XOR<contratolocacaoCreateWithoutAditivocontratoInput, contratolocacaoUncheckedCreateWithoutAditivocontratoInput>
+    connectOrCreate?: contratolocacaoCreateOrConnectWithoutAditivocontratoInput
+    upsert?: contratolocacaoUpsertWithoutAditivocontratoInput
+    connect?: contratolocacaoWhereUniqueInput
+    update?: XOR<XOR<contratolocacaoUpdateToOneWithWhereWithoutAditivocontratoInput, contratolocacaoUpdateWithoutAditivocontratoInput>, contratolocacaoUncheckedUpdateWithoutAditivocontratoInput>
   }
 
   export type contratolocacaoCreateNestedOneWithoutReajustecontratoInput = {
@@ -17895,14 +29453,6 @@ export namespace Prisma {
     connectOrCreate?: memoriacalculoitemCreateOrConnectWithoutMemoriacalculoInput | memoriacalculoitemCreateOrConnectWithoutMemoriacalculoInput[]
     createMany?: memoriacalculoitemCreateManyMemoriacalculoInputEnvelope
     connect?: memoriacalculoitemWhereUniqueInput | memoriacalculoitemWhereUniqueInput[]
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type NullableEnumindice_reajuste_enumFieldUpdateOperationsInput = {
@@ -17975,6 +29525,62 @@ export namespace Prisma {
     update?: XOR<XOR<memoriacalculoUpdateToOneWithWhereWithoutItensInput, memoriacalculoUpdateWithoutItensInput>, memoriacalculoUncheckedUpdateWithoutItensInput>
   }
 
+  export type memoriagrupoitemCreateNestedManyWithoutMemoriagrupoInput = {
+    create?: XOR<memoriagrupoitemCreateWithoutMemoriagrupoInput, memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput> | memoriagrupoitemCreateWithoutMemoriagrupoInput[] | memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput[]
+    connectOrCreate?: memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput | memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput[]
+    createMany?: memoriagrupoitemCreateManyMemoriagrupoInputEnvelope
+    connect?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+  }
+
+  export type memoriagrupoitemUncheckedCreateNestedManyWithoutMemoriagrupoInput = {
+    create?: XOR<memoriagrupoitemCreateWithoutMemoriagrupoInput, memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput> | memoriagrupoitemCreateWithoutMemoriagrupoInput[] | memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput[]
+    connectOrCreate?: memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput | memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput[]
+    createMany?: memoriagrupoitemCreateManyMemoriagrupoInputEnvelope
+    connect?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+  }
+
+  export type memoriagrupoitemUpdateManyWithoutMemoriagrupoNestedInput = {
+    create?: XOR<memoriagrupoitemCreateWithoutMemoriagrupoInput, memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput> | memoriagrupoitemCreateWithoutMemoriagrupoInput[] | memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput[]
+    connectOrCreate?: memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput | memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput[]
+    upsert?: memoriagrupoitemUpsertWithWhereUniqueWithoutMemoriagrupoInput | memoriagrupoitemUpsertWithWhereUniqueWithoutMemoriagrupoInput[]
+    createMany?: memoriagrupoitemCreateManyMemoriagrupoInputEnvelope
+    set?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+    disconnect?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+    delete?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+    connect?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+    update?: memoriagrupoitemUpdateWithWhereUniqueWithoutMemoriagrupoInput | memoriagrupoitemUpdateWithWhereUniqueWithoutMemoriagrupoInput[]
+    updateMany?: memoriagrupoitemUpdateManyWithWhereWithoutMemoriagrupoInput | memoriagrupoitemUpdateManyWithWhereWithoutMemoriagrupoInput[]
+    deleteMany?: memoriagrupoitemScalarWhereInput | memoriagrupoitemScalarWhereInput[]
+  }
+
+  export type memoriagrupoitemUncheckedUpdateManyWithoutMemoriagrupoNestedInput = {
+    create?: XOR<memoriagrupoitemCreateWithoutMemoriagrupoInput, memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput> | memoriagrupoitemCreateWithoutMemoriagrupoInput[] | memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput[]
+    connectOrCreate?: memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput | memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput[]
+    upsert?: memoriagrupoitemUpsertWithWhereUniqueWithoutMemoriagrupoInput | memoriagrupoitemUpsertWithWhereUniqueWithoutMemoriagrupoInput[]
+    createMany?: memoriagrupoitemCreateManyMemoriagrupoInputEnvelope
+    set?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+    disconnect?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+    delete?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+    connect?: memoriagrupoitemWhereUniqueInput | memoriagrupoitemWhereUniqueInput[]
+    update?: memoriagrupoitemUpdateWithWhereUniqueWithoutMemoriagrupoInput | memoriagrupoitemUpdateWithWhereUniqueWithoutMemoriagrupoInput[]
+    updateMany?: memoriagrupoitemUpdateManyWithWhereWithoutMemoriagrupoInput | memoriagrupoitemUpdateManyWithWhereWithoutMemoriagrupoInput[]
+    deleteMany?: memoriagrupoitemScalarWhereInput | memoriagrupoitemScalarWhereInput[]
+  }
+
+  export type memoriagrupoCreateNestedOneWithoutItensInput = {
+    create?: XOR<memoriagrupoCreateWithoutItensInput, memoriagrupoUncheckedCreateWithoutItensInput>
+    connectOrCreate?: memoriagrupoCreateOrConnectWithoutItensInput
+    connect?: memoriagrupoWhereUniqueInput
+  }
+
+  export type memoriagrupoUpdateOneRequiredWithoutItensNestedInput = {
+    create?: XOR<memoriagrupoCreateWithoutItensInput, memoriagrupoUncheckedCreateWithoutItensInput>
+    connectOrCreate?: memoriagrupoCreateOrConnectWithoutItensInput
+    upsert?: memoriagrupoUpsertWithoutItensInput
+    connect?: memoriagrupoWhereUniqueInput
+    update?: XOR<XOR<memoriagrupoUpdateToOneWithWhereWithoutItensInput, memoriagrupoUpdateWithoutItensInput>, memoriagrupoUncheckedUpdateWithoutItensInput>
+  }
+
   export type contratolocacaoCreateNestedOneWithoutDespesaInput = {
     create?: XOR<contratolocacaoCreateWithoutDespesaInput, contratolocacaoUncheckedCreateWithoutDespesaInput>
     connectOrCreate?: contratolocacaoCreateOrConnectWithoutDespesaInput
@@ -17987,6 +29593,14 @@ export namespace Prisma {
 
   export type Enumstatus_despesa_enumFieldUpdateOperationsInput = {
     set?: $Enums.status_despesa_enum
+  }
+
+  export type NullableBigIntFieldUpdateOperationsInput = {
+    set?: bigint | number | null
+    increment?: bigint | number
+    decrement?: bigint | number
+    multiply?: bigint | number
+    divide?: bigint | number
   }
 
   export type contratolocacaoUpdateOneRequiredWithoutDespesaNestedInput = {
@@ -18212,6 +29826,33 @@ export namespace Prisma {
     not?: NestedEnumstatus_imovel_enumFilter<$PrismaModel> | $Enums.status_imovel_enum
   }
 
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -18321,6 +29962,13 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type NestedEnumstatus_contrato_enumNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.status_contrato_enum | Enumstatus_contrato_enumFieldRefInput<$PrismaModel> | null
+    in?: $Enums.status_contrato_enum[] | null
+    notIn?: $Enums.status_contrato_enum[] | null
+    not?: NestedEnumstatus_contrato_enumNullableFilter<$PrismaModel> | $Enums.status_contrato_enum | null
+  }
+
   export type NestedEnumperiodicidade_reajuste_enumFilter<$PrismaModel = never> = {
     equals?: $Enums.periodicidade_reajuste_enum | Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel>
     in?: $Enums.periodicidade_reajuste_enum[]
@@ -18356,6 +30004,16 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumstatus_contrato_enumNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.status_contrato_enum | Enumstatus_contrato_enumFieldRefInput<$PrismaModel> | null
+    in?: $Enums.status_contrato_enum[] | null
+    notIn?: $Enums.status_contrato_enum[] | null
+    not?: NestedEnumstatus_contrato_enumNullableWithAggregatesFilter<$PrismaModel> | $Enums.status_contrato_enum | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumstatus_contrato_enumNullableFilter<$PrismaModel>
+    _max?: NestedEnumstatus_contrato_enumNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumperiodicidade_reajuste_enumWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.periodicidade_reajuste_enum | Enumperiodicidade_reajuste_enumFieldRefInput<$PrismaModel>
     in?: $Enums.periodicidade_reajuste_enum[]
@@ -18384,6 +30042,53 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedBytesNullableFilter<$PrismaModel>
     _max?: NestedBytesNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedEnumstatus_aditivo_enumFilter<$PrismaModel = never> = {
+    equals?: $Enums.status_aditivo_enum | Enumstatus_aditivo_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.status_aditivo_enum[]
+    notIn?: $Enums.status_aditivo_enum[]
+    not?: NestedEnumstatus_aditivo_enumFilter<$PrismaModel> | $Enums.status_aditivo_enum
+  }
+
+  export type NestedBytesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[]
+    notIn?: Bytes[]
+    not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type NestedEnumstatus_aditivo_enumWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.status_aditivo_enum | Enumstatus_aditivo_enumFieldRefInput<$PrismaModel>
+    in?: $Enums.status_aditivo_enum[]
+    notIn?: $Enums.status_aditivo_enum[]
+    not?: NestedEnumstatus_aditivo_enumWithAggregatesFilter<$PrismaModel> | $Enums.status_aditivo_enum
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumstatus_aditivo_enumFilter<$PrismaModel>
+    _max?: NestedEnumstatus_aditivo_enumFilter<$PrismaModel>
+  }
+
+  export type NestedBytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[]
+    notIn?: Bytes[]
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Bytes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
   }
 
   export type NestedEnumindice_reajuste_enumFilter<$PrismaModel = never> = {
@@ -18419,33 +30124,6 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedEnumindice_reajuste_enumNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -18496,6 +30174,29 @@ export namespace Prisma {
     gte?: InputJsonValue
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedEnumtipo_despesa_enumFilter<$PrismaModel = never> = {
     equals?: $Enums.tipo_despesa_enum | Enumtipo_despesa_enumFieldRefInput<$PrismaModel>
@@ -18509,6 +30210,17 @@ export namespace Prisma {
     in?: $Enums.status_despesa_enum[]
     notIn?: $Enums.status_despesa_enum[]
     not?: NestedEnumstatus_despesa_enumFilter<$PrismaModel> | $Enums.status_despesa_enum
+  }
+
+  export type NestedBigIntNullableFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | null
+    notIn?: bigint[] | number[] | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableFilter<$PrismaModel> | bigint | number | null
   }
 
   export type NestedEnumtipo_despesa_enumWithAggregatesFilter<$PrismaModel = never> = {
@@ -18529,6 +30241,22 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumstatus_despesa_enumFilter<$PrismaModel>
     _max?: NestedEnumstatus_despesa_enumFilter<$PrismaModel>
+  }
+
+  export type NestedBigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | null
+    notIn?: bigint[] | number[] | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableWithAggregatesFilter<$PrismaModel> | bigint | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedBigIntNullableFilter<$PrismaModel>
+    _min?: NestedBigIntNullableFilter<$PrismaModel>
+    _max?: NestedBigIntNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumtipo_pessoa_irrf_enumFilter<$PrismaModel = never> = {
@@ -18583,30 +30311,34 @@ export namespace Prisma {
   }
 
   export type imovelCreateWithoutEnderecoInput = {
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
+    grupo?: grupoimovelCreateNestedOneWithoutImovelInput
     contratolocacao?: contratolocacaoCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutImovelInput
     propriedadeimovel?: propriedadeimovelCreateNestedManyWithoutImovelInput
     memoriacalculo?: memoriacalculoCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroCreateNestedManyWithoutImovelInput
   }
 
   export type imovelUncheckedCreateWithoutEnderecoInput = {
     id?: number
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
+    idGrupo?: number | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
     contratolocacao?: contratolocacaoUncheckedCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput
     propriedadeimovel?: propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput
     memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput
   }
 
   export type imovelCreateOrConnectWithoutEnderecoInput = {
@@ -18641,8 +30373,7 @@ export namespace Prisma {
     NOT?: imovelScalarWhereInput | imovelScalarWhereInput[]
     id?: IntFilter<"imovel"> | number
     idEndereco?: IntFilter<"imovel"> | number
-    inscricaoIPTU?: StringNullableFilter<"imovel"> | string | null
-    inscricaoBombeiro?: StringNullableFilter<"imovel"> | string | null
+    idGrupo?: IntNullableFilter<"imovel"> | number | null
     metragem?: StringNullableFilter<"imovel"> | string | null
     dataCadastro?: DateTimeFilter<"imovel"> | Date | string
     classificacao?: Enumclassificacao_enumFilter<"imovel"> | $Enums.classificacao_enum
@@ -18653,6 +30384,7 @@ export namespace Prisma {
   export type enderecoCreateWithoutImovelInput = {
     rua: string
     numero?: string | null
+    complemento?: string | null
     bairro: string
     cidade: string
     estado: string
@@ -18663,6 +30395,7 @@ export namespace Prisma {
     id?: number
     rua: string
     numero?: string | null
+    complemento?: string | null
     bairro: string
     cidade: string
     estado: string
@@ -18674,6 +30407,22 @@ export namespace Prisma {
     create: XOR<enderecoCreateWithoutImovelInput, enderecoUncheckedCreateWithoutImovelInput>
   }
 
+  export type grupoimovelCreateWithoutImovelInput = {
+    nome: string
+    criadoEm?: Date | string
+  }
+
+  export type grupoimovelUncheckedCreateWithoutImovelInput = {
+    id?: number
+    nome: string
+    criadoEm?: Date | string
+  }
+
+  export type grupoimovelCreateOrConnectWithoutImovelInput = {
+    where: grupoimovelWhereUniqueInput
+    create: XOR<grupoimovelCreateWithoutImovelInput, grupoimovelUncheckedCreateWithoutImovelInput>
+  }
+
   export type contratolocacaoCreateWithoutImovelInput = {
     id?: bigint | number
     nome?: string | null
@@ -18681,6 +30430,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -18690,6 +30441,9 @@ export namespace Prisma {
     despesa?: despesaCreateNestedManyWithoutContratolocacaoInput
     reajustecontrato?: reajustecontratoCreateNestedManyWithoutContratolocacaoInput
     memoriacalculo?: memoriacalculoCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoUncheckedCreateWithoutImovelInput = {
@@ -18699,6 +30453,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -18708,6 +30464,9 @@ export namespace Prisma {
     despesa?: despesaUncheckedCreateNestedManyWithoutContratolocacaoInput
     reajustecontrato?: reajustecontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
     memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoCreateOrConnectWithoutImovelInput = {
@@ -18717,6 +30476,27 @@ export namespace Prisma {
 
   export type contratolocacaoCreateManyImovelInputEnvelope = {
     data: contratolocacaoCreateManyImovelInput | contratolocacaoCreateManyImovelInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type contratoimoveladicionalCreateWithoutImovelInput = {
+    criadoEm?: Date | string
+    contratolocacao: contratolocacaoCreateNestedOneWithoutContratoimoveladicionalInput
+  }
+
+  export type contratoimoveladicionalUncheckedCreateWithoutImovelInput = {
+    id?: number
+    idContrato: bigint | number
+    criadoEm?: Date | string
+  }
+
+  export type contratoimoveladicionalCreateOrConnectWithoutImovelInput = {
+    where: contratoimoveladicionalWhereUniqueInput
+    create: XOR<contratoimoveladicionalCreateWithoutImovelInput, contratoimoveladicionalUncheckedCreateWithoutImovelInput>
+  }
+
+  export type contratoimoveladicionalCreateManyImovelInputEnvelope = {
+    data: contratoimoveladicionalCreateManyImovelInput | contratoimoveladicionalCreateManyImovelInput[]
     skipDuplicates?: boolean
   }
 
@@ -18744,6 +30524,7 @@ export namespace Prisma {
   export type memoriacalculoCreateWithoutImovelInput = {
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -18757,6 +30538,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
     contratolocacao: contratolocacaoCreateNestedOneWithoutMemoriacalculoInput
@@ -18768,6 +30551,7 @@ export namespace Prisma {
     idContrato: bigint | number
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -18781,6 +30565,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
     itens?: memoriacalculoitemUncheckedCreateNestedManyWithoutMemoriacalculoInput
@@ -18793,6 +30579,44 @@ export namespace Prisma {
 
   export type memoriacalculoCreateManyImovelInputEnvelope = {
     data: memoriacalculoCreateManyImovelInput | memoriacalculoCreateManyImovelInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type inscricaoiptuCreateWithoutImovelInput = {
+    numero: string
+  }
+
+  export type inscricaoiptuUncheckedCreateWithoutImovelInput = {
+    id?: number
+    numero: string
+  }
+
+  export type inscricaoiptuCreateOrConnectWithoutImovelInput = {
+    where: inscricaoiptuWhereUniqueInput
+    create: XOR<inscricaoiptuCreateWithoutImovelInput, inscricaoiptuUncheckedCreateWithoutImovelInput>
+  }
+
+  export type inscricaoiptuCreateManyImovelInputEnvelope = {
+    data: inscricaoiptuCreateManyImovelInput | inscricaoiptuCreateManyImovelInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type inscricaobombeiroCreateWithoutImovelInput = {
+    numero: string
+  }
+
+  export type inscricaobombeiroUncheckedCreateWithoutImovelInput = {
+    id?: number
+    numero: string
+  }
+
+  export type inscricaobombeiroCreateOrConnectWithoutImovelInput = {
+    where: inscricaobombeiroWhereUniqueInput
+    create: XOR<inscricaobombeiroCreateWithoutImovelInput, inscricaobombeiroUncheckedCreateWithoutImovelInput>
+  }
+
+  export type inscricaobombeiroCreateManyImovelInputEnvelope = {
+    data: inscricaobombeiroCreateManyImovelInput | inscricaobombeiroCreateManyImovelInput[]
     skipDuplicates?: boolean
   }
 
@@ -18810,6 +30634,7 @@ export namespace Prisma {
   export type enderecoUpdateWithoutImovelInput = {
     rua?: StringFieldUpdateOperationsInput | string
     numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
     bairro?: StringFieldUpdateOperationsInput | string
     cidade?: StringFieldUpdateOperationsInput | string
     estado?: StringFieldUpdateOperationsInput | string
@@ -18820,10 +30645,33 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     rua?: StringFieldUpdateOperationsInput | string
     numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
     bairro?: StringFieldUpdateOperationsInput | string
     cidade?: StringFieldUpdateOperationsInput | string
     estado?: StringFieldUpdateOperationsInput | string
     cep?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type grupoimovelUpsertWithoutImovelInput = {
+    update: XOR<grupoimovelUpdateWithoutImovelInput, grupoimovelUncheckedUpdateWithoutImovelInput>
+    create: XOR<grupoimovelCreateWithoutImovelInput, grupoimovelUncheckedCreateWithoutImovelInput>
+    where?: grupoimovelWhereInput
+  }
+
+  export type grupoimovelUpdateToOneWithWhereWithoutImovelInput = {
+    where?: grupoimovelWhereInput
+    data: XOR<grupoimovelUpdateWithoutImovelInput, grupoimovelUncheckedUpdateWithoutImovelInput>
+  }
+
+  export type grupoimovelUpdateWithoutImovelInput = {
+    nome?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type grupoimovelUncheckedUpdateWithoutImovelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nome?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type contratolocacaoUpsertWithWhereUniqueWithoutImovelInput = {
@@ -18853,12 +30701,40 @@ export namespace Prisma {
     idLocatario?: BigIntFilter<"contratolocacao"> | bigint | number
     dataInicio?: DateTimeFilter<"contratolocacao"> | Date | string
     dataFim?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    dataFimOriginal?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
+    statusAnteriorInativacao?: Enumstatus_contrato_enumNullableFilter<"contratolocacao"> | $Enums.status_contrato_enum | null
     dataReajuste?: DateTimeNullableFilter<"contratolocacao"> | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFilter<"contratolocacao"> | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFilter<"contratolocacao"> | $Enums.status_contrato_enum
     contratoDigitalizado?: BytesNullableFilter<"contratolocacao"> | Bytes | null
     comissao?: DecimalFilter<"contratolocacao"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type contratoimoveladicionalUpsertWithWhereUniqueWithoutImovelInput = {
+    where: contratoimoveladicionalWhereUniqueInput
+    update: XOR<contratoimoveladicionalUpdateWithoutImovelInput, contratoimoveladicionalUncheckedUpdateWithoutImovelInput>
+    create: XOR<contratoimoveladicionalCreateWithoutImovelInput, contratoimoveladicionalUncheckedCreateWithoutImovelInput>
+  }
+
+  export type contratoimoveladicionalUpdateWithWhereUniqueWithoutImovelInput = {
+    where: contratoimoveladicionalWhereUniqueInput
+    data: XOR<contratoimoveladicionalUpdateWithoutImovelInput, contratoimoveladicionalUncheckedUpdateWithoutImovelInput>
+  }
+
+  export type contratoimoveladicionalUpdateManyWithWhereWithoutImovelInput = {
+    where: contratoimoveladicionalScalarWhereInput
+    data: XOR<contratoimoveladicionalUpdateManyMutationInput, contratoimoveladicionalUncheckedUpdateManyWithoutImovelInput>
+  }
+
+  export type contratoimoveladicionalScalarWhereInput = {
+    AND?: contratoimoveladicionalScalarWhereInput | contratoimoveladicionalScalarWhereInput[]
+    OR?: contratoimoveladicionalScalarWhereInput[]
+    NOT?: contratoimoveladicionalScalarWhereInput | contratoimoveladicionalScalarWhereInput[]
+    id?: IntFilter<"contratoimoveladicional"> | number
+    idContrato?: BigIntFilter<"contratoimoveladicional"> | bigint | number
+    idImovel?: IntFilter<"contratoimoveladicional"> | number
+    criadoEm?: DateTimeFilter<"contratoimoveladicional"> | Date | string
   }
 
   export type propriedadeimovelUpsertWithWhereUniqueWithoutImovelInput = {
@@ -18912,6 +30788,7 @@ export namespace Prisma {
     idImovel?: IntFilter<"memoriacalculo"> | number
     competencia?: DateTimeFilter<"memoriacalculo"> | Date | string
     valorAluguelBase?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: StringNullableFilter<"memoriacalculo"> | string | null
     idContaBancaria?: IntNullableFilter<"memoriacalculo"> | number | null
     contaDescricao?: StringNullableFilter<"memoriacalculo"> | string | null
     contaBanco?: StringNullableFilter<"memoriacalculo"> | string | null
@@ -18925,13 +30802,63 @@ export namespace Prisma {
     reajustePercentual?: DecimalNullableFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: DecimalNullableFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFilter<"memoriacalculo"> | boolean
+    valorIrrfRetido?: DecimalFilter<"memoriacalculo"> | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFilter<"memoriacalculo"> | number
     criadoEm?: DateTimeFilter<"memoriacalculo"> | Date | string
   }
 
-  export type imovelCreateWithoutPropriedadeimovelInput = {
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
+  export type inscricaoiptuUpsertWithWhereUniqueWithoutImovelInput = {
+    where: inscricaoiptuWhereUniqueInput
+    update: XOR<inscricaoiptuUpdateWithoutImovelInput, inscricaoiptuUncheckedUpdateWithoutImovelInput>
+    create: XOR<inscricaoiptuCreateWithoutImovelInput, inscricaoiptuUncheckedCreateWithoutImovelInput>
+  }
+
+  export type inscricaoiptuUpdateWithWhereUniqueWithoutImovelInput = {
+    where: inscricaoiptuWhereUniqueInput
+    data: XOR<inscricaoiptuUpdateWithoutImovelInput, inscricaoiptuUncheckedUpdateWithoutImovelInput>
+  }
+
+  export type inscricaoiptuUpdateManyWithWhereWithoutImovelInput = {
+    where: inscricaoiptuScalarWhereInput
+    data: XOR<inscricaoiptuUpdateManyMutationInput, inscricaoiptuUncheckedUpdateManyWithoutImovelInput>
+  }
+
+  export type inscricaoiptuScalarWhereInput = {
+    AND?: inscricaoiptuScalarWhereInput | inscricaoiptuScalarWhereInput[]
+    OR?: inscricaoiptuScalarWhereInput[]
+    NOT?: inscricaoiptuScalarWhereInput | inscricaoiptuScalarWhereInput[]
+    id?: IntFilter<"inscricaoiptu"> | number
+    idImovel?: IntFilter<"inscricaoiptu"> | number
+    numero?: StringFilter<"inscricaoiptu"> | string
+  }
+
+  export type inscricaobombeiroUpsertWithWhereUniqueWithoutImovelInput = {
+    where: inscricaobombeiroWhereUniqueInput
+    update: XOR<inscricaobombeiroUpdateWithoutImovelInput, inscricaobombeiroUncheckedUpdateWithoutImovelInput>
+    create: XOR<inscricaobombeiroCreateWithoutImovelInput, inscricaobombeiroUncheckedCreateWithoutImovelInput>
+  }
+
+  export type inscricaobombeiroUpdateWithWhereUniqueWithoutImovelInput = {
+    where: inscricaobombeiroWhereUniqueInput
+    data: XOR<inscricaobombeiroUpdateWithoutImovelInput, inscricaobombeiroUncheckedUpdateWithoutImovelInput>
+  }
+
+  export type inscricaobombeiroUpdateManyWithWhereWithoutImovelInput = {
+    where: inscricaobombeiroScalarWhereInput
+    data: XOR<inscricaobombeiroUpdateManyMutationInput, inscricaobombeiroUncheckedUpdateManyWithoutImovelInput>
+  }
+
+  export type inscricaobombeiroScalarWhereInput = {
+    AND?: inscricaobombeiroScalarWhereInput | inscricaobombeiroScalarWhereInput[]
+    OR?: inscricaobombeiroScalarWhereInput[]
+    NOT?: inscricaobombeiroScalarWhereInput | inscricaobombeiroScalarWhereInput[]
+    id?: IntFilter<"inscricaobombeiro"> | number
+    idImovel?: IntFilter<"inscricaobombeiro"> | number
+    numero?: StringFilter<"inscricaobombeiro"> | string
+  }
+
+  export type imovelCreateWithoutGrupoInput = {
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
@@ -18939,21 +30866,240 @@ export namespace Prisma {
     status: $Enums.status_imovel_enum
     endereco: enderecoCreateNestedOneWithoutImovelInput
     contratolocacao?: contratolocacaoCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutImovelInput
+    propriedadeimovel?: propriedadeimovelCreateNestedManyWithoutImovelInput
     memoriacalculo?: memoriacalculoCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroCreateNestedManyWithoutImovelInput
   }
 
-  export type imovelUncheckedCreateWithoutPropriedadeimovelInput = {
+  export type imovelUncheckedCreateWithoutGrupoInput = {
     id?: number
     idEndereco: number
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
     contratolocacao?: contratolocacaoUncheckedCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput
+    propriedadeimovel?: propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput
     memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput
+  }
+
+  export type imovelCreateOrConnectWithoutGrupoInput = {
+    where: imovelWhereUniqueInput
+    create: XOR<imovelCreateWithoutGrupoInput, imovelUncheckedCreateWithoutGrupoInput>
+  }
+
+  export type imovelCreateManyGrupoInputEnvelope = {
+    data: imovelCreateManyGrupoInput | imovelCreateManyGrupoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type imovelUpsertWithWhereUniqueWithoutGrupoInput = {
+    where: imovelWhereUniqueInput
+    update: XOR<imovelUpdateWithoutGrupoInput, imovelUncheckedUpdateWithoutGrupoInput>
+    create: XOR<imovelCreateWithoutGrupoInput, imovelUncheckedCreateWithoutGrupoInput>
+  }
+
+  export type imovelUpdateWithWhereUniqueWithoutGrupoInput = {
+    where: imovelWhereUniqueInput
+    data: XOR<imovelUpdateWithoutGrupoInput, imovelUncheckedUpdateWithoutGrupoInput>
+  }
+
+  export type imovelUpdateManyWithWhereWithoutGrupoInput = {
+    where: imovelScalarWhereInput
+    data: XOR<imovelUpdateManyMutationInput, imovelUncheckedUpdateManyWithoutGrupoInput>
+  }
+
+  export type imovelCreateWithoutInscricaoiptuInput = {
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+    endereco: enderecoCreateNestedOneWithoutImovelInput
+    grupo?: grupoimovelCreateNestedOneWithoutImovelInput
+    contratolocacao?: contratolocacaoCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutImovelInput
+    propriedadeimovel?: propriedadeimovelCreateNestedManyWithoutImovelInput
+    memoriacalculo?: memoriacalculoCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroCreateNestedManyWithoutImovelInput
+  }
+
+  export type imovelUncheckedCreateWithoutInscricaoiptuInput = {
+    id?: number
+    idEndereco: number
+    idGrupo?: number | null
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+    contratolocacao?: contratolocacaoUncheckedCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput
+    propriedadeimovel?: propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput
+    memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput
+  }
+
+  export type imovelCreateOrConnectWithoutInscricaoiptuInput = {
+    where: imovelWhereUniqueInput
+    create: XOR<imovelCreateWithoutInscricaoiptuInput, imovelUncheckedCreateWithoutInscricaoiptuInput>
+  }
+
+  export type imovelUpsertWithoutInscricaoiptuInput = {
+    update: XOR<imovelUpdateWithoutInscricaoiptuInput, imovelUncheckedUpdateWithoutInscricaoiptuInput>
+    create: XOR<imovelCreateWithoutInscricaoiptuInput, imovelUncheckedCreateWithoutInscricaoiptuInput>
+    where?: imovelWhereInput
+  }
+
+  export type imovelUpdateToOneWithWhereWithoutInscricaoiptuInput = {
+    where?: imovelWhereInput
+    data: XOR<imovelUpdateWithoutInscricaoiptuInput, imovelUncheckedUpdateWithoutInscricaoiptuInput>
+  }
+
+  export type imovelUpdateWithoutInscricaoiptuInput = {
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    endereco?: enderecoUpdateOneRequiredWithoutImovelNestedInput
+    grupo?: grupoimovelUpdateOneWithoutImovelNestedInput
+    contratolocacao?: contratolocacaoUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutImovelNestedInput
+    propriedadeimovel?: propriedadeimovelUpdateManyWithoutImovelNestedInput
+    memoriacalculo?: memoriacalculoUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUpdateManyWithoutImovelNestedInput
+  }
+
+  export type imovelUncheckedUpdateWithoutInscricaoiptuInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idEndereco?: IntFieldUpdateOperationsInput | number
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    contratolocacao?: contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput
+    propriedadeimovel?: propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput
+    memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput
+  }
+
+  export type imovelCreateWithoutInscricaobombeiroInput = {
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+    endereco: enderecoCreateNestedOneWithoutImovelInput
+    grupo?: grupoimovelCreateNestedOneWithoutImovelInput
+    contratolocacao?: contratolocacaoCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutImovelInput
+    propriedadeimovel?: propriedadeimovelCreateNestedManyWithoutImovelInput
+    memoriacalculo?: memoriacalculoCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuCreateNestedManyWithoutImovelInput
+  }
+
+  export type imovelUncheckedCreateWithoutInscricaobombeiroInput = {
+    id?: number
+    idEndereco: number
+    idGrupo?: number | null
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+    contratolocacao?: contratolocacaoUncheckedCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput
+    propriedadeimovel?: propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput
+    memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput
+  }
+
+  export type imovelCreateOrConnectWithoutInscricaobombeiroInput = {
+    where: imovelWhereUniqueInput
+    create: XOR<imovelCreateWithoutInscricaobombeiroInput, imovelUncheckedCreateWithoutInscricaobombeiroInput>
+  }
+
+  export type imovelUpsertWithoutInscricaobombeiroInput = {
+    update: XOR<imovelUpdateWithoutInscricaobombeiroInput, imovelUncheckedUpdateWithoutInscricaobombeiroInput>
+    create: XOR<imovelCreateWithoutInscricaobombeiroInput, imovelUncheckedCreateWithoutInscricaobombeiroInput>
+    where?: imovelWhereInput
+  }
+
+  export type imovelUpdateToOneWithWhereWithoutInscricaobombeiroInput = {
+    where?: imovelWhereInput
+    data: XOR<imovelUpdateWithoutInscricaobombeiroInput, imovelUncheckedUpdateWithoutInscricaobombeiroInput>
+  }
+
+  export type imovelUpdateWithoutInscricaobombeiroInput = {
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    endereco?: enderecoUpdateOneRequiredWithoutImovelNestedInput
+    grupo?: grupoimovelUpdateOneWithoutImovelNestedInput
+    contratolocacao?: contratolocacaoUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutImovelNestedInput
+    propriedadeimovel?: propriedadeimovelUpdateManyWithoutImovelNestedInput
+    memoriacalculo?: memoriacalculoUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUpdateManyWithoutImovelNestedInput
+  }
+
+  export type imovelUncheckedUpdateWithoutInscricaobombeiroInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idEndereco?: IntFieldUpdateOperationsInput | number
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    contratolocacao?: contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput
+    propriedadeimovel?: propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput
+    memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput
+  }
+
+  export type imovelCreateWithoutPropriedadeimovelInput = {
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+    endereco: enderecoCreateNestedOneWithoutImovelInput
+    grupo?: grupoimovelCreateNestedOneWithoutImovelInput
+    contratolocacao?: contratolocacaoCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutImovelInput
+    memoriacalculo?: memoriacalculoCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroCreateNestedManyWithoutImovelInput
+  }
+
+  export type imovelUncheckedCreateWithoutPropriedadeimovelInput = {
+    id?: number
+    idEndereco: number
+    idGrupo?: number | null
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+    contratolocacao?: contratolocacaoUncheckedCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput
+    memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput
   }
 
   export type imovelCreateOrConnectWithoutPropriedadeimovelInput = {
@@ -18973,57 +31119,65 @@ export namespace Prisma {
   }
 
   export type imovelUpdateWithoutPropriedadeimovelInput = {
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
     endereco?: enderecoUpdateOneRequiredWithoutImovelNestedInput
+    grupo?: grupoimovelUpdateOneWithoutImovelNestedInput
     contratolocacao?: contratolocacaoUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutImovelNestedInput
     memoriacalculo?: memoriacalculoUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUpdateManyWithoutImovelNestedInput
   }
 
   export type imovelUncheckedUpdateWithoutPropriedadeimovelInput = {
     id?: IntFieldUpdateOperationsInput | number
     idEndereco?: IntFieldUpdateOperationsInput | number
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
     contratolocacao?: contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput
     memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput
   }
 
   export type imovelCreateWithoutContratolocacaoInput = {
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
     endereco: enderecoCreateNestedOneWithoutImovelInput
+    grupo?: grupoimovelCreateNestedOneWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutImovelInput
     propriedadeimovel?: propriedadeimovelCreateNestedManyWithoutImovelInput
     memoriacalculo?: memoriacalculoCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroCreateNestedManyWithoutImovelInput
   }
 
   export type imovelUncheckedCreateWithoutContratolocacaoInput = {
     id?: number
     idEndereco: number
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
+    idGrupo?: number | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput
     propriedadeimovel?: propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput
     memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput
   }
 
   export type imovelCreateOrConnectWithoutContratolocacaoInput = {
@@ -19044,6 +31198,9 @@ export namespace Prisma {
     grupoParcelamento?: string | null
     numeroParcela?: number | null
     totalParcelas?: number | null
+    idImovel?: number | null
+    grupoReplicacao?: string | null
+    idLocadorDestino?: bigint | number | null
   }
 
   export type despesaUncheckedCreateWithoutContratolocacaoInput = {
@@ -19059,6 +31216,9 @@ export namespace Prisma {
     grupoParcelamento?: string | null
     numeroParcela?: number | null
     totalParcelas?: number | null
+    idImovel?: number | null
+    grupoReplicacao?: string | null
+    idLocadorDestino?: bigint | number | null
   }
 
   export type despesaCreateOrConnectWithoutContratolocacaoInput = {
@@ -19106,6 +31266,7 @@ export namespace Prisma {
   export type memoriacalculoCreateWithoutContratolocacaoInput = {
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -19119,6 +31280,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
     imovel: imovelCreateNestedOneWithoutMemoriacalculoInput
@@ -19130,6 +31293,7 @@ export namespace Prisma {
     idImovel: number
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -19143,6 +31307,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
     itens?: memoriacalculoitemUncheckedCreateNestedManyWithoutMemoriacalculoInput
@@ -19158,6 +31324,79 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type aditivocontratoCreateWithoutContratolocacaoInput = {
+    id?: bigint | number
+    dataInicio: Date | string
+    dataFim: Date | string
+    prorrogacao?: boolean
+    status?: $Enums.status_aditivo_enum
+    arquivo: Bytes
+    criadoEm?: Date | string
+  }
+
+  export type aditivocontratoUncheckedCreateWithoutContratolocacaoInput = {
+    id?: bigint | number
+    dataInicio: Date | string
+    dataFim: Date | string
+    prorrogacao?: boolean
+    status?: $Enums.status_aditivo_enum
+    arquivo: Bytes
+    criadoEm?: Date | string
+  }
+
+  export type aditivocontratoCreateOrConnectWithoutContratolocacaoInput = {
+    where: aditivocontratoWhereUniqueInput
+    create: XOR<aditivocontratoCreateWithoutContratolocacaoInput, aditivocontratoUncheckedCreateWithoutContratolocacaoInput>
+  }
+
+  export type aditivocontratoCreateManyContratolocacaoInputEnvelope = {
+    data: aditivocontratoCreateManyContratolocacaoInput | aditivocontratoCreateManyContratolocacaoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type locatarioadicionalCreateWithoutContratolocacaoInput = {
+    id?: bigint | number
+    idLocatario: bigint | number
+    criadoEm?: Date | string
+  }
+
+  export type locatarioadicionalUncheckedCreateWithoutContratolocacaoInput = {
+    id?: bigint | number
+    idLocatario: bigint | number
+    criadoEm?: Date | string
+  }
+
+  export type locatarioadicionalCreateOrConnectWithoutContratolocacaoInput = {
+    where: locatarioadicionalWhereUniqueInput
+    create: XOR<locatarioadicionalCreateWithoutContratolocacaoInput, locatarioadicionalUncheckedCreateWithoutContratolocacaoInput>
+  }
+
+  export type locatarioadicionalCreateManyContratolocacaoInputEnvelope = {
+    data: locatarioadicionalCreateManyContratolocacaoInput | locatarioadicionalCreateManyContratolocacaoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type contratoimoveladicionalCreateWithoutContratolocacaoInput = {
+    criadoEm?: Date | string
+    imovel: imovelCreateNestedOneWithoutContratoimoveladicionalInput
+  }
+
+  export type contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput = {
+    id?: number
+    idImovel: number
+    criadoEm?: Date | string
+  }
+
+  export type contratoimoveladicionalCreateOrConnectWithoutContratolocacaoInput = {
+    where: contratoimoveladicionalWhereUniqueInput
+    create: XOR<contratoimoveladicionalCreateWithoutContratolocacaoInput, contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput>
+  }
+
+  export type contratoimoveladicionalCreateManyContratolocacaoInputEnvelope = {
+    data: contratoimoveladicionalCreateManyContratolocacaoInput | contratoimoveladicionalCreateManyContratolocacaoInput[]
+    skipDuplicates?: boolean
+  }
+
   export type imovelUpsertWithoutContratolocacaoInput = {
     update: XOR<imovelUpdateWithoutContratolocacaoInput, imovelUncheckedUpdateWithoutContratolocacaoInput>
     create: XOR<imovelCreateWithoutContratolocacaoInput, imovelUncheckedCreateWithoutContratolocacaoInput>
@@ -19170,30 +31409,34 @@ export namespace Prisma {
   }
 
   export type imovelUpdateWithoutContratolocacaoInput = {
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
     endereco?: enderecoUpdateOneRequiredWithoutImovelNestedInput
+    grupo?: grupoimovelUpdateOneWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutImovelNestedInput
     propriedadeimovel?: propriedadeimovelUpdateManyWithoutImovelNestedInput
     memoriacalculo?: memoriacalculoUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUpdateManyWithoutImovelNestedInput
   }
 
   export type imovelUncheckedUpdateWithoutContratolocacaoInput = {
     id?: IntFieldUpdateOperationsInput | number
     idEndereco?: IntFieldUpdateOperationsInput | number
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput
     propriedadeimovel?: propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput
     memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput
   }
 
   export type despesaUpsertWithWhereUniqueWithoutContratolocacaoInput = {
@@ -19229,6 +31472,9 @@ export namespace Prisma {
     grupoParcelamento?: StringNullableFilter<"despesa"> | string | null
     numeroParcela?: IntNullableFilter<"despesa"> | number | null
     totalParcelas?: IntNullableFilter<"despesa"> | number | null
+    idImovel?: IntNullableFilter<"despesa"> | number | null
+    grupoReplicacao?: StringNullableFilter<"despesa"> | string | null
+    idLocadorDestino?: BigIntNullableFilter<"despesa"> | bigint | number | null
   }
 
   export type reajustecontratoUpsertWithWhereUniqueWithoutContratolocacaoInput = {
@@ -19278,6 +31524,480 @@ export namespace Prisma {
     data: XOR<memoriacalculoUpdateManyMutationInput, memoriacalculoUncheckedUpdateManyWithoutContratolocacaoInput>
   }
 
+  export type aditivocontratoUpsertWithWhereUniqueWithoutContratolocacaoInput = {
+    where: aditivocontratoWhereUniqueInput
+    update: XOR<aditivocontratoUpdateWithoutContratolocacaoInput, aditivocontratoUncheckedUpdateWithoutContratolocacaoInput>
+    create: XOR<aditivocontratoCreateWithoutContratolocacaoInput, aditivocontratoUncheckedCreateWithoutContratolocacaoInput>
+  }
+
+  export type aditivocontratoUpdateWithWhereUniqueWithoutContratolocacaoInput = {
+    where: aditivocontratoWhereUniqueInput
+    data: XOR<aditivocontratoUpdateWithoutContratolocacaoInput, aditivocontratoUncheckedUpdateWithoutContratolocacaoInput>
+  }
+
+  export type aditivocontratoUpdateManyWithWhereWithoutContratolocacaoInput = {
+    where: aditivocontratoScalarWhereInput
+    data: XOR<aditivocontratoUpdateManyMutationInput, aditivocontratoUncheckedUpdateManyWithoutContratolocacaoInput>
+  }
+
+  export type aditivocontratoScalarWhereInput = {
+    AND?: aditivocontratoScalarWhereInput | aditivocontratoScalarWhereInput[]
+    OR?: aditivocontratoScalarWhereInput[]
+    NOT?: aditivocontratoScalarWhereInput | aditivocontratoScalarWhereInput[]
+    id?: BigIntFilter<"aditivocontrato"> | bigint | number
+    idContrato?: BigIntFilter<"aditivocontrato"> | bigint | number
+    dataInicio?: DateTimeFilter<"aditivocontrato"> | Date | string
+    dataFim?: DateTimeFilter<"aditivocontrato"> | Date | string
+    prorrogacao?: BoolFilter<"aditivocontrato"> | boolean
+    status?: Enumstatus_aditivo_enumFilter<"aditivocontrato"> | $Enums.status_aditivo_enum
+    arquivo?: BytesFilter<"aditivocontrato"> | Bytes
+    criadoEm?: DateTimeFilter<"aditivocontrato"> | Date | string
+  }
+
+  export type locatarioadicionalUpsertWithWhereUniqueWithoutContratolocacaoInput = {
+    where: locatarioadicionalWhereUniqueInput
+    update: XOR<locatarioadicionalUpdateWithoutContratolocacaoInput, locatarioadicionalUncheckedUpdateWithoutContratolocacaoInput>
+    create: XOR<locatarioadicionalCreateWithoutContratolocacaoInput, locatarioadicionalUncheckedCreateWithoutContratolocacaoInput>
+  }
+
+  export type locatarioadicionalUpdateWithWhereUniqueWithoutContratolocacaoInput = {
+    where: locatarioadicionalWhereUniqueInput
+    data: XOR<locatarioadicionalUpdateWithoutContratolocacaoInput, locatarioadicionalUncheckedUpdateWithoutContratolocacaoInput>
+  }
+
+  export type locatarioadicionalUpdateManyWithWhereWithoutContratolocacaoInput = {
+    where: locatarioadicionalScalarWhereInput
+    data: XOR<locatarioadicionalUpdateManyMutationInput, locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoInput>
+  }
+
+  export type locatarioadicionalScalarWhereInput = {
+    AND?: locatarioadicionalScalarWhereInput | locatarioadicionalScalarWhereInput[]
+    OR?: locatarioadicionalScalarWhereInput[]
+    NOT?: locatarioadicionalScalarWhereInput | locatarioadicionalScalarWhereInput[]
+    id?: BigIntFilter<"locatarioadicional"> | bigint | number
+    idContrato?: BigIntFilter<"locatarioadicional"> | bigint | number
+    idLocatario?: BigIntFilter<"locatarioadicional"> | bigint | number
+    criadoEm?: DateTimeFilter<"locatarioadicional"> | Date | string
+  }
+
+  export type contratoimoveladicionalUpsertWithWhereUniqueWithoutContratolocacaoInput = {
+    where: contratoimoveladicionalWhereUniqueInput
+    update: XOR<contratoimoveladicionalUpdateWithoutContratolocacaoInput, contratoimoveladicionalUncheckedUpdateWithoutContratolocacaoInput>
+    create: XOR<contratoimoveladicionalCreateWithoutContratolocacaoInput, contratoimoveladicionalUncheckedCreateWithoutContratolocacaoInput>
+  }
+
+  export type contratoimoveladicionalUpdateWithWhereUniqueWithoutContratolocacaoInput = {
+    where: contratoimoveladicionalWhereUniqueInput
+    data: XOR<contratoimoveladicionalUpdateWithoutContratolocacaoInput, contratoimoveladicionalUncheckedUpdateWithoutContratolocacaoInput>
+  }
+
+  export type contratoimoveladicionalUpdateManyWithWhereWithoutContratolocacaoInput = {
+    where: contratoimoveladicionalScalarWhereInput
+    data: XOR<contratoimoveladicionalUpdateManyMutationInput, contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoInput>
+  }
+
+  export type contratolocacaoCreateWithoutContratoimoveladicionalInput = {
+    id?: bigint | number
+    nome?: string | null
+    idLocador: bigint | number
+    idLocatario: bigint | number
+    dataInicio: Date | string
+    dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
+    dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    status?: $Enums.status_contrato_enum
+    contratoDigitalizado?: Bytes | null
+    comissao: Decimal | DecimalJsLike | number | string
+    imovel: imovelCreateNestedOneWithoutContratolocacaoInput
+    despesa?: despesaCreateNestedManyWithoutContratolocacaoInput
+    reajustecontrato?: reajustecontratoCreateNestedManyWithoutContratolocacaoInput
+    memoriacalculo?: memoriacalculoCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalCreateNestedManyWithoutContratolocacaoInput
+  }
+
+  export type contratolocacaoUncheckedCreateWithoutContratoimoveladicionalInput = {
+    id?: bigint | number
+    nome?: string | null
+    idImovel: number
+    idLocador: bigint | number
+    idLocatario: bigint | number
+    dataInicio: Date | string
+    dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
+    dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    status?: $Enums.status_contrato_enum
+    contratoDigitalizado?: Bytes | null
+    comissao: Decimal | DecimalJsLike | number | string
+    despesa?: despesaUncheckedCreateNestedManyWithoutContratolocacaoInput
+    reajustecontrato?: reajustecontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+  }
+
+  export type contratolocacaoCreateOrConnectWithoutContratoimoveladicionalInput = {
+    where: contratolocacaoWhereUniqueInput
+    create: XOR<contratolocacaoCreateWithoutContratoimoveladicionalInput, contratolocacaoUncheckedCreateWithoutContratoimoveladicionalInput>
+  }
+
+  export type imovelCreateWithoutContratoimoveladicionalInput = {
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+    endereco: enderecoCreateNestedOneWithoutImovelInput
+    grupo?: grupoimovelCreateNestedOneWithoutImovelInput
+    contratolocacao?: contratolocacaoCreateNestedManyWithoutImovelInput
+    propriedadeimovel?: propriedadeimovelCreateNestedManyWithoutImovelInput
+    memoriacalculo?: memoriacalculoCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroCreateNestedManyWithoutImovelInput
+  }
+
+  export type imovelUncheckedCreateWithoutContratoimoveladicionalInput = {
+    id?: number
+    idEndereco: number
+    idGrupo?: number | null
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+    contratolocacao?: contratolocacaoUncheckedCreateNestedManyWithoutImovelInput
+    propriedadeimovel?: propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput
+    memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput
+  }
+
+  export type imovelCreateOrConnectWithoutContratoimoveladicionalInput = {
+    where: imovelWhereUniqueInput
+    create: XOR<imovelCreateWithoutContratoimoveladicionalInput, imovelUncheckedCreateWithoutContratoimoveladicionalInput>
+  }
+
+  export type contratolocacaoUpsertWithoutContratoimoveladicionalInput = {
+    update: XOR<contratolocacaoUpdateWithoutContratoimoveladicionalInput, contratolocacaoUncheckedUpdateWithoutContratoimoveladicionalInput>
+    create: XOR<contratolocacaoCreateWithoutContratoimoveladicionalInput, contratolocacaoUncheckedCreateWithoutContratoimoveladicionalInput>
+    where?: contratolocacaoWhereInput
+  }
+
+  export type contratolocacaoUpdateToOneWithWhereWithoutContratoimoveladicionalInput = {
+    where?: contratolocacaoWhereInput
+    data: XOR<contratolocacaoUpdateWithoutContratoimoveladicionalInput, contratolocacaoUncheckedUpdateWithoutContratoimoveladicionalInput>
+  }
+
+  export type contratolocacaoUpdateWithoutContratoimoveladicionalInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
+    dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
+    contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    imovel?: imovelUpdateOneRequiredWithoutContratolocacaoNestedInput
+    despesa?: despesaUpdateManyWithoutContratolocacaoNestedInput
+    reajustecontrato?: reajustecontratoUpdateManyWithoutContratolocacaoNestedInput
+    memoriacalculo?: memoriacalculoUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUpdateManyWithoutContratolocacaoNestedInput
+  }
+
+  export type contratolocacaoUncheckedUpdateWithoutContratoimoveladicionalInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    idImovel?: IntFieldUpdateOperationsInput | number
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
+    dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
+    contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    despesa?: despesaUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    reajustecontrato?: reajustecontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+  }
+
+  export type imovelUpsertWithoutContratoimoveladicionalInput = {
+    update: XOR<imovelUpdateWithoutContratoimoveladicionalInput, imovelUncheckedUpdateWithoutContratoimoveladicionalInput>
+    create: XOR<imovelCreateWithoutContratoimoveladicionalInput, imovelUncheckedCreateWithoutContratoimoveladicionalInput>
+    where?: imovelWhereInput
+  }
+
+  export type imovelUpdateToOneWithWhereWithoutContratoimoveladicionalInput = {
+    where?: imovelWhereInput
+    data: XOR<imovelUpdateWithoutContratoimoveladicionalInput, imovelUncheckedUpdateWithoutContratoimoveladicionalInput>
+  }
+
+  export type imovelUpdateWithoutContratoimoveladicionalInput = {
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    endereco?: enderecoUpdateOneRequiredWithoutImovelNestedInput
+    grupo?: grupoimovelUpdateOneWithoutImovelNestedInput
+    contratolocacao?: contratolocacaoUpdateManyWithoutImovelNestedInput
+    propriedadeimovel?: propriedadeimovelUpdateManyWithoutImovelNestedInput
+    memoriacalculo?: memoriacalculoUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUpdateManyWithoutImovelNestedInput
+  }
+
+  export type imovelUncheckedUpdateWithoutContratoimoveladicionalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idEndereco?: IntFieldUpdateOperationsInput | number
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    contratolocacao?: contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput
+    propriedadeimovel?: propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput
+    memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput
+  }
+
+  export type contratolocacaoCreateWithoutLocatarioadicionalInput = {
+    id?: bigint | number
+    nome?: string | null
+    idLocador: bigint | number
+    idLocatario: bigint | number
+    dataInicio: Date | string
+    dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
+    dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    status?: $Enums.status_contrato_enum
+    contratoDigitalizado?: Bytes | null
+    comissao: Decimal | DecimalJsLike | number | string
+    imovel: imovelCreateNestedOneWithoutContratolocacaoInput
+    despesa?: despesaCreateNestedManyWithoutContratolocacaoInput
+    reajustecontrato?: reajustecontratoCreateNestedManyWithoutContratolocacaoInput
+    memoriacalculo?: memoriacalculoCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutContratolocacaoInput
+  }
+
+  export type contratolocacaoUncheckedCreateWithoutLocatarioadicionalInput = {
+    id?: bigint | number
+    nome?: string | null
+    idImovel: number
+    idLocador: bigint | number
+    idLocatario: bigint | number
+    dataInicio: Date | string
+    dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
+    dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    status?: $Enums.status_contrato_enum
+    contratoDigitalizado?: Bytes | null
+    comissao: Decimal | DecimalJsLike | number | string
+    despesa?: despesaUncheckedCreateNestedManyWithoutContratolocacaoInput
+    reajustecontrato?: reajustecontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+  }
+
+  export type contratolocacaoCreateOrConnectWithoutLocatarioadicionalInput = {
+    where: contratolocacaoWhereUniqueInput
+    create: XOR<contratolocacaoCreateWithoutLocatarioadicionalInput, contratolocacaoUncheckedCreateWithoutLocatarioadicionalInput>
+  }
+
+  export type contratolocacaoUpsertWithoutLocatarioadicionalInput = {
+    update: XOR<contratolocacaoUpdateWithoutLocatarioadicionalInput, contratolocacaoUncheckedUpdateWithoutLocatarioadicionalInput>
+    create: XOR<contratolocacaoCreateWithoutLocatarioadicionalInput, contratolocacaoUncheckedCreateWithoutLocatarioadicionalInput>
+    where?: contratolocacaoWhereInput
+  }
+
+  export type contratolocacaoUpdateToOneWithWhereWithoutLocatarioadicionalInput = {
+    where?: contratolocacaoWhereInput
+    data: XOR<contratolocacaoUpdateWithoutLocatarioadicionalInput, contratolocacaoUncheckedUpdateWithoutLocatarioadicionalInput>
+  }
+
+  export type contratolocacaoUpdateWithoutLocatarioadicionalInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
+    dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
+    contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    imovel?: imovelUpdateOneRequiredWithoutContratolocacaoNestedInput
+    despesa?: despesaUpdateManyWithoutContratolocacaoNestedInput
+    reajustecontrato?: reajustecontratoUpdateManyWithoutContratolocacaoNestedInput
+    memoriacalculo?: memoriacalculoUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutContratolocacaoNestedInput
+  }
+
+  export type contratolocacaoUncheckedUpdateWithoutLocatarioadicionalInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    idImovel?: IntFieldUpdateOperationsInput | number
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
+    dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
+    contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    despesa?: despesaUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    reajustecontrato?: reajustecontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+  }
+
+  export type contratolocacaoCreateWithoutAditivocontratoInput = {
+    id?: bigint | number
+    nome?: string | null
+    idLocador: bigint | number
+    idLocatario: bigint | number
+    dataInicio: Date | string
+    dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
+    dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    status?: $Enums.status_contrato_enum
+    contratoDigitalizado?: Bytes | null
+    comissao: Decimal | DecimalJsLike | number | string
+    imovel: imovelCreateNestedOneWithoutContratolocacaoInput
+    despesa?: despesaCreateNestedManyWithoutContratolocacaoInput
+    reajustecontrato?: reajustecontratoCreateNestedManyWithoutContratolocacaoInput
+    memoriacalculo?: memoriacalculoCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutContratolocacaoInput
+  }
+
+  export type contratolocacaoUncheckedCreateWithoutAditivocontratoInput = {
+    id?: bigint | number
+    nome?: string | null
+    idImovel: number
+    idLocador: bigint | number
+    idLocatario: bigint | number
+    dataInicio: Date | string
+    dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
+    dataReajuste?: Date | string | null
+    periodicidade?: $Enums.periodicidade_reajuste_enum
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    status?: $Enums.status_contrato_enum
+    contratoDigitalizado?: Bytes | null
+    comissao: Decimal | DecimalJsLike | number | string
+    despesa?: despesaUncheckedCreateNestedManyWithoutContratolocacaoInput
+    reajustecontrato?: reajustecontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+  }
+
+  export type contratolocacaoCreateOrConnectWithoutAditivocontratoInput = {
+    where: contratolocacaoWhereUniqueInput
+    create: XOR<contratolocacaoCreateWithoutAditivocontratoInput, contratolocacaoUncheckedCreateWithoutAditivocontratoInput>
+  }
+
+  export type contratolocacaoUpsertWithoutAditivocontratoInput = {
+    update: XOR<contratolocacaoUpdateWithoutAditivocontratoInput, contratolocacaoUncheckedUpdateWithoutAditivocontratoInput>
+    create: XOR<contratolocacaoCreateWithoutAditivocontratoInput, contratolocacaoUncheckedCreateWithoutAditivocontratoInput>
+    where?: contratolocacaoWhereInput
+  }
+
+  export type contratolocacaoUpdateToOneWithWhereWithoutAditivocontratoInput = {
+    where?: contratolocacaoWhereInput
+    data: XOR<contratolocacaoUpdateWithoutAditivocontratoInput, contratolocacaoUncheckedUpdateWithoutAditivocontratoInput>
+  }
+
+  export type contratolocacaoUpdateWithoutAditivocontratoInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
+    dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
+    contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    imovel?: imovelUpdateOneRequiredWithoutContratolocacaoNestedInput
+    despesa?: despesaUpdateManyWithoutContratolocacaoNestedInput
+    reajustecontrato?: reajustecontratoUpdateManyWithoutContratolocacaoNestedInput
+    memoriacalculo?: memoriacalculoUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutContratolocacaoNestedInput
+  }
+
+  export type contratolocacaoUncheckedUpdateWithoutAditivocontratoInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    idImovel?: IntFieldUpdateOperationsInput | number
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
+    dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
+    contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    despesa?: despesaUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    reajustecontrato?: reajustecontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+  }
+
   export type contratolocacaoCreateWithoutReajustecontratoInput = {
     id?: bigint | number
     nome?: string | null
@@ -19285,6 +32005,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -19294,6 +32016,9 @@ export namespace Prisma {
     imovel: imovelCreateNestedOneWithoutContratolocacaoInput
     despesa?: despesaCreateNestedManyWithoutContratolocacaoInput
     memoriacalculo?: memoriacalculoCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoUncheckedCreateWithoutReajustecontratoInput = {
@@ -19304,6 +32029,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -19312,6 +32039,9 @@ export namespace Prisma {
     comissao: Decimal | DecimalJsLike | number | string
     despesa?: despesaUncheckedCreateNestedManyWithoutContratolocacaoInput
     memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoCreateOrConnectWithoutReajustecontratoInput = {
@@ -19337,6 +32067,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19346,6 +32078,9 @@ export namespace Prisma {
     imovel?: imovelUpdateOneRequiredWithoutContratolocacaoNestedInput
     despesa?: despesaUpdateManyWithoutContratolocacaoNestedInput
     memoriacalculo?: memoriacalculoUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type contratolocacaoUncheckedUpdateWithoutReajustecontratoInput = {
@@ -19356,6 +32091,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19364,6 +32101,9 @@ export namespace Prisma {
     comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     despesa?: despesaUncheckedUpdateManyWithoutContratolocacaoNestedInput
     memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type contratolocacaoCreateWithoutMemoriacalculoInput = {
@@ -19373,6 +32113,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -19382,6 +32124,9 @@ export namespace Prisma {
     imovel: imovelCreateNestedOneWithoutContratolocacaoInput
     despesa?: despesaCreateNestedManyWithoutContratolocacaoInput
     reajustecontrato?: reajustecontratoCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoUncheckedCreateWithoutMemoriacalculoInput = {
@@ -19392,6 +32137,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -19400,6 +32147,9 @@ export namespace Prisma {
     comissao: Decimal | DecimalJsLike | number | string
     despesa?: despesaUncheckedCreateNestedManyWithoutContratolocacaoInput
     reajustecontrato?: reajustecontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoCreateOrConnectWithoutMemoriacalculoInput = {
@@ -19408,30 +32158,34 @@ export namespace Prisma {
   }
 
   export type imovelCreateWithoutMemoriacalculoInput = {
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
     endereco: enderecoCreateNestedOneWithoutImovelInput
+    grupo?: grupoimovelCreateNestedOneWithoutImovelInput
     contratolocacao?: contratolocacaoCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutImovelInput
     propriedadeimovel?: propriedadeimovelCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroCreateNestedManyWithoutImovelInput
   }
 
   export type imovelUncheckedCreateWithoutMemoriacalculoInput = {
     id?: number
     idEndereco: number
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
+    idGrupo?: number | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
     tipologia: $Enums.tipologia_enum
     status: $Enums.status_imovel_enum
     contratolocacao?: contratolocacaoUncheckedCreateNestedManyWithoutImovelInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutImovelInput
     propriedadeimovel?: propriedadeimovelUncheckedCreateNestedManyWithoutImovelInput
+    inscricaoiptu?: inscricaoiptuUncheckedCreateNestedManyWithoutImovelInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedCreateNestedManyWithoutImovelInput
   }
 
   export type imovelCreateOrConnectWithoutMemoriacalculoInput = {
@@ -19496,6 +32250,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19505,6 +32261,9 @@ export namespace Prisma {
     imovel?: imovelUpdateOneRequiredWithoutContratolocacaoNestedInput
     despesa?: despesaUpdateManyWithoutContratolocacaoNestedInput
     reajustecontrato?: reajustecontratoUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type contratolocacaoUncheckedUpdateWithoutMemoriacalculoInput = {
@@ -19515,6 +32274,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19523,6 +32284,9 @@ export namespace Prisma {
     comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     despesa?: despesaUncheckedUpdateManyWithoutContratolocacaoNestedInput
     reajustecontrato?: reajustecontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type imovelUpsertWithoutMemoriacalculoInput = {
@@ -19537,30 +32301,34 @@ export namespace Prisma {
   }
 
   export type imovelUpdateWithoutMemoriacalculoInput = {
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
     endereco?: enderecoUpdateOneRequiredWithoutImovelNestedInput
+    grupo?: grupoimovelUpdateOneWithoutImovelNestedInput
     contratolocacao?: contratolocacaoUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutImovelNestedInput
     propriedadeimovel?: propriedadeimovelUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUpdateManyWithoutImovelNestedInput
   }
 
   export type imovelUncheckedUpdateWithoutMemoriacalculoInput = {
     id?: IntFieldUpdateOperationsInput | number
     idEndereco?: IntFieldUpdateOperationsInput | number
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
     contratolocacao?: contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput
     propriedadeimovel?: propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput
   }
 
   export type memoriacalculoitemUpsertWithWhereUniqueWithoutMemoriacalculoInput = {
@@ -19601,6 +32369,7 @@ export namespace Prisma {
   export type memoriacalculoCreateWithoutItensInput = {
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -19614,6 +32383,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
     contratolocacao: contratolocacaoCreateNestedOneWithoutMemoriacalculoInput
@@ -19626,6 +32397,7 @@ export namespace Prisma {
     idImovel: number
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -19639,6 +32411,8 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
   }
@@ -19662,6 +32436,7 @@ export namespace Prisma {
   export type memoriacalculoUpdateWithoutItensInput = {
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -19675,6 +32450,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     contratolocacao?: contratolocacaoUpdateOneRequiredWithoutMemoriacalculoNestedInput
@@ -19687,6 +32464,7 @@ export namespace Prisma {
     idImovel?: IntFieldUpdateOperationsInput | number
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -19700,6 +32478,177 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type memoriagrupoitemCreateWithoutMemoriagrupoInput = {
+    idLocador: bigint | number
+    nomeLocador: string
+    documentoLocador?: string | null
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    valorReembolsos?: Decimal | DecimalJsLike | number | string
+    valorDescontos?: Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
+    valorAPagar: Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput = {
+    id?: number
+    idLocador: bigint | number
+    nomeLocador: string
+    documentoLocador?: string | null
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    valorReembolsos?: Decimal | DecimalJsLike | number | string
+    valorDescontos?: Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
+    valorAPagar: Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemCreateOrConnectWithoutMemoriagrupoInput = {
+    where: memoriagrupoitemWhereUniqueInput
+    create: XOR<memoriagrupoitemCreateWithoutMemoriagrupoInput, memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput>
+  }
+
+  export type memoriagrupoitemCreateManyMemoriagrupoInputEnvelope = {
+    data: memoriagrupoitemCreateManyMemoriagrupoInput | memoriagrupoitemCreateManyMemoriagrupoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type memoriagrupoitemUpsertWithWhereUniqueWithoutMemoriagrupoInput = {
+    where: memoriagrupoitemWhereUniqueInput
+    update: XOR<memoriagrupoitemUpdateWithoutMemoriagrupoInput, memoriagrupoitemUncheckedUpdateWithoutMemoriagrupoInput>
+    create: XOR<memoriagrupoitemCreateWithoutMemoriagrupoInput, memoriagrupoitemUncheckedCreateWithoutMemoriagrupoInput>
+  }
+
+  export type memoriagrupoitemUpdateWithWhereUniqueWithoutMemoriagrupoInput = {
+    where: memoriagrupoitemWhereUniqueInput
+    data: XOR<memoriagrupoitemUpdateWithoutMemoriagrupoInput, memoriagrupoitemUncheckedUpdateWithoutMemoriagrupoInput>
+  }
+
+  export type memoriagrupoitemUpdateManyWithWhereWithoutMemoriagrupoInput = {
+    where: memoriagrupoitemScalarWhereInput
+    data: XOR<memoriagrupoitemUpdateManyMutationInput, memoriagrupoitemUncheckedUpdateManyWithoutMemoriagrupoInput>
+  }
+
+  export type memoriagrupoitemScalarWhereInput = {
+    AND?: memoriagrupoitemScalarWhereInput | memoriagrupoitemScalarWhereInput[]
+    OR?: memoriagrupoitemScalarWhereInput[]
+    NOT?: memoriagrupoitemScalarWhereInput | memoriagrupoitemScalarWhereInput[]
+    id?: IntFilter<"memoriagrupoitem"> | number
+    idMemoriaGrupo?: IntFilter<"memoriagrupoitem"> | number
+    idLocador?: BigIntFilter<"memoriagrupoitem"> | bigint | number
+    nomeLocador?: StringFilter<"memoriagrupoitem"> | string
+    documentoLocador?: StringNullableFilter<"memoriagrupoitem"> | string | null
+    valorAluguel?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    valorIrrf?: DecimalNullableFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFilter<"memoriagrupoitem"> | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: JsonNullableFilter<"memoriagrupoitem">
+  }
+
+  export type memoriagrupoCreateWithoutItensInput = {
+    idGrupo: number
+    nomeGrupo: string
+    competencia: Date | string
+    totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
+    detalhamento: JsonNullValueInput | InputJsonValue
+    contaDescricao?: string | null
+    contaBanco?: string | null
+    contaAgencia?: string | null
+    contaNumero?: string | null
+    contaTipoChavePix?: string | null
+    contaChavePix?: string | null
+    contaTitular?: string | null
+    contaDocumentoTitular?: string | null
+    geradoPorUsuarioId: number
+    criadoEm?: Date | string
+  }
+
+  export type memoriagrupoUncheckedCreateWithoutItensInput = {
+    id?: number
+    idGrupo: number
+    nomeGrupo: string
+    competencia: Date | string
+    totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
+    detalhamento: JsonNullValueInput | InputJsonValue
+    contaDescricao?: string | null
+    contaBanco?: string | null
+    contaAgencia?: string | null
+    contaNumero?: string | null
+    contaTipoChavePix?: string | null
+    contaChavePix?: string | null
+    contaTitular?: string | null
+    contaDocumentoTitular?: string | null
+    geradoPorUsuarioId: number
+    criadoEm?: Date | string
+  }
+
+  export type memoriagrupoCreateOrConnectWithoutItensInput = {
+    where: memoriagrupoWhereUniqueInput
+    create: XOR<memoriagrupoCreateWithoutItensInput, memoriagrupoUncheckedCreateWithoutItensInput>
+  }
+
+  export type memoriagrupoUpsertWithoutItensInput = {
+    update: XOR<memoriagrupoUpdateWithoutItensInput, memoriagrupoUncheckedUpdateWithoutItensInput>
+    create: XOR<memoriagrupoCreateWithoutItensInput, memoriagrupoUncheckedCreateWithoutItensInput>
+    where?: memoriagrupoWhereInput
+  }
+
+  export type memoriagrupoUpdateToOneWithWhereWithoutItensInput = {
+    where?: memoriagrupoWhereInput
+    data: XOR<memoriagrupoUpdateWithoutItensInput, memoriagrupoUncheckedUpdateWithoutItensInput>
+  }
+
+  export type memoriagrupoUpdateWithoutItensInput = {
+    idGrupo?: IntFieldUpdateOperationsInput | number
+    nomeGrupo?: StringFieldUpdateOperationsInput | string
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonNullValueInput | InputJsonValue
+    contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
+    contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
+    contaAgencia?: NullableStringFieldUpdateOperationsInput | string | null
+    contaNumero?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTipoChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    contaDocumentoTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type memoriagrupoUncheckedUpdateWithoutItensInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idGrupo?: IntFieldUpdateOperationsInput | number
+    nomeGrupo?: StringFieldUpdateOperationsInput | string
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhamento?: JsonNullValueInput | InputJsonValue
+    contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
+    contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
+    contaAgencia?: NullableStringFieldUpdateOperationsInput | string | null
+    contaNumero?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTipoChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaChavePix?: NullableStringFieldUpdateOperationsInput | string | null
+    contaTitular?: NullableStringFieldUpdateOperationsInput | string | null
+    contaDocumentoTitular?: NullableStringFieldUpdateOperationsInput | string | null
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -19711,6 +32660,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -19720,6 +32671,9 @@ export namespace Prisma {
     imovel: imovelCreateNestedOneWithoutContratolocacaoInput
     reajustecontrato?: reajustecontratoCreateNestedManyWithoutContratolocacaoInput
     memoriacalculo?: memoriacalculoCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoUncheckedCreateWithoutDespesaInput = {
@@ -19730,6 +32684,8 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
@@ -19738,6 +32694,9 @@ export namespace Prisma {
     comissao: Decimal | DecimalJsLike | number | string
     reajustecontrato?: reajustecontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
     memoriacalculo?: memoriacalculoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    aditivocontrato?: aditivocontratoUncheckedCreateNestedManyWithoutContratolocacaoInput
+    locatarioadicional?: locatarioadicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedCreateNestedManyWithoutContratolocacaoInput
   }
 
   export type contratolocacaoCreateOrConnectWithoutDespesaInput = {
@@ -19763,6 +32722,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19772,6 +32733,9 @@ export namespace Prisma {
     imovel?: imovelUpdateOneRequiredWithoutContratolocacaoNestedInput
     reajustecontrato?: reajustecontratoUpdateManyWithoutContratolocacaoNestedInput
     memoriacalculo?: memoriacalculoUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type contratolocacaoUncheckedUpdateWithoutDespesaInput = {
@@ -19782,6 +32746,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19790,6 +32756,9 @@ export namespace Prisma {
     comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     reajustecontrato?: reajustecontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
     memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type faixairrfCreateWithoutTabelairrfInput = {
@@ -19920,8 +32889,7 @@ export namespace Prisma {
 
   export type imovelCreateManyEnderecoInput = {
     id?: number
-    inscricaoIPTU?: string | null
-    inscricaoBombeiro?: string | null
+    idGrupo?: number | null
     metragem?: string | null
     dataCadastro?: Date | string
     classificacao: $Enums.classificacao_enum
@@ -19930,36 +32898,39 @@ export namespace Prisma {
   }
 
   export type imovelUpdateWithoutEnderecoInput = {
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    grupo?: grupoimovelUpdateOneWithoutImovelNestedInput
     contratolocacao?: contratolocacaoUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutImovelNestedInput
     propriedadeimovel?: propriedadeimovelUpdateManyWithoutImovelNestedInput
     memoriacalculo?: memoriacalculoUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUpdateManyWithoutImovelNestedInput
   }
 
   export type imovelUncheckedUpdateWithoutEnderecoInput = {
     id?: IntFieldUpdateOperationsInput | number
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
     tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
     status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
     contratolocacao?: contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput
     propriedadeimovel?: propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput
     memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput
   }
 
   export type imovelUncheckedUpdateManyWithoutEnderecoInput = {
     id?: IntFieldUpdateOperationsInput | number
-    inscricaoIPTU?: NullableStringFieldUpdateOperationsInput | string | null
-    inscricaoBombeiro?: NullableStringFieldUpdateOperationsInput | string | null
+    idGrupo?: NullableIntFieldUpdateOperationsInput | number | null
     metragem?: NullableStringFieldUpdateOperationsInput | string | null
     dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
     classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
@@ -19974,12 +32945,20 @@ export namespace Prisma {
     idLocatario: bigint | number
     dataInicio: Date | string
     dataFim?: Date | string | null
+    dataFimOriginal?: Date | string | null
+    statusAnteriorInativacao?: $Enums.status_contrato_enum | null
     dataReajuste?: Date | string | null
     periodicidade?: $Enums.periodicidade_reajuste_enum
     valorAluguel: Decimal | DecimalJsLike | number | string
     status?: $Enums.status_contrato_enum
     contratoDigitalizado?: Bytes | null
     comissao: Decimal | DecimalJsLike | number | string
+  }
+
+  export type contratoimoveladicionalCreateManyImovelInput = {
+    id?: number
+    idContrato: bigint | number
+    criadoEm?: Date | string
   }
 
   export type propriedadeimovelCreateManyImovelInput = {
@@ -19993,6 +32972,7 @@ export namespace Prisma {
     idContrato: bigint | number
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -20006,8 +32986,20 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
     criadoEm?: Date | string
+  }
+
+  export type inscricaoiptuCreateManyImovelInput = {
+    id?: number
+    numero: string
+  }
+
+  export type inscricaobombeiroCreateManyImovelInput = {
+    id?: number
+    numero: string
   }
 
   export type contratolocacaoUpdateWithoutImovelInput = {
@@ -20017,6 +33009,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -20026,6 +33020,9 @@ export namespace Prisma {
     despesa?: despesaUpdateManyWithoutContratolocacaoNestedInput
     reajustecontrato?: reajustecontratoUpdateManyWithoutContratolocacaoNestedInput
     memoriacalculo?: memoriacalculoUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type contratolocacaoUncheckedUpdateWithoutImovelInput = {
@@ -20035,6 +33032,8 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -20044,6 +33043,9 @@ export namespace Prisma {
     despesa?: despesaUncheckedUpdateManyWithoutContratolocacaoNestedInput
     reajustecontrato?: reajustecontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
     memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    aditivocontrato?: aditivocontratoUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    locatarioadicional?: locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoNestedInput
   }
 
   export type contratolocacaoUncheckedUpdateManyWithoutImovelInput = {
@@ -20053,12 +33055,31 @@ export namespace Prisma {
     idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
     dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
     dataFim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataFimOriginal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statusAnteriorInativacao?: NullableEnumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum | null
     dataReajuste?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periodicidade?: Enumperiodicidade_reajuste_enumFieldUpdateOperationsInput | $Enums.periodicidade_reajuste_enum
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     status?: Enumstatus_contrato_enumFieldUpdateOperationsInput | $Enums.status_contrato_enum
     contratoDigitalizado?: NullableBytesFieldUpdateOperationsInput | Bytes | null
     comissao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type contratoimoveladicionalUpdateWithoutImovelInput = {
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    contratolocacao?: contratolocacaoUpdateOneRequiredWithoutContratoimoveladicionalNestedInput
+  }
+
+  export type contratoimoveladicionalUncheckedUpdateWithoutImovelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type contratoimoveladicionalUncheckedUpdateManyWithoutImovelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type propriedadeimovelUpdateWithoutImovelInput = {
@@ -20081,6 +33102,7 @@ export namespace Prisma {
   export type memoriacalculoUpdateWithoutImovelInput = {
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20094,6 +33116,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     contratolocacao?: contratolocacaoUpdateOneRequiredWithoutMemoriacalculoNestedInput
@@ -20105,6 +33129,7 @@ export namespace Prisma {
     idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20118,6 +33143,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     itens?: memoriacalculoitemUncheckedUpdateManyWithoutMemoriacalculoNestedInput
@@ -20128,6 +33155,7 @@ export namespace Prisma {
     idContrato?: BigIntFieldUpdateOperationsInput | bigint | number
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20141,8 +33169,89 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type inscricaoiptuUpdateWithoutImovelInput = {
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaoiptuUncheckedUpdateWithoutImovelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaoiptuUncheckedUpdateManyWithoutImovelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaobombeiroUpdateWithoutImovelInput = {
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaobombeiroUncheckedUpdateWithoutImovelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type inscricaobombeiroUncheckedUpdateManyWithoutImovelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    numero?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type imovelCreateManyGrupoInput = {
+    id?: number
+    idEndereco: number
+    metragem?: string | null
+    dataCadastro?: Date | string
+    classificacao: $Enums.classificacao_enum
+    tipologia: $Enums.tipologia_enum
+    status: $Enums.status_imovel_enum
+  }
+
+  export type imovelUpdateWithoutGrupoInput = {
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    endereco?: enderecoUpdateOneRequiredWithoutImovelNestedInput
+    contratolocacao?: contratolocacaoUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUpdateManyWithoutImovelNestedInput
+    propriedadeimovel?: propriedadeimovelUpdateManyWithoutImovelNestedInput
+    memoriacalculo?: memoriacalculoUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUpdateManyWithoutImovelNestedInput
+  }
+
+  export type imovelUncheckedUpdateWithoutGrupoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idEndereco?: IntFieldUpdateOperationsInput | number
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
+    contratolocacao?: contratolocacaoUncheckedUpdateManyWithoutImovelNestedInput
+    contratoimoveladicional?: contratoimoveladicionalUncheckedUpdateManyWithoutImovelNestedInput
+    propriedadeimovel?: propriedadeimovelUncheckedUpdateManyWithoutImovelNestedInput
+    memoriacalculo?: memoriacalculoUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaoiptu?: inscricaoiptuUncheckedUpdateManyWithoutImovelNestedInput
+    inscricaobombeiro?: inscricaobombeiroUncheckedUpdateManyWithoutImovelNestedInput
+  }
+
+  export type imovelUncheckedUpdateManyWithoutGrupoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idEndereco?: IntFieldUpdateOperationsInput | number
+    metragem?: NullableStringFieldUpdateOperationsInput | string | null
+    dataCadastro?: DateTimeFieldUpdateOperationsInput | Date | string
+    classificacao?: Enumclassificacao_enumFieldUpdateOperationsInput | $Enums.classificacao_enum
+    tipologia?: Enumtipologia_enumFieldUpdateOperationsInput | $Enums.tipologia_enum
+    status?: Enumstatus_imovel_enumFieldUpdateOperationsInput | $Enums.status_imovel_enum
   }
 
   export type despesaCreateManyContratolocacaoInput = {
@@ -20158,6 +33267,9 @@ export namespace Prisma {
     grupoParcelamento?: string | null
     numeroParcela?: number | null
     totalParcelas?: number | null
+    idImovel?: number | null
+    grupoReplicacao?: string | null
+    idLocadorDestino?: bigint | number | null
   }
 
   export type reajustecontratoCreateManyContratolocacaoInput = {
@@ -20176,6 +33288,7 @@ export namespace Prisma {
     idImovel: number
     competencia: Date | string
     valorAluguelBase: Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: string | null
     idContaBancaria?: number | null
     contaDescricao?: string | null
     contaBanco?: string | null
@@ -20189,7 +33302,31 @@ export namespace Prisma {
     reajustePercentual?: Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: Decimal | DecimalJsLike | number | string | null
     totalAPagar: Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: boolean
+    valorIrrfRetido?: Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId: number
+    criadoEm?: Date | string
+  }
+
+  export type aditivocontratoCreateManyContratolocacaoInput = {
+    id?: bigint | number
+    dataInicio: Date | string
+    dataFim: Date | string
+    prorrogacao?: boolean
+    status?: $Enums.status_aditivo_enum
+    arquivo: Bytes
+    criadoEm?: Date | string
+  }
+
+  export type locatarioadicionalCreateManyContratolocacaoInput = {
+    id?: bigint | number
+    idLocatario: bigint | number
+    criadoEm?: Date | string
+  }
+
+  export type contratoimoveladicionalCreateManyContratolocacaoInput = {
+    id?: number
+    idImovel: number
     criadoEm?: Date | string
   }
 
@@ -20206,6 +33343,9 @@ export namespace Prisma {
     grupoParcelamento?: NullableStringFieldUpdateOperationsInput | string | null
     numeroParcela?: NullableIntFieldUpdateOperationsInput | number | null
     totalParcelas?: NullableIntFieldUpdateOperationsInput | number | null
+    idImovel?: NullableIntFieldUpdateOperationsInput | number | null
+    grupoReplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocadorDestino?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type despesaUncheckedUpdateWithoutContratolocacaoInput = {
@@ -20221,6 +33361,9 @@ export namespace Prisma {
     grupoParcelamento?: NullableStringFieldUpdateOperationsInput | string | null
     numeroParcela?: NullableIntFieldUpdateOperationsInput | number | null
     totalParcelas?: NullableIntFieldUpdateOperationsInput | number | null
+    idImovel?: NullableIntFieldUpdateOperationsInput | number | null
+    grupoReplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocadorDestino?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type despesaUncheckedUpdateManyWithoutContratolocacaoInput = {
@@ -20236,6 +33379,9 @@ export namespace Prisma {
     grupoParcelamento?: NullableStringFieldUpdateOperationsInput | string | null
     numeroParcela?: NullableIntFieldUpdateOperationsInput | number | null
     totalParcelas?: NullableIntFieldUpdateOperationsInput | number | null
+    idImovel?: NullableIntFieldUpdateOperationsInput | number | null
+    grupoReplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    idLocadorDestino?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type reajustecontratoUpdateWithoutContratolocacaoInput = {
@@ -20274,6 +33420,7 @@ export namespace Prisma {
   export type memoriacalculoUpdateWithoutContratolocacaoInput = {
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20287,6 +33434,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     imovel?: imovelUpdateOneRequiredWithoutMemoriacalculoNestedInput
@@ -20298,6 +33447,7 @@ export namespace Prisma {
     idImovel?: IntFieldUpdateOperationsInput | number
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20311,6 +33461,8 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     itens?: memoriacalculoitemUncheckedUpdateManyWithoutMemoriacalculoNestedInput
@@ -20321,6 +33473,7 @@ export namespace Prisma {
     idImovel?: IntFieldUpdateOperationsInput | number
     competencia?: DateTimeFieldUpdateOperationsInput | Date | string
     valorAluguelBase?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricaoAluguel?: NullableStringFieldUpdateOperationsInput | string | null
     idContaBancaria?: NullableIntFieldUpdateOperationsInput | number | null
     contaDescricao?: NullableStringFieldUpdateOperationsInput | string | null
     contaBanco?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20334,7 +33487,74 @@ export namespace Prisma {
     reajustePercentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     reajusteValorAnterior?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     totalAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    locatarioPessoaJuridica?: BoolFieldUpdateOperationsInput | boolean
+    valorIrrfRetido?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     geradoPorUsuarioId?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type aditivocontratoUpdateWithoutContratolocacaoInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: DateTimeFieldUpdateOperationsInput | Date | string
+    prorrogacao?: BoolFieldUpdateOperationsInput | boolean
+    status?: Enumstatus_aditivo_enumFieldUpdateOperationsInput | $Enums.status_aditivo_enum
+    arquivo?: BytesFieldUpdateOperationsInput | Bytes
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type aditivocontratoUncheckedUpdateWithoutContratolocacaoInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: DateTimeFieldUpdateOperationsInput | Date | string
+    prorrogacao?: BoolFieldUpdateOperationsInput | boolean
+    status?: Enumstatus_aditivo_enumFieldUpdateOperationsInput | $Enums.status_aditivo_enum
+    arquivo?: BytesFieldUpdateOperationsInput | Bytes
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type aditivocontratoUncheckedUpdateManyWithoutContratolocacaoInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    dataInicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataFim?: DateTimeFieldUpdateOperationsInput | Date | string
+    prorrogacao?: BoolFieldUpdateOperationsInput | boolean
+    status?: Enumstatus_aditivo_enumFieldUpdateOperationsInput | $Enums.status_aditivo_enum
+    arquivo?: BytesFieldUpdateOperationsInput | Bytes
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type locatarioadicionalUpdateWithoutContratolocacaoInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type locatarioadicionalUncheckedUpdateWithoutContratolocacaoInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type locatarioadicionalUncheckedUpdateManyWithoutContratolocacaoInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    idLocatario?: BigIntFieldUpdateOperationsInput | bigint | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type contratoimoveladicionalUpdateWithoutContratolocacaoInput = {
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    imovel?: imovelUpdateOneRequiredWithoutContratoimoveladicionalNestedInput
+  }
+
+  export type contratoimoveladicionalUncheckedUpdateWithoutContratolocacaoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idImovel?: IntFieldUpdateOperationsInput | number
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type contratoimoveladicionalUncheckedUpdateManyWithoutContratolocacaoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idImovel?: IntFieldUpdateOperationsInput | number
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -20388,6 +33608,61 @@ export namespace Prisma {
     nomeLocador?: StringFieldUpdateOperationsInput | string
     documentoLocador?: NullableStringFieldUpdateOperationsInput | string | null
     percentualParticipacao?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemCreateManyMemoriagrupoInput = {
+    id?: number
+    idLocador: bigint | number
+    nomeLocador: string
+    documentoLocador?: string | null
+    valorAluguel: Decimal | DecimalJsLike | number | string
+    valorReembolsos?: Decimal | DecimalJsLike | number | string
+    valorDescontos?: Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf: Decimal | DecimalJsLike | number | string
+    valorIrrf?: Decimal | DecimalJsLike | number | string | null
+    valorAPagar: Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemUpdateWithoutMemoriagrupoInput = {
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    nomeLocador?: StringFieldUpdateOperationsInput | string
+    documentoLocador?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemUncheckedUpdateWithoutMemoriagrupoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    nomeLocador?: StringFieldUpdateOperationsInput | string
+    documentoLocador?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    baseCalculoIrrf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorIrrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valorAPagar?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    detalhesExtras?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type memoriagrupoitemUncheckedUpdateManyWithoutMemoriagrupoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idLocador?: BigIntFieldUpdateOperationsInput | bigint | number
+    nomeLocador?: StringFieldUpdateOperationsInput | string
+    documentoLocador?: NullableStringFieldUpdateOperationsInput | string | null
     valorAluguel?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorReembolsos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorDescontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string

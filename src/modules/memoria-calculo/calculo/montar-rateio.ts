@@ -1,26 +1,28 @@
-//Função PURA: dado o aluguel total do imóvel e a lista de proprietários (com seus percentuais), monta o
-//rateio de cada um, soma as despesas extras e os ajustes manuais que se aplicam a cada um, e devolve a
-//base sobre a qual o IRRF de cada proprietário deve ser calculado. Não faz nenhuma chamada de rede nem
-//grava nada — quem chama decide o que fazer com o resultado (inclusive chamar o IRRF depois).
+//Funções PURAS da Memória de Cálculo. Não fazem nenhuma chamada de rede nem gravam nada — quem chama
+//decide o que fazer com o resultado (inclusive chamar o IRRF depois).
+//
+//Regra central: o locatário faz UM depósito integral na conta de depósito escolhida, qualquer que seja o número
+//de proprietários do imóvel. Por isso o TOTAL do depósito (calcularTotalDoDeposito) nunca depende do
+//rateio. O rateio (montarRateio) é só demonstrativo: mostra ao locatário como aquele valor será dividido
+//entre os locadores, pelo percentual de posse de cada um, e fornece a base do IRRF de cada locador.
 
 export interface ProprietarioRateio {
     idLocador: string; //BigInt vem como string do restante do sistema
     percentualParticipacao: number;
 }
 
-export type AplicacaoExtra = 'RATEIO' | 'LOCADOR_ESPECIFICO';
-
+//Despesa extra cobrada nesta memória (IPTU, condomínio, seguro...). Sempre rateada entre os
+//proprietários: o valor é cobrado inteiro do locatário no depósito único.
 export interface DespesaExtraParaRateio {
     idDespesa: string;
     tipo: string;
     descricao: string;
     valor: number;
-    aplicacao: AplicacaoExtra;
-    idLocadorEspecifico?: string; //obrigatório quando aplicacao = LOCADOR_ESPECIFICO
 }
 
+//Abatimento (DESCONTO) ou acréscimo pontual no total a depositar. Não pertence a nenhum proprietário:
+//também é rateado, só para exibição.
 export interface AjusteManualParaRateio {
-    idLocador: string;
     tipo: 'ACRESCIMO' | 'DESCONTO';
     descricao: string;
     valor: number;
@@ -48,30 +50,30 @@ export interface ItemRateio {
 
 const arredondar = (valor: number) => Math.round(valor * 100) / 100;
 
+//Total que o locatário deposita: aluguel + despesas extras + acréscimos − abatimentos. Calculado direto
+//dos valores cheios, e não somando as partes rateadas, para que arredondamentos de centavos por
+//proprietário (ex.: três donos de 33,33%) nunca alterem o valor do depósito.
+export function calcularTotalDoDeposito(
+    valorAluguelBase: number,
+    despesasExtras: DespesaExtraParaRateio[] = [],
+    ajustesManuais: AjusteManualParaRateio[] = [],
+): number {
+    const totalDespesas = despesasExtras.reduce((soma, despesa) => soma + despesa.valor, 0);
+    const totalAjustes = ajustesManuais.reduce(
+        (soma, ajuste) => soma + (ajuste.tipo === 'DESCONTO' ? -ajuste.valor : ajuste.valor),
+        0,
+    );
+
+    return arredondar(valorAluguelBase + totalDespesas + totalAjustes);
+}
+
+//Divide aluguel, despesas extras e ajustes entre os proprietários pelo percentual de posse (demonstrativo).
 export function montarRateio(
     proprietarios: ProprietarioRateio[],
     valorAluguelBase: number,
     despesasExtras: DespesaExtraParaRateio[] = [],
     ajustesManuais: AjusteManualParaRateio[] = [],
 ): ItemRateio[] {
-    const idsValidos = new Set(proprietarios.map((p) => p.idLocador));
-
-    for (const despesa of despesasExtras) {
-        if (despesa.aplicacao === 'LOCADOR_ESPECIFICO') {
-            if (!despesa.idLocadorEspecifico) {
-                throw new Error(`A despesa "${despesa.descricao}" está marcada para um proprietário específico, mas nenhum foi informado.`);
-            }
-            if (!idsValidos.has(despesa.idLocadorEspecifico)) {
-                throw new Error(`O proprietário informado para a despesa "${despesa.descricao}" não é dono deste imóvel.`);
-            }
-        }
-    }
-    for (const ajuste of ajustesManuais) {
-        if (!idsValidos.has(ajuste.idLocador)) {
-            throw new Error(`O proprietário informado para o ajuste "${ajuste.descricao}" não é dono deste imóvel.`);
-        }
-    }
-
     return proprietarios.map((proprietario) => {
         const fracao = proprietario.percentualParticipacao / 100;
         const valorAluguel = arredondar(valorAluguelBase * fracao);
@@ -80,40 +82,37 @@ export function montarRateio(
         let valorDescontos = 0;
 
         for (const despesa of despesasExtras) {
-            let valorAplicado = 0;
+            const valorRateado = arredondar(despesa.valor * fracao);
 
-            if (despesa.aplicacao === 'RATEIO') {
-                valorAplicado = arredondar(despesa.valor * fracao);
-            } else if (despesa.idLocadorEspecifico === proprietario.idLocador) {
-                valorAplicado = arredondar(despesa.valor);
-            }
-
-            if (valorAplicado > 0) {
-                valorReembolsos += valorAplicado;
+            if (valorRateado > 0) {
+                valorReembolsos += valorRateado;
                 detalhesExtras.push({
                     origem: 'DESPESA',
                     idDespesa: despesa.idDespesa,
                     tipo: despesa.tipo,
                     descricao: despesa.descricao,
                     natureza: 'ACRESCIMO',
-                    valor: valorAplicado,
+                    valor: valorRateado,
                 });
             }
         }
 
-        for (const ajuste of ajustesManuais.filter((a) => a.idLocador === proprietario.idLocador)) {
-            const valor = arredondar(ajuste.valor);
+        for (const ajuste of ajustesManuais) {
+            const valorRateado = arredondar(ajuste.valor * fracao);
+
+            if (valorRateado <= 0) continue;
+
             if (ajuste.tipo === 'ACRESCIMO') {
-                valorReembolsos += valor;
+                valorReembolsos += valorRateado;
             } else {
-                valorDescontos += valor;
+                valorDescontos += valorRateado;
             }
             detalhesExtras.push({
                 origem: 'AJUSTE_MANUAL',
                 tipo: ajuste.tipo,
                 descricao: ajuste.descricao,
                 natureza: ajuste.tipo,
-                valor,
+                valor: valorRateado,
             });
         }
 

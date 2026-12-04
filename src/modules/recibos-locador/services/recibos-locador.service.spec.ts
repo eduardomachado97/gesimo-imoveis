@@ -46,6 +46,14 @@ describe('RecibosLocadorService', () => {
         ).rejects.toThrow(NotFoundException);
     });
 
+    it('recusa um imóvel de contrato compartilhado (aluguel único): o recibo certo é o do grupo', async () => {
+        contratosService.listarTodos.mockResolvedValue([{ ...contratoAtivo, imoveisAdicionais: [2] }]);
+
+        await expect(
+            service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z')),
+        ).rejects.toThrow('contrato compartilhado');
+    });
+
     it('rejeita quando o imóvel não tem contrato ATIVO', async () => {
         contratosService.listarTodos.mockResolvedValue([{ ...contratoAtivo, status: 'ENCERRADO' }]);
 
@@ -74,15 +82,23 @@ describe('RecibosLocadorService', () => {
         expect(resultado.repasse).toMatchObject({ pendente: false, valorBruto: 1000 });
     });
 
-    it('ignora despesas de OUTRO mês ou de outro tipo', async () => {
+    it('ignora o aluguel de OUTRO mês; a despesa paga do mês abate, mas o repasse segue pendente sem o aluguel', async () => {
         despesasService.listarDespesas.mockResolvedValue([
             despesaAluguel('2026-06-10', 500), // mês errado
-            { tipo: 'CONDOMINIO', status: 'PAGA', valor: 300, dataVencimento: '2026-07-10', dataPagamento: '2026-07-10' }, // tipo errado
+            { id: '9', tipo: 'CONDOMINIO', descricao: 'Julho', status: 'PAGA', valor: 300, dataVencimento: '2026-07-10', dataPagamento: '2026-07-10' },
         ]);
 
         const resultado = await service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z'));
 
-        expect(resultado.repasse.pendente).toBe(true);
+        expect(resultado.repasse).toMatchObject({ pendente: true, valorDespesas: 300 });
+    });
+
+    it('os valores do aluguel lançado vêm preenchidos mesmo sem estar pago (para o registro do repasse)', async () => {
+        despesasService.listarDespesas.mockResolvedValue([despesaAluguel('2026-07-10', 1000, 'EM_ABERTO')]);
+
+        const resultado = await service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z'));
+
+        expect(resultado.aluguel).toEqual({ valorBruto: 1000, valorComissao: 50, pendente: true });
     });
 
     it('mês sem despesa ALUGUEL paga: nunca lança erro, sai tudo zerado e marcado como pendente', async () => {
@@ -90,7 +106,7 @@ describe('RecibosLocadorService', () => {
 
         const resultado = await service.montarRecibo(1, 10, new Date('2026-07-01T00:00:00.000Z'));
 
-        expect(resultado.repasse).toEqual({ valorBruto: 0, valorComissao: 0, valorLiquido: 0, pendente: true });
+        expect(resultado.repasse).toMatchObject({ valorBruto: 0, valorComissao: 0, valorDespesas: 0, valorLiquido: 0, pendente: true });
         expect(resultado.dataPagamento).toBeNull();
     });
 
@@ -171,6 +187,42 @@ describe('RecibosLocadorService', () => {
 
             expect(httpService.get).not.toHaveBeenCalled();
             expect(resultado.dataRepasse).toBeNull();
+        });
+    });
+
+    describe('despesas que abatem do repasse', () => {
+        const competencia = new Date('2026-07-01T00:00:00.000Z');
+        const desconto = (id: string, valor: number) => ({
+            id, tipo: 'DESCONTO', descricao: 'Conserto', valor, status: 'EM_ABERTO', idLocadorDestino: null,
+            competencia: new Date('2026-07-01'), dataVencimento: new Date('2026-07-10'), dataPagamento: null,
+        });
+
+        beforeEach(() => {
+            despesasService.listarDespesas.mockResolvedValue([despesaAluguel('2026-07-10', 1000), desconto('7', 100)]);
+        });
+
+        it('o desconto do mês entra por padrão, mesmo sem estar pago, sem mudar a comissão', async () => {
+            const resultado = await service.montarRecibo(1, 10, competencia);
+
+            expect(resultado.repasse).toMatchObject({ valorBruto: 1000, valorComissao: 50, valorDespesas: 100, valorLiquido: 850 });
+            expect(resultado.itens.map((item) => item.idDespesa)).toEqual(['7']);
+        });
+
+        it('respeita a escolha do usuário: sem o desconto, o líquido volta ao normal', async () => {
+            const resultado = await service.montarRecibo(1, 10, competencia, undefined, { idsDespesas: [] });
+
+            expect(resultado.repasse.valorLiquido).toBe(950);
+            expect(resultado.itensDisponiveis).toHaveLength(1);
+        });
+
+        it('recusa um id que não está disponível para este locador', async () => {
+            await expect(service.montarRecibo(1, 10, competencia, undefined, { idsDespesas: ['999'] })).rejects.toThrow('não podem entrar');
+        });
+
+        it('gera o PDF com o desconto', async () => {
+            const { buffer } = await service.gerarPdf(1, 10, competencia, { locador: { nome: 'Maria' }, locatario: null, administradora: null });
+
+            expect(buffer.length).toBeGreaterThan(1000);
         });
     });
 });

@@ -44,6 +44,14 @@ enum status_contrato_enum {
   ATIVO
   ENCERRADO
   CANCELADO
+  // Exclusão lógica ("Apagar"): some das listagens e libera o imóvel, mas a linha e o histórico ficam
+  // no banco. Só o hard delete (ADMIN) apaga de verdade.
+  INATIVO
+}
+
+enum status_aditivo_enum {
+  ATIVO
+  INATIVO // exclusão lógica ("Apagar")
 }
 
 enum periodicidade_reajuste_enum {
@@ -60,6 +68,11 @@ enum tipo_despesa_enum {
   SEGURO_INCENDIO
   MANUTENCAO
   OUTRA
+  // Acréscimo (ex.: Fundo de Reserva) e Desconto lançados como despesa do contrato, para terem status
+  // (PAGA/EM_ABERTO) e aparecerem no recibo do locatário. Na memória de cálculo, ACRESCIMO se comporta como
+  // qualquer despesa extra (soma ao depósito) e DESCONTO como abatimento (reduz o depósito e a base do IRRF).
+  ACRESCIMO
+  DESCONTO
 }
 
 enum status_despesa_enum {
@@ -85,14 +98,15 @@ enum tipo_pessoa_irrf_enum {
 
 model endereco {
   // Criei a tabela de endereço espelhando os índices do script original para otimizar as buscas
-  id     Int      @id @default(autoincrement())
-  rua    String   @db.VarChar(150)
-  numero String?  @db.VarChar(20)
-  bairro String   @db.VarChar(100)
-  cidade String   @db.VarChar(100)
-  estado String   @db.Char(2)
-  cep    String   @db.VarChar(20)
-  imovel imovel[]
+  id          Int      @id @default(autoincrement())
+  rua         String   @db.VarChar(150)
+  numero      String?  @db.VarChar(20)
+  complemento String?  @db.VarChar(100)
+  bairro      String   @db.VarChar(100)
+  cidade      String   @db.VarChar(100)
+  estado      String   @db.Char(2)
+  cep         String   @db.VarChar(20)
+  imovel      imovel[]
 
   @@index([cidade], map: "idx_cidade")
   @@index([bairro], map: "idx_bairro")
@@ -100,26 +114,66 @@ model endereco {
 }
 
 model imovel {
-  // O relacionamento com endereço foi configurado com Delete Cascade, 
+  // O relacionamento com endereço foi configurado com Delete Cascade,
   // garantindo integridade referencial conforme exigido pelo professor.
-  id                Int                @id @default(autoincrement())
-  idEndereco        Int
-  inscricaoIPTU     String?            @unique @db.VarChar(50)
-  inscricaoBombeiro String?            @db.VarChar(50)
-  metragem          String?            @db.VarChar(50)
-  dataCadastro      DateTime           @default(now()) @db.DateTime(0)
-  classificacao     classificacao_enum
-  tipologia         tipologia_enum
-  status            status_imovel_enum
+  id            Int                @id @default(autoincrement())
+  idEndereco    Int
+  // Grupo (Beta) ao qual o imóvel pertence — no máximo um, por isso é uma coluna e não uma tabela de
+  // junção. Hoje o grupo é só um agrupamento visual (não afeta contrato, despesa nem status).
+  // Apagar o grupo apenas solta os imóveis (SetNull); nunca os apaga.
+  idGrupo       Int?
+  metragem      String?            @db.VarChar(50)
+  dataCadastro  DateTime           @default(now()) @db.DateTime(0)
+  classificacao classificacao_enum
+  tipologia     tipologia_enum
+  status        status_imovel_enum
 
-  endereco          endereco            @relation(fields: [idEndereco], references: [id], onDelete: Cascade, onUpdate: Restrict)
-  contratolocacao   contratolocacao[]
-  propriedadeimovel propriedadeimovel[]
-  memoriacalculo    memoriacalculo[]
+  endereco                endereco                  @relation(fields: [idEndereco], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  grupo                   grupoimovel?              @relation(fields: [idGrupo], references: [id], onDelete: SetNull, onUpdate: Restrict)
+  contratolocacao         contratolocacao[]
+  // Contratos COMPARTILHADOS que cobrem este imóvel além do contrato em que ele é o "principal"
+  // (contratolocacao.idImovel). Ver contratoimoveladicional.
+  contratoimoveladicional contratoimoveladicional[]
+  propriedadeimovel       propriedadeimovel[]
+  memoriacalculo          memoriacalculo[]
+  // Alguns imóveis têm mais de uma inscrição de IPTU/Bombeiro (ex. lote desmembrado que a
+  // prefeitura ainda não unificou) — por isso são tabelas próprias (1:N), não mais uma coluna
+  // única em "imovel". Achado real do usuário, 2026-11-12.
+  inscricaoiptu           inscricaoiptu[]
+  inscricaobombeiro       inscricaobombeiro[]
 
   @@index([dataCadastro], map: "idx_dataCadastro")
   @@index([status], map: "idx_status")
   @@index([idEndereco], map: "idEndereco")
+  @@index([idGrupo], map: "idx_imovel_idGrupo")
+}
+
+model grupoimovel {
+  // Agrupamento (Beta) de imóveis — ex.: Loja A e Loja B alugadas juntas. Só nome por enquanto.
+  id       Int      @id @default(autoincrement())
+  nome     String   @db.VarChar(150)
+  criadoEm DateTime @default(now()) @db.DateTime(0)
+  imovel   imovel[]
+}
+
+model inscricaoiptu {
+  id       Int    @id @default(autoincrement())
+  idImovel Int
+  // Único: continua sendo o mesmo cuidado que a coluna antiga já tinha — a mesma inscrição de
+  // IPTU não pode estar vinculada a dois imóveis diferentes no catálogo.
+  numero   String @unique(map: "numero") @db.VarChar(50)
+  imovel   imovel @relation(fields: [idImovel], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@index([idImovel], map: "idImovel")
+}
+
+model inscricaobombeiro {
+  id       Int    @id @default(autoincrement())
+  idImovel Int
+  numero   String @db.VarChar(50)
+  imovel   imovel @relation(fields: [idImovel], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@index([idImovel], map: "idImovel")
 }
 
 model propriedadeimovel {
@@ -137,32 +191,92 @@ model propriedadeimovel {
 model contratolocacao {
   // Tipifiquei o contratoDigitalizado como Bytes (LONGBLOB no MySQL) para suportar
   // os uploads de PDF que passaremos através do FileInterceptor.
-  id                   BigInt                      @id @default(autoincrement())
+  id                       BigInt                      @id @default(autoincrement())
   // Nome amigável do contrato (ex.: "Contrato Rua Buenos Aires, 113"), sugerido pelo front na
   // criação e editável depois a qualquer momento — identifica o contrato em telas como o dropdown de
   // lançamento de despesas, onde "Contrato #7" não diz nada ao usuário. Nulo só em contratos criados
   // antes deste campo existir; contratos novos sempre recebem um nome.
-  nome                 String?                     @db.VarChar(150)
-  idImovel             Int
-  idLocador            BigInt
-  idLocatario          BigInt
-  dataInicio           DateTime                    @db.Date
-  dataFim              DateTime?                   @db.Date
-  dataReajuste         DateTime?                   @db.Date
+  nome                     String?                     @db.VarChar(150)
+  idImovel                 Int
+  idLocador                BigInt
+  idLocatario              BigInt
+  dataInicio               DateTime                    @db.Date
+  dataFim                  DateTime?                   @db.Date
+  // Preenchido só enquanto um aditivo de prorrogação ativo dita a vigência: guarda a dataFim que o
+  // contrato tinha ANTES da prorrogação, para voltar a ela se o aditivo for apagado (ver
+  // ContratosService.sincronizarVigenciaDoContrato). Nulo = contrato sem prorrogação em vigor.
+  dataFimOriginal          DateTime?                   @db.Date
+  // Status que o contrato tinha ao ser apagado (exclusão lógica → INATIVO), para o "reativar" do ADMIN
+  // devolvê-lo ao estado certo (ATIVO ou ENCERRADO). Nulo fora de INATIVO.
+  statusAnteriorInativacao status_contrato_enum?
+  dataReajuste             DateTime?                   @db.Date
   // Só mês/ano importam de verdade (ver FormularioContrato.jsx — <input type="month">) — o dia
   // gravado é sempre 1º. Decide de quantos em quantos meses aplicarReajuste() avança a próxima
   // dataReajuste (ver ContratosService): MENSAL=1, SEMESTRAL=6, ANUAL=12.
-  periodicidade        periodicidade_reajuste_enum @default(ANUAL)
-  valorAluguel         Decimal                     @db.Decimal(10, 2)
-  status               status_contrato_enum        @default(ATIVO)
-  contratoDigitalizado Bytes?
-  imovel               imovel                      @relation(fields: [idImovel], references: [id], onUpdate: Restrict)
-  comissao             Decimal                     @db.Decimal(10, 2)
-  despesa              despesa[]
-  reajustecontrato     reajustecontrato[]
-  memoriacalculo       memoriacalculo[]
+  periodicidade            periodicidade_reajuste_enum @default(ANUAL)
+  valorAluguel             Decimal                     @db.Decimal(10, 2)
+  status                   status_contrato_enum        @default(ATIVO)
+  contratoDigitalizado     Bytes?
+  imovel                   imovel                      @relation(fields: [idImovel], references: [id], onUpdate: Restrict)
+  comissao                 Decimal                     @db.Decimal(10, 2)
+  despesa                  despesa[]
+  reajustecontrato         reajustecontrato[]
+  memoriacalculo           memoriacalculo[]
+  aditivocontrato          aditivocontrato[]
+  locatarioadicional       locatarioadicional[]
+  contratoimoveladicional  contratoimoveladicional[]
 
   @@index([idImovel], map: "idImovel")
+}
+
+model contratoimoveladicional {
+  // Contrato COMPARTILHADO por mais de um imóvel (ex.: Loja X e Loja Y num só contrato, R$ 5.000 pelas
+  // duas). O primeiro imóvel continua em contratolocacao.idImovel (o "principal", que é o que todo o
+  // resto do sistema já lê) e cada imóvel a mais entra aqui — o mesmo padrão de locatarioadicional.
+  // Termos (valor, vigência, comissão, reajuste, locatários) são únicos e valem para todos os imóveis.
+  // Um imóvel só pode estar em um contrato ATIVO por vez (garantido pelo status ALUGADO do imóvel).
+  id              Int             @id @default(autoincrement())
+  idContrato      BigInt
+  idImovel        Int
+  criadoEm        DateTime        @default(now()) @db.DateTime(0)
+  contratolocacao contratolocacao @relation(fields: [idContrato], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  imovel          imovel          @relation(fields: [idImovel], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@unique([idContrato, idImovel], map: "uq_contratoimoveladicional_contrato_imovel")
+  @@index([idImovel], map: "idx_contratoimoveladicional_idImovel")
+}
+
+model locatarioadicional {
+  // Co-locatários de um contrato: contratos alugados por mais de uma pessoa. O locatário principal
+  // (o primeiro vinculado) continua em contratolocacao.idLocatario — é ele que recibos, informe e
+  // memória de cálculo usam — e cada pessoa adicional entra aqui, herdando todos os termos do contrato.
+  // idLocatario é ID solto (sem FK): o locatário mora em outro serviço/banco.
+  id              BigInt          @id @default(autoincrement())
+  idContrato      BigInt
+  idLocatario     BigInt
+  criadoEm        DateTime        @default(now()) @db.DateTime(0)
+  contratolocacao contratolocacao @relation(fields: [idContrato], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@unique([idContrato, idLocatario], map: "uq_locatarioadicional_contrato_locatario")
+}
+
+model aditivocontrato {
+  // Aditivo de um contrato de locação: guarda só o documento (PDF) e o período de vigência do
+  // aditivo. Valor, partes e demais dados continuam na linha de contratolocacao — o aditivo não os
+  // altera sozinho. Cada contrato pode ter vários aditivos.
+  id              BigInt              @id @default(autoincrement())
+  idContrato      BigInt
+  dataInicio      DateTime            @db.Date
+  dataFim         DateTime            @db.Date
+  // Aditivo de prorrogação: o dataFim do aditivo ATIVO e marcado como prorrogação cadastrado por
+  // último (maior id) passa a ser o dataFim do contrato.
+  prorrogacao     Boolean             @default(false)
+  status          status_aditivo_enum @default(ATIVO)
+  arquivo         Bytes // PDF do aditivo (LONGBLOB); nunca devolvido em listagens, só no download dedicado
+  criadoEm        DateTime            @default(now()) @db.DateTime(0)
+  contratolocacao contratolocacao     @relation(fields: [idContrato], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@index([idContrato], map: "idx_aditivocontrato_idContrato")
 }
 
 model reajustecontrato {
@@ -192,7 +306,8 @@ model memoriacalculo {
   idContrato       BigInt
   idImovel         Int
   competencia      DateTime @db.Date // sempre o dia 1 do mês de referência
-  valorAluguelBase Decimal  @db.Decimal(10, 2) // valorAluguel do contrato usado nesta geração
+  valorAluguelBase Decimal  @db.Decimal(10, 2) // aluguel usado nesta geração: o da despesa ALUGUEL do mês (ou o do contrato, se não houver)
+  descricaoAluguel String?  @db.VarChar(255) // nome da despesa de aluguel usada (ex.: "ALUGUEL DEZEMBRO"); NULL em memórias antigas
 
   // Fotografia da conta de depósito escolhida (a tabela real vive no serviço de locatários)
   idContaBancaria       Int?
@@ -210,12 +325,17 @@ model memoriacalculo {
   reajustePercentual    Decimal?              @db.Decimal(7, 4)
   reajusteValorAnterior Decimal?              @db.Decimal(10, 2)
 
-  // Total BRUTO cobrado do locatário (soma de memoriacalculoitem.valorAPagar). Este documento é o aviso
-  // de cobrança ao locatário: o IRRF de cada locador NÃO reduz este total — ele só é retido depois, no
-  // repasse da imobiliária ao locador (ver memoriacalculoitem.valorIrrf).
-  totalAPagar        Decimal  @db.Decimal(10, 2)
-  geradoPorUsuarioId Int
-  criadoEm           DateTime @default(now()) @db.DateTime(0)
+  // Total a depositar pelo locatário (soma de memoriacalculoitem.valorAPagar). Com locatário Pessoa Física, é o
+  // total CHEIO: o IRRF de cada locador NÃO o reduz, só é retido depois, no repasse da imobiliária ao locador
+  // (ver memoriacalculoitem.valorIrrf). Com locatário Pessoa Jurídica, o IRRF já está abatido (ver abaixo).
+  totalAPagar             Decimal  @db.Decimal(10, 2)
+  // Locatário Pessoa Jurídica: ela retém o IRRF dos locadores e deposita só o total JÁ ABATIDO. Com true,
+  // "valorIrrfRetido" é a soma do IRRF abatida de totalAPagar (total cheio = totalAPagar + valorIrrfRetido) e o
+  // valorAPagar de cada item também já vem sem o IRRF dele. Com false (Pessoa Física), o IRRF é só informativo.
+  locatarioPessoaJuridica Boolean  @default(false)
+  valorIrrfRetido         Decimal  @default(0) @db.Decimal(10, 2)
+  geradoPorUsuarioId      Int
+  criadoEm                DateTime @default(now()) @db.DateTime(0)
 
   contratolocacao contratolocacao      @relation(fields: [idContrato], references: [id], onUpdate: Restrict)
   imovel          imovel               @relation(fields: [idImovel], references: [id], onUpdate: Restrict)
@@ -253,6 +373,66 @@ model memoriacalculoitem {
   @@index([idMemoriaCalculo], map: "idx_memoriacalculoitem_idMemoriaCalculo")
 }
 
+model memoriagrupo {
+  // Memória de cálculo de um GRUPO de imóveis: um documento por mês que mostra o aluguel e as despesas de cada
+  // loja/contrato do grupo e totaliza num depósito único. Imutável como a memória por imóvel (memoriacalculo):
+  // tudo que o documento mostra fica FOTOGRAFADO aqui (nome do grupo, endereços, valores), então mudar o grupo
+  // depois nunca altera um documento já gerado. idGrupo é ID solto, sem FK, de propósito: apagar o grupo não
+  // apaga a memória que já foi entregue ao locatário.
+  id                      Int      @id @default(autoincrement())
+  idGrupo                 Int
+  nomeGrupo               String   @db.VarChar(150)
+  competencia             DateTime @db.Date // sempre o dia 1 do mês de referência
+  // Total do depósito único do locatário: aluguéis + despesas + acréscimos − abatimentos de todo o grupo; com
+  // locatário Pessoa Jurídica, já sem o IRRF que ela retém.
+  totalAPagar             Decimal  @db.Decimal(10, 2)
+  // Locatário Pessoa Jurídica: ela retém o IRRF dos locadores e deposita só o total JÁ ABATIDO. Com true,
+  // "valorIrrfRetido" é a soma do IRRF abatida de totalAPagar (total cheio = totalAPagar + valorIrrfRetido) e o
+  // valorAPagar de cada item também já vem sem o IRRF dele. Com false (Pessoa Física), o IRRF é só informativo.
+  locatarioPessoaJuridica Boolean  @default(false)
+  valorIrrfRetido         Decimal  @default(0) @db.Decimal(10, 2)
+  // Estrutura do documento: um bloco por contrato (com as lojas que ele cobre, a linha de aluguel e as despesas
+  // de cada loja), os abatimentos/acréscimos do grupo e os reajustes aplicados. Só leitura, para desenhar o Excel.
+  detalhamento            Json
+
+  // Fotografia da conta de depósito escolhida (mesma do memoriacalculo)
+  contaDescricao        String? @db.VarChar(100)
+  contaBanco            String? @db.VarChar(100)
+  contaAgencia          String? @db.VarChar(20)
+  contaNumero           String? @db.VarChar(30)
+  contaTipoChavePix     String? @db.VarChar(20)
+  contaChavePix         String? @db.VarChar(140)
+  contaTitular          String? @db.VarChar(150)
+  contaDocumentoTitular String? @db.VarChar(20)
+
+  geradoPorUsuarioId Int
+  criadoEm           DateTime           @default(now()) @db.DateTime(0)
+  itens              memoriagrupoitem[]
+
+  @@unique([idGrupo, competencia], map: "uq_memoriagrupo_grupo_competencia")
+}
+
+model memoriagrupoitem {
+  // Uma linha por proprietário (locador) dentro da memória do grupo: a SOMA do que ele recebe em todas as lojas,
+  // que é a base do IRRF (a tabela é progressiva, então o imposto vale sobre o total do mês, não loja a loja).
+  id               Int          @id @default(autoincrement())
+  idMemoriaGrupo   Int
+  idLocador        BigInt
+  nomeLocador      String       @db.VarChar(150)
+  documentoLocador String?      @db.VarChar(20)
+  valorAluguel     Decimal      @db.Decimal(10, 2)
+  valorReembolsos  Decimal      @default(0) @db.Decimal(10, 2)
+  valorDescontos   Decimal      @default(0) @db.Decimal(10, 2)
+  baseCalculoIrrf  Decimal      @db.Decimal(10, 2)
+  // NULL (≠ 0, que é "calculado, isento") quando não havia tabela de IR vigente para a competência
+  valorIrrf        Decimal?     @db.Decimal(10, 2)
+  valorAPagar      Decimal      @db.Decimal(10, 2)
+  detalhesExtras   Json?
+  memoriagrupo     memoriagrupo @relation(fields: [idMemoriaGrupo], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@index([idMemoriaGrupo], map: "idx_memoriagrupoitem_idMemoriaGrupo")
+}
+
 model despesa {
   // O comprovantePagamento também foi mapeado como Bytes para fechar o ecossistema financeiro.
   id                   BigInt              @id @default(autoincrement())
@@ -275,9 +455,21 @@ model despesa {
   grupoParcelamento    String?             @db.VarChar(36)
   numeroParcela        Int?
   totalParcelas        Int?
+  // Imóvel a que a despesa pertence, quando o contrato é compartilhado por vários imóveis (para saber
+  // de qual loja é cada despesa). Nulo = despesa do contrato inteiro (caso de todo contrato de um imóvel
+  // só e do aluguel, que é do contrato). Sem FK de propósito: apagar/inativar o imóvel não apaga a despesa.
+  idImovel             Int?
+  // Mesmo UUID em todas as cópias de uma despesa lançada para o grupo de uma vez (ex.: "Rateio" que cada
+  // loja paga igual) — para localizar o lançamento original. Nulo em despesa avulsa comum.
+  grupoReplicacao      String?             @db.VarChar(36)
+  // Proprietário responsável pela despesa, num imóvel com vários donos: na prestação de contas e no repasse ela
+  // abate cheia só dele. Nulo = dividida pela posse. Sem FK: o locador mora em api-locador.
+  idLocadorDestino     BigInt?
   contratolocacao      contratolocacao     @relation(fields: [idContratoLocacao], references: [id], onDelete: Cascade, onUpdate: Restrict)
 
   @@index([idContratoLocacao], map: "idContratoLocacao")
+  @@index([idImovel], map: "idx_despesa_idImovel")
+  @@index([grupoReplicacao], map: "idx_despesa_grupoReplicacao")
   @@index([grupoParcelamento], map: "idx_despesa_grupoParcelamento")
 }
 

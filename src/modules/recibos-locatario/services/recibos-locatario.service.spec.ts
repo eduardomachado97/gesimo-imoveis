@@ -38,6 +38,14 @@ describe('RecibosLocatarioService', () => {
         service = new RecibosLocatarioService(imoveisService, contratosService, despesasService);
     });
 
+    it('recusa um imóvel de contrato compartilhado (aluguel único): o recibo certo é o do grupo', async () => {
+        contratosService.listarTodos.mockResolvedValue([{ ...contratoAtivo, imoveisAdicionais: [2] }]);
+
+        await expect(
+            service.montarRecibo(1, 20, new Date('2026-07-01T00:00:00.000Z')),
+        ).rejects.toThrow('contrato compartilhado');
+    });
+
     it('rejeita quando o imóvel não tem contrato ATIVO', async () => {
         contratosService.listarTodos.mockResolvedValue([{ ...contratoAtivo, status: 'ENCERRADO' }]);
 
@@ -72,15 +80,58 @@ describe('RecibosLocatarioService', () => {
         expect(resultado.quitacao).toEqual({ valorPago: 1000, pendente: false });
     });
 
-    it('ignora despesas de OUTRO mês ou de outro tipo', async () => {
-        despesasService.listarDespesas.mockResolvedValue([
-            despesaAluguel('2026-06-10', 500), // mês errado
-            { tipo: 'CONDOMINIO', status: 'PAGA', valor: 300, dataVencimento: '2026-07-10', dataPagamento: '2026-07-10' }, // tipo errado
-        ]);
+    it('ignora o aluguel de OUTRO mês: sem aluguel do mês pago, o recibo fica pendente', async () => {
+        despesasService.listarDespesas.mockResolvedValue([despesaAluguel('2026-06-10', 500)]); // mês errado
 
         const resultado = await service.montarRecibo(1, 20, new Date('2026-07-01T00:00:00.000Z'));
 
         expect(resultado.quitacao.pendente).toBe(true);
+        expect(resultado.outrosPagamentos).toEqual([]);
+    });
+
+    describe('outras despesas pagas no mês (condomínio, fundo de reserva...)', () => {
+        const extra = (tipo: string, descricao: string, valor: number, sobrescrever: any = {}) => ({
+            tipo, descricao, valor, status: 'PAGA', competencia: '2026-07-01', dataVencimento: '2026-07-10', dataPagamento: '2026-07-05', ...sobrescrever,
+        });
+
+        it('lista as despesas PAGAS do mês, cada uma com a sua data de pagamento e a descrição categorizada', async () => {
+            despesasService.listarDespesas.mockResolvedValue([
+                despesaAluguel('2026-07-10', 1000),
+                extra('CONDOMINIO', 'JULHO', 300),
+                extra('OUTRA', 'FUNDO DE RESERVA', 50, { dataPagamento: '2026-07-06' }),
+            ]);
+
+            const resultado = await service.montarRecibo(1, 20, new Date('2026-07-01T00:00:00.000Z'));
+
+            expect(resultado.outrosPagamentos).toEqual([
+                { descricao: 'JULHO — Condomínio', dataPagamento: '2026-07-05', valor: 300 },
+                { descricao: 'FUNDO DE RESERVA', dataPagamento: '2026-07-06', valor: 50 },
+            ]);
+        });
+
+        it('não lista despesa em aberto nem de outro mês', async () => {
+            despesasService.listarDespesas.mockResolvedValue([
+                despesaAluguel('2026-07-10', 1000),
+                extra('CONDOMINIO', 'JULHO', 300, { status: 'EM_ABERTO', dataPagamento: null }),
+                extra('CONDOMINIO', 'JUNHO', 300, { competencia: '2026-06-01', dataVencimento: '2026-06-10' }),
+            ]);
+
+            const resultado = await service.montarRecibo(1, 20, new Date('2026-07-01T00:00:00.000Z'));
+
+            expect(resultado.outrosPagamentos).toEqual([]);
+        });
+
+        it('um DESCONTO pago aparece com o sinal negativo e um ACRÉSCIMO, positivo', async () => {
+            despesasService.listarDespesas.mockResolvedValue([
+                despesaAluguel('2026-07-10', 1000),
+                extra('ACRESCIMO', 'Fundo de Reserva', 80),
+                extra('DESCONTO', 'Abono', 100),
+            ]);
+
+            const resultado = await service.montarRecibo(1, 20, new Date('2026-07-01T00:00:00.000Z'));
+
+            expect(resultado.outrosPagamentos.map((p) => p.valor).sort((x, y) => x - y)).toEqual([-100, 80]);
+        });
     });
 
     it('mês sem despesa ALUGUEL paga: nunca lança erro, sai tudo zerado e marcado como pendente', async () => {

@@ -71,6 +71,7 @@ describe('MemoriaCalculoService', () => {
             buscarPorId: jest.fn(),
             criarAvulsa: jest.fn(),
             listarPorImovel: jest.fn().mockResolvedValue([]),
+            listarDespesas: jest.fn().mockResolvedValue([]),
         };
         irrfService = { calcular: jest.fn().mockResolvedValue({ valorIrrf: 0 }) };
 
@@ -106,6 +107,39 @@ describe('MemoriaCalculoService', () => {
         expect(resultado.itens[1]).toMatchObject({ idLocador: '20', valorAluguel: 4000, valorIrrf: 0, valorAPagar: 4000 });
         expect(resultado.totalAPagar).toBe(10000);
         expect(resultado.geradoPorUsuarioId).toBe(42);
+    });
+
+    describe('locatário Pessoa Jurídica: retém o IRRF e deposita o total já abatido', () => {
+        it('abate o IRRF de todos os locadores do total a depositar e da parte de cada um', async () => {
+            irrfService.calcular.mockResolvedValueOnce({ valorIrrf: 100 }).mockResolvedValueOnce({ valorIrrf: 20 });
+
+            const resultado = await service.gerar({ ...dtoBase, locatarioPessoaJuridica: true }, 42);
+
+            expect(resultado.locatarioPessoaJuridica).toBe(true);
+            expect(resultado.valorIrrfRetido).toBe(120);
+            expect(resultado.totalAPagar).toBe(9880); // 10.000 − 120
+            expect(resultado.totalAntesDoIrrf).toBe(10000);
+            // O IRRF continua registrado em cada item e a parte de cada locador já vem sem ele
+            expect(resultado.itens[0]).toMatchObject({ valorIrrf: 100, valorAPagar: 5900 });
+            expect(resultado.itens[1]).toMatchObject({ valorIrrf: 20, valorAPagar: 3980 });
+        });
+
+        it('locatário Pessoa Física (ou sem a marca) mantém o total cheio: o IRRF segue só informativo', async () => {
+            irrfService.calcular.mockResolvedValue({ valorIrrf: 100 });
+
+            const resultado = await service.gerar(dtoBase, 42);
+
+            expect(resultado.locatarioPessoaJuridica).toBe(false);
+            expect(resultado.valorIrrfRetido).toBe(0);
+            expect(resultado.totalAPagar).toBe(10000);
+        });
+
+        it('recusa (400) quando falta a tabela de IR: o depósito sairia errado e nada é gravado', async () => {
+            irrfService.calcular.mockRejectedValue(new NotFoundException('sem tabela'));
+
+            await expect(service.gerar({ ...dtoBase, locatarioPessoaJuridica: true }, 42)).rejects.toThrow('não há tabela de IR');
+            expect(prisma.memoriacalculo.create).not.toHaveBeenCalled();
+        });
     });
 
     it('não bloqueia a geração quando não há tabela de IR vigente: valorIrrf fica null (≠ 0) e tabelaIrAusente vira true', async () => {
@@ -154,7 +188,7 @@ describe('MemoriaCalculoService', () => {
         });
 
         const resultado = await service.gerar(
-            { ...dtoBase, despesasExtras: [{ origem: 'NOVA', tipo: 'SEGURO_INCENDIO', descricao: 'Seguro', valor: 500, dataVencimento: new Date(), aplicacao: 'RATEIO' }] },
+            { ...dtoBase, despesasExtras: [{ origem: 'NOVA', tipo: 'SEGURO_INCENDIO', descricao: 'Seguro', valor: 500, dataVencimento: new Date() }] },
             1,
         );
 
@@ -169,29 +203,156 @@ describe('MemoriaCalculoService', () => {
         despesasService.buscarPorId.mockResolvedValue({ id: '1', idContratoLocacao: '999', tipo: 'IPTU', descricao: 'IPTU', valor: 100 });
 
         await expect(
-            service.gerar({ ...dtoBase, despesasExtras: [{ origem: 'EXISTENTE', idDespesa: 1, aplicacao: 'RATEIO' }] }, 1),
+            service.gerar({ ...dtoBase, despesasExtras: [{ origem: 'EXISTENTE', idDespesa: 1 }] }, 1),
         ).rejects.toThrow('não pertence a este imóvel');
     });
 
-    it('despesa extra EXISTENTE aplicada a um proprietário específico não é rateada com os demais', async () => {
-        despesasService.buscarPorId.mockResolvedValue({ id: '1', idContratoLocacao: '5', tipo: 'IPTU', descricao: '7/10 IPTU', valor: 2857.8 });
+    it('despesa de ALUGUEL do mesmo mês da memória não é somada de novo (o aluguel já é a base)', async () => {
+        despesasService.buscarPorId.mockImplementation(async (id: number) =>
+            id === 1
+                ? { id: '1', idContratoLocacao: '5', tipo: 'ALUGUEL', descricao: 'Aluguel referente ao mês 7/2026', valor: 10000, competencia: new Date('2026-07-01'), dataVencimento: new Date('2026-08-10') }
+                : { id: '2', idContratoLocacao: '5', tipo: 'CONDOMINIO', descricao: 'Condomínio', valor: 1720, competencia: new Date('2026-07-01'), dataVencimento: new Date('2026-08-10') },
+        );
+
+        despesasService.listarDespesas.mockResolvedValue([
+            { id: '1', idContratoLocacao: '5', tipo: 'ALUGUEL', descricao: 'Aluguel referente ao mês 7/2026', valor: 10000, competencia: new Date('2026-07-01'), dataVencimento: new Date('2026-08-10') },
+        ]);
 
         const resultado = await service.gerar(
-            { ...dtoBase, despesasExtras: [{ origem: 'EXISTENTE', idDespesa: 1, aplicacao: 'LOCADOR_ESPECIFICO', idLocadorEspecifico: 10 }] },
+            { ...dtoBase, despesasExtras: [{ origem: 'EXISTENTE', idDespesa: 1 }, { origem: 'EXISTENTE', idDespesa: 2 }] },
             1,
         );
 
-        expect(resultado.itens[0].valorReembolsos).toBe(2857.8);
-        expect(resultado.itens[1].valorReembolsos).toBe(0);
+        // aluguel 10.000 uma vez só + condomínio 1.720 — nunca 21.720
+        expect(resultado.totalAPagar).toBe(11720);
+        expect(resultado.itens[0].detalhesExtras).toHaveLength(1);
+        expect(resultado.itens[0].detalhesExtras[0]).toMatchObject({ descricao: 'Condomínio', valor: 1032 }); // 60% de 1.720
     });
 
-    it('ajuste manual de desconto reduz a base do IRRF do proprietário', async () => {
-        await service.gerar(
-            { ...dtoBase, ajustesManuais: [{ idLocador: 10, tipo: 'DESCONTO', descricao: 'Adiantamento', valor: 1000 }] },
+    describe('aluguel do mês vindo da despesa lançada', () => {
+        const despesaDeAluguel = (valor: number, extra: any = {}) => ({
+            id: '10', idContratoLocacao: '5', tipo: 'ALUGUEL', descricao: 'ALUGUEL JULHO', valor,
+            competencia: new Date('2026-07-01'), dataVencimento: new Date('2026-07-10'), ...extra,
+        });
+
+        it('usa o valor e o nome da despesa de aluguel, e não o valor do contrato', async () => {
+            despesasService.listarDespesas.mockResolvedValue([despesaDeAluguel(10500)]);
+
+            const resultado = await service.gerar(dtoBase, 1);
+
+            expect(resultado.valorAluguelBase).toBe(10500); // contrato diz 10000
+            expect(resultado.descricaoAluguel).toBe('ALUGUEL JULHO');
+            expect(resultado.totalAPagar).toBe(10500);
+            expect(resultado.itens[0].valorAluguel).toBe(6300); // 60% de 10500
+        });
+
+        it('sem despesa de aluguel do mês, cai no valor do contrato e não grava nome', async () => {
+            despesasService.listarDespesas.mockResolvedValue([despesaDeAluguel(10500, { competencia: new Date('2026-06-01') })]);
+
+            const resultado = await service.gerar(dtoBase, 1);
+
+            expect(resultado.valorAluguelBase).toBe(10000);
+            expect(resultado.descricaoAluguel).toBeNull();
+        });
+
+        it('reajuste aplicado nesta geração: vale o valor novo do contrato, com o nome da despesa', async () => {
+            despesasService.listarDespesas.mockResolvedValue([despesaDeAluguel(9690)]); // lançada antes do reajuste
+
+            const resultado = await service.gerar(
+                { ...dtoBase, reajuste: { indice: 'IGPM', percentual: 3.18, valorAnterior: 9690 } },
+                1,
+            );
+
+            expect(resultado.valorAluguelBase).toBe(10000);
+            expect(resultado.descricaoAluguel).toBe('ALUGUEL JULHO');
+        });
+
+        it('mais de um aluguel no mês: usa o lançado por último', async () => {
+            despesasService.listarDespesas.mockResolvedValue([
+                despesaDeAluguel(9000, { id: '10' }),
+                despesaDeAluguel(10800, { id: '11', descricao: 'ALUGUEL JULHO CORRIGIDO' }),
+            ]);
+
+            const resultado = await service.gerar(dtoBase, 1);
+
+            expect(resultado.valorAluguelBase).toBe(10800);
+            expect(resultado.descricaoAluguel).toBe('ALUGUEL JULHO CORRIGIDO');
+        });
+    });
+
+    it('despesa do tipo DESCONTO lançada na aba Despesas vira abatimento (reduz o depósito e a base do IRRF); ACRÉSCIMO soma como despesa extra', async () => {
+        despesasService.buscarPorId.mockImplementation(async (id: number) =>
+            id === 70
+                ? { id: '70', idContratoLocacao: '5', tipo: 'DESCONTO', descricao: 'Abono', valor: 500, competencia: new Date('2026-07-01'), dataVencimento: new Date('2026-07-10') }
+                : { id: '71', idContratoLocacao: '5', tipo: 'ACRESCIMO', descricao: 'Fundo de Reserva', valor: 200, competencia: new Date('2026-07-01'), dataVencimento: new Date('2026-07-10') },
+        );
+
+        const resultado = await service.gerar(
+            { ...dtoBase, despesasExtras: [{ origem: 'EXISTENTE', idDespesa: 70 }, { origem: 'EXISTENTE', idDespesa: 71 }] },
             1,
         );
 
-        expect(irrfService.calcular).toHaveBeenNthCalledWith(1, expect.objectContaining({ baseCalculo: 5000 })); // 6000 - 1000
+        expect(resultado.totalAPagar).toBe(9700); // 10.000 − 500 (desconto) + 200 (acréscimo)
+        expect(irrfService.calcular).toHaveBeenNthCalledWith(1, expect.objectContaining({ baseCalculo: 5700 })); // 60% de (10.000 − 500)
+    });
+
+    it('despesa categorizada aparece como "<DESCRIÇÃO> — <Tipo>"; tipo OUTRA fica só com a descrição', async () => {
+        despesasService.buscarPorId.mockImplementation(async (id: number) =>
+            id === 1
+                ? { id: '1', idContratoLocacao: '5', tipo: 'SEGURO_INCENDIO', descricao: 'PARCELA 2/4', valor: 100, competencia: null, dataVencimento: new Date('2026-07-10') }
+                : { id: '2', idContratoLocacao: '5', tipo: 'OUTRA', descricao: 'REPARO DO PORTÃO', valor: 50, competencia: null, dataVencimento: new Date('2026-07-10') },
+        );
+
+        const resultado = await service.gerar(
+            { ...dtoBase, despesasExtras: [{ origem: 'EXISTENTE', idDespesa: 1 }, { origem: 'EXISTENTE', idDespesa: 2 }] },
+            1,
+        );
+
+        const descricoes = resultado.itens[0].detalhesExtras.map((extra: any) => extra.descricao);
+        expect(descricoes).toEqual(['PARCELA 2/4 — Seguro Incêndio', 'REPARO DO PORTÃO']);
+    });
+
+    it('aluguel de OUTRO mês (em atraso) continua valendo como despesa extra', async () => {
+        despesasService.buscarPorId.mockResolvedValue({
+            id: '3', idContratoLocacao: '5', tipo: 'ALUGUEL', descricao: 'Aluguel referente ao mês 6/2026', valor: 10000,
+            competencia: new Date('2026-06-01'), dataVencimento: new Date('2026-07-10'),
+        });
+
+        const resultado = await service.gerar({ ...dtoBase, despesasExtras: [{ origem: 'EXISTENTE', idDespesa: 3 }] }, 1);
+
+        expect(resultado.totalAPagar).toBe(20000);
+    });
+
+    it('não aceita lançar uma despesa NOVA do tipo ALUGUEL (o aluguel do mês já é incluído)', async () => {
+        await expect(
+            service.gerar(
+                { ...dtoBase, despesasExtras: [{ origem: 'NOVA', tipo: 'ALUGUEL', descricao: 'Aluguel', valor: 10000, dataVencimento: new Date() }] },
+                1,
+            ),
+        ).rejects.toThrow('já é incluído automaticamente');
+        expect(despesasService.criarAvulsa).not.toHaveBeenCalled();
+    });
+
+    it('o total do depósito é integral e independe do rateio entre os proprietários', async () => {
+        despesasService.buscarPorId.mockResolvedValue({ id: '2', idContratoLocacao: '5', tipo: 'IPTU', descricao: '7/10 IPTU', valor: 2857.8, competencia: null, dataVencimento: new Date('2026-07-10') });
+
+        const resultado = await service.gerar({ ...dtoBase, despesasExtras: [{ origem: 'EXISTENTE', idDespesa: 2 }] }, 1);
+
+        expect(resultado.totalAPagar).toBe(12857.8);
+        // cada locador vê só a sua parte, apenas demonstrativa
+        expect(resultado.itens[0].valorReembolsos).toBe(1714.68); // 60%
+        expect(resultado.itens[1].valorReembolsos).toBe(1143.12); // 40%
+    });
+
+    it('abatimento reduz o total do depósito e é rateado (reduzindo a base do IRRF de cada proprietário)', async () => {
+        const resultado = await service.gerar(
+            { ...dtoBase, ajustesManuais: [{ tipo: 'DESCONTO', descricao: 'Abatimento por reparo', valor: 1000 }] },
+            1,
+        );
+
+        expect(resultado.totalAPagar).toBe(9000);
+        expect(irrfService.calcular).toHaveBeenNthCalledWith(1, expect.objectContaining({ baseCalculo: 5400 })); // 6000 - 60% de 1000
+        expect(irrfService.calcular).toHaveBeenNthCalledWith(2, expect.objectContaining({ baseCalculo: 3600 })); // 4000 - 40% de 1000
     });
 
     it('grava o retrato da conta bancária e do reajuste no registro', async () => {
@@ -266,5 +427,21 @@ describe('MemoriaCalculoService', () => {
                 expect.objectContaining({ orderBy: [{ competencia: 'desc' }, { criadoEm: 'desc' }] }),
             );
         });
+    });
+});
+
+describe('MemoriaCalculoService - contrato compartilhado', () => {
+    it('recusa a memória por imóvel quando o contrato cobre mais de um imóvel (use a do grupo)', async () => {
+        const prisma: any = { memoriacalculo: { findUnique: jest.fn() } };
+        const imoveisService: any = { buscarPorId: jest.fn().mockResolvedValue({ id: 1 }) };
+        const contratosService: any = {
+            listarTodos: jest.fn().mockResolvedValue([{ id: '5', status: 'ATIVO', valorAluguel: 5000, imoveisAdicionais: [2] }]),
+        };
+        const service = new MemoriaCalculoService(prisma, imoveisService, contratosService, {} as any, {} as any);
+
+        await expect(
+            service.gerar({ idImovel: 1, competencia: new Date('2026-07-15'), proprietarios: [] } as any, 1),
+        ).rejects.toThrow('memória de cálculo do grupo');
+        expect(prisma.memoriacalculo.findUnique).not.toHaveBeenCalled();
     });
 });

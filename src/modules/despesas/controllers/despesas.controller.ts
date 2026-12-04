@@ -4,6 +4,8 @@ import { DespesasService } from '../services/despesas.service';
 import { CriarDespesaDto } from '../dto/criar-despesa.dto';
 import { CriarDespesaParceladaDto } from '../dto/criar-despesa-parcelada.dto';
 import { AtualizarCompetenciaDto } from '../dto/atualizar-competencia.dto';
+import { AtualizarDespesaDto } from '../dto/atualizar-despesa.dto';
+import { CriarDespesaGrupoDto } from '../dto/criar-despesa-grupo.dto';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
@@ -48,6 +50,16 @@ export class DespesasController {
     @ApiResponse({ status: 404, description: 'O ID do contrato informado não existe' })
     async cadastrarDespesa(@Body() criarDespesaDto: CriarDespesaDto) {
         return await this.despesasService.criarAvulsa(criarDespesaDto);
+    }
+
+    @Post('grupo')
+    @Roles('USER', 'ADMIN')
+    @ApiOperation({
+        summary: 'Lançar uma despesa comum a vários imóveis de um grupo',
+        description: 'Cria uma despesa por imóvel, todas com o mesmo valor, no contrato ativo que cobre cada um. 400 se algum imóvel não tem contrato ativo.',
+    })
+    async cadastrarDespesaGrupo(@Body() dto: CriarDespesaGrupoDto) {
+        return await this.despesasService.criarParaGrupo(dto);
     }
 
     @Post('parceladas')
@@ -96,6 +108,19 @@ export class DespesasController {
         const dataPagamento = new Date(dataPagamentoStr);
 
         return await this.despesasService.liquidarDespesa(id, dataPagamento, file);
+    }
+
+    @Patch(':id')
+    @Roles('USER', 'ADMIN')
+    @ApiOperation({
+        summary: 'Corrigir os dados de uma despesa já lançada',
+        description: 'Só o que for enviado é alterado. Em despesa PAGA, valor, tipo e vencimento não podem mudar (400); descrição e competência sim.',
+    })
+    async atualizarDados(
+        @Param('id', ParseIntPipe) id: number,
+        @Body() dto: AtualizarDespesaDto,
+    ) {
+        return await this.despesasService.atualizarDados(id, dto);
     }
 
     @Patch(':id/competencia')

@@ -1,10 +1,12 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
 import { mesDeCompetencia } from '../../despesas/utils/competencia-despesa';
 import { calcularQuitacao } from '../calculo/calcular-quitacao';
 import { gerarPdfReciboAluguelLocatario, DadosPdfReciboLocatario } from '../pdf/gerar-pdf';
+import { formatarEnderecoDoImovel } from '../../../common/utils/formatar-endereco';
+import { descricaoDeDespesaComTipo } from '../../../common/utils/descricao-de-despesa';
 
 export interface PessoaExibicao {
     nome: string;
@@ -47,6 +49,14 @@ export class RecibosLocatarioService {
         if (!contratoAtivo) {
             throw new NotFoundException(`Este imóvel não tem um contrato de locação ATIVO. Não é possível gerar o recibo.`);
         }
+
+        //Contrato que cobre mais de um imóvel tem um aluguel só: o recibo por imóvel mostraria o aluguel inteiro do
+        //contrato em cada loja, como se o locatário tivesse pago em dobro. Use o recibo do grupo.
+        if ((contratoAtivo.imoveisAdicionais ?? []).length > 0) {
+            throw new BadRequestException(
+                'Este imóvel está num contrato compartilhado por mais de um imóvel: o aluguel é um só para todas as lojas. Gere o recibo pelo grupo.',
+            );
+        }
         if (String(contratoAtivo.idLocatario) !== String(idLocatario)) {
             throw new NotFoundException(`O locatário ${idLocatario} não é o locatário atual do imóvel ${idImovel}.`);
         }
@@ -66,6 +76,18 @@ export class RecibosLocatarioService {
 
         const dataPagamento = despesaAluguel?.dataPagamento ? new Date(despesaAluguel.dataPagamento).toISOString().slice(0, 10) : null;
 
+        //Além do aluguel, o recibo comprova tudo o que o locatário JÁ PAGOU naquele mês de referência (condomínio,
+        //fundo de reserva...): as despesas do contrato com status PAGA e competência no mês, cada uma com a sua data
+        //de pagamento. Em aberto não entra (não é pagamento). Um DESCONTO pago aparece com o sinal negativo.
+        const outrosPagamentos = despesas
+            .filter((d: any) => d.tipo !== 'ALUGUEL' && d.status === 'PAGA' && mesDeCompetencia(d) === anoMesAlvo)
+            .sort((a: any, b: any) => String(a.dataPagamento ?? '').localeCompare(String(b.dataPagamento ?? '')))
+            .map((d: any) => ({
+                descricao: descricaoDeDespesaComTipo(d.descricao, d.tipo),
+                dataPagamento: d.dataPagamento ? new Date(d.dataPagamento).toISOString().slice(0, 10) : null,
+                valor: d.tipo === 'DESCONTO' ? -Number(d.valor) : Number(d.valor),
+            }));
+
         //Proprietário(s) reais do imóvel (idLocador + percentual, vindos do banco) — o nome/documento
         //de cada um só chega depois, via "exibicao.locadores" (gerarPdf), resolvido pelo FRONT.
         const proprietarios = (imovel.propriedadeimovel ?? []).map((p: any) => ({
@@ -78,11 +100,12 @@ export class RecibosLocatarioService {
             idLocatario,
             competencia: competencia.toISOString().slice(0, 10),
             imovel: {
-                endereco: imovel.endereco ? `${imovel.endereco.rua}, ${imovel.endereco.numero ?? 'S/N'}` : `Imóvel ${idImovel}`,
+                endereco: imovel.endereco ? formatarEnderecoDoImovel(imovel.endereco) : `Imóvel ${idImovel}`,
             },
             contrato: { id: contratoAtivo.id },
             quitacao,
             dataPagamento,
+            outrosPagamentos,
             proprietarios,
         };
     }
@@ -110,6 +133,7 @@ export class RecibosLocatarioService {
             imovel: recibo.imovel,
             quitacao: recibo.quitacao,
             dataPagamento: recibo.dataPagamento,
+            outrosPagamentos: recibo.outrosPagamentos,
             locadores: locadoresPdf,
         };
 

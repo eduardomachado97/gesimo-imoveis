@@ -26,6 +26,18 @@ export class InformeRendimentosController {
         return { idImovelNum, idLocadorNum, anoNum };
     }
 
+    private lerFiltrosDoGrupo(idGrupo?: string, idLocador?: string, ano?: string) {
+        const idGrupoNum = Number(idGrupo);
+        const idLocadorNum = Number(idLocador);
+        const anoNum = Number(ano);
+
+        if (!idGrupo || Number.isNaN(idGrupoNum)) throw new BadRequestException('Informe um "idGrupo" válido.');
+        if (!idLocador || Number.isNaN(idLocadorNum)) throw new BadRequestException('Informe um "idLocador" válido.');
+        if (!ano || Number.isNaN(anoNum) || anoNum < 2000 || anoNum > 2100) throw new BadRequestException('Informe um "ano" válido.');
+
+        return { idGrupoNum, idLocadorNum, anoNum };
+    }
+
     @Get()
     @Roles('USER', 'ADMIN')
     @ApiOperation({ summary: 'Prévia (JSON) do Informe de Rendimentos de um locador, num imóvel, num ano' })
@@ -39,6 +51,54 @@ export class InformeRendimentosController {
     ) {
         const { idImovelNum, idLocadorNum, anoNum } = this.lerFiltros(idImovel, idLocador, ano);
         return await this.informeRendimentosService.montarInforme(idImovelNum, idLocadorNum, anoNum);
+    }
+
+    //Informe de um GRUPO de imóveis (soma das lojas do locador). Rotas literais, sem colidir com a do imóvel.
+    @Get('grupo')
+    @Roles('USER', 'ADMIN')
+    @ApiOperation({ summary: 'Prévia (JSON) do Informe de Rendimentos de um locador, num grupo de imóveis, num ano' })
+    async montarInformeDoGrupo(
+        @Query('idGrupo') idGrupo: string,
+        @Query('idLocador') idLocador: string,
+        @Query('ano') ano: string,
+    ) {
+        const { idGrupoNum, idLocadorNum, anoNum } = this.lerFiltrosDoGrupo(idGrupo, idLocador, ano);
+        return await this.informeRendimentosService.montarInformeDoGrupo(idGrupoNum, idLocadorNum, anoNum);
+    }
+
+    @Get('grupo/pdf')
+    @Roles('USER', 'ADMIN')
+    @ApiOperation({
+        summary: 'Baixar o Informe de Rendimentos do grupo em PDF',
+        description: 'Soma as lojas do grupo e traz a indicação "Referente ao grupo". Nomes/documentos vêm resolvidos pelo front, só para exibição.',
+    })
+    async baixarPdfDoGrupo(
+        @Query('idGrupo') idGrupo: string,
+        @Query('idLocador') idLocador: string,
+        @Query('ano') ano: string,
+        @Query('nomeLocador') nomeLocador: string,
+        @Query('documentoLocador') documentoLocador: string | undefined,
+        @Query('nomeLocatario') nomeLocatario: string | undefined,
+        @Query('documentoLocatario') documentoLocatario: string | undefined,
+        @Query('nomeAdministradora') nomeAdministradora: string | undefined,
+        @Query('documentoAdministradora') documentoAdministradora: string | undefined,
+        @Res() res: Response,
+    ) {
+        const { idGrupoNum, idLocadorNum, anoNum } = this.lerFiltrosDoGrupo(idGrupo, idLocador, ano);
+        if (!nomeLocador) throw new BadRequestException('Informe o "nomeLocador".');
+
+        const { buffer, nomeArquivo } = await this.informeRendimentosService.gerarPdfDoGrupo(idGrupoNum, idLocadorNum, anoNum, {
+            locador: { nome: nomeLocador, documento: documentoLocador },
+            locatario: nomeLocatario ? { nome: nomeLocatario, documento: documentoLocatario } : null,
+            administradora: nomeAdministradora ? { nome: nomeAdministradora, documento: documentoAdministradora } : null,
+        });
+
+        const nomeArquivoAscii = nomeArquivo.normalize('NFD').replace(/[̀-ͯ]/g, '');
+        res.set({
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': `attachment; filename="${nomeArquivoAscii}"; filename*=UTF-8''${encodeURIComponent(nomeArquivo)}`,
+        });
+        res.send(buffer);
     }
 
     @Get('pdf')

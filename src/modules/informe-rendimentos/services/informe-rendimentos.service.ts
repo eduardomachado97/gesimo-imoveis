@@ -1,14 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { ImoveisService } from '../../imoveis/services/imoveis.service';
 import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
 import { MemoriaCalculoService } from '../../memoria-calculo/services/memoria-calculo.service';
+import { MemoriaGrupoService } from '../../memoria-calculo/services/memoria-grupo.service';
 import { IrrfService } from '../../irrf/services/irrf.service';
 import { TipoPessoaIrrf } from '../../irrf/dto/criar-tabela-irrf.dto';
 import { montarRateio } from '../../memoria-calculo/calculo/montar-rateio';
 import { montarLinhasAnuais, encontrarContratoMaisRecente, ItemMemoriaParaInforme } from '../calculo/montar-linhas-anuais';
+import { montarLinhasAnuaisDoGrupo, ItemMensalDoGrupo } from '../calculo/montar-linhas-anuais-grupo';
 import { lerDataIso } from '../../irrf/calculo/datas';
 import { gerarPdfInformeRendimentos, DadosPdfInforme } from '../pdf/gerar-pdf';
+import { formatarEnderecoDoImovel } from '../../../common/utils/formatar-endereco';
 
 export interface PessoaExibicao {
     nome: string;
@@ -33,12 +36,22 @@ export class InformeRendimentosService {
         private readonly despesasService: DespesasService,
         private readonly memoriaCalculoService: MemoriaCalculoService,
         private readonly irrfService: IrrfService,
+        private readonly memoriaGrupoService: MemoriaGrupoService,
     ) {}
 
     //Monta o informe anual (todos os meses, mesmo os sem despesa confirmada) de UM locador, em UM
     //imóvel, para UM ano-calendário. Não soma dados "inventados": um mês sem o aluguel confirmado como
     //recebido (ver abaixo) aparece com os valores zerados.
     async montarInforme(idImovel: number, idLocador: number, ano: number) {
+        //Um imóvel de contrato compartilhado tem o aluguel único do contrato misturado com o das outras lojas:
+        //o informe por imóvel contaria esse aluguel em cada loja. O documento certo é o do grupo.
+        const contratosDoImovel = await this.contratosService.listarTodos({ idImovel });
+        if (contratosDoImovel.some((contrato: any) => (contrato.imoveisAdicionais ?? []).length > 0)) {
+            throw new BadRequestException(
+                'Este imóvel está num contrato compartilhado por mais de um imóvel. Gere o informe de rendimentos do grupo, que soma as lojas sem contar o aluguel em dobro.',
+            );
+        }
+
         const imovel = await this.imoveisService.buscarPorId(idImovel);
         const memorias = await this.memoriaCalculoService.listarPorImovel(idImovel);
 
@@ -157,7 +170,7 @@ export class InformeRendimentosService {
             idImovel,
             idLocador,
             imovel: {
-                endereco: imovel.endereco ? `${imovel.endereco.rua}, ${imovel.endereco.numero ?? 'S/N'}` : `Imóvel ${idImovel}`,
+                endereco: imovel.endereco ? formatarEnderecoDoImovel(imovel.endereco) : `Imóvel ${idImovel}`,
                 bairro: imovel.endereco?.bairro ?? null,
                 uf: imovel.endereco?.estado ?? null,
                 municipio: imovel.endereco?.cidade ?? null,
@@ -180,6 +193,134 @@ export class InformeRendimentosService {
             linhas,
             totais,
         };
+    }
+
+    /**
+     * Informe anual de UM locador num GRUPO de imóveis: soma os contratos do grupo em que ele recebe e leva a
+     * indicação de que é referente ao grupo. Um mês entra pelo mesmo critério do informe por imóvel: aluguel
+     * (despesa ALUGUEL) do contrato com status PAGA. O IRRF de cada mês é calculado sobre a SOMA do que o locador
+     * recebeu no mês em todas as lojas (a tabela é progressiva), sempre pelo caminho "sem memória": com
+     * dependentes zerados e pessoa física, como o informe por imóvel faz nesse caso; abatimentos lançados só na
+     * memória do mês não entram aqui.
+     */
+    async montarInformeDoGrupo(idGrupo: number, idLocador: number, ano: number) {
+        const grupo = await this.memoriaGrupoService.carregarGrupo(idGrupo);
+        const idLocadorStr = String(idLocador);
+
+        //Todos os contratos (menos os apagados) que cobrem as lojas do grupo, cada um uma vez só: um contrato já
+        //encerrado também pode ter tido aluguel pago no ano
+        const contratos = new Map<string, { contrato: any; imoveis: typeof grupo.imovel }>();
+        for (const imovel of grupo.imovel) {
+            for (const contrato of await this.contratosService.listarTodos({ idImovel: imovel.id })) {
+                const existente = contratos.get(contrato.id);
+                if (existente) {
+                    if (!existente.imoveis.some((candidato) => candidato.id === imovel.id)) existente.imoveis.push(imovel);
+                } else {
+                    contratos.set(contrato.id, { contrato, imoveis: [imovel] });
+                }
+            }
+        }
+
+        const itens: ItemMensalDoGrupo[] = [];
+        const comissaoPorContrato = new Map<string, number>();
+        const contratosComRendimento: { idContrato: string; competencia: string }[] = [];
+
+        for (const [idContrato, { contrato, imoveis }] of contratos) {
+            const proprietario = this.memoriaGrupoService.proprietariosDoBloco(imoveis).find((p) => p.idLocador === idLocadorStr);
+            if (!proprietario) continue; //contrato de lojas que não são deste locador
+
+            comissaoPorContrato.set(idContrato, Number(contrato.comissao));
+
+            const jaProcessados = new Set<string>();
+            for (const despesa of await this.despesasService.listarDespesas(Number(idContrato))) {
+                if (despesa.tipo !== 'ALUGUEL' || despesa.status !== 'PAGA') continue;
+
+                const anoMes = new Date(despesa.dataVencimento).toISOString().slice(0, 7);
+                if (!anoMes.startsWith(`${ano}-`) || jaProcessados.has(anoMes)) continue; //duas pagas no mesmo mês: só a 1ª
+                jaProcessados.add(anoMes);
+
+                const [rateio] = montarRateio([{ idLocador: idLocadorStr, percentualParticipacao: proprietario.percentualParticipacao }], Number(despesa.valor));
+                itens.push({ idContrato, mes: Number(anoMes.slice(5, 7)), valorAluguel: rateio.valorAluguel, baseCalculoIrrf: rateio.baseCalculoIrrf });
+                contratosComRendimento.push({ idContrato, competencia: `${anoMes}-01` });
+            }
+        }
+
+        if (comissaoPorContrato.size === 0) {
+            throw new NotFoundException(`O locador ${idLocador} não é proprietário de nenhum imóvel com contrato neste grupo.`);
+        }
+
+        //IRRF de cada mês sobre a soma das bases do mês
+        const impostoPorMes = new Map<number, number>();
+        for (const mes of new Set(itens.map((item) => item.mes))) {
+            const baseDoMes = itens.filter((item) => item.mes === mes).reduce((soma, item) => soma + item.baseCalculoIrrf, 0);
+            const dataCompetencia = lerDataIso(`${ano}-${String(mes).padStart(2, '0')}-01`);
+            if (!dataCompetencia) continue;
+
+            try {
+                const resultado = await this.irrfService.calcular({
+                    tipoPessoa: TipoPessoaIrrf.FISICA,
+                    baseCalculo: baseDoMes,
+                    dataCompetencia,
+                    numeroDependentes: 0,
+                });
+                impostoPorMes.set(mes, resultado.valorIrrf);
+            } catch {
+                //Sem tabela IRRF vigente para a competência: não bloqueia a emissão, o mês entra com o IRRF zerado
+            }
+        }
+
+        const { linhas, totais } = montarLinhasAnuaisDoGrupo(itens, comissaoPorContrato, impostoPorMes);
+
+        //Cabeçalho: o contrato mais recente do ano (ou, sem rendimento no ano, o mais recente do grupo) identifica o locatário
+        const idContratoRepresentativo =
+            encontrarContratoMaisRecente(contratosComRendimento.map((c) => ({ ...c, valorAluguel: 0, baseCalculoIrrf: 0, valorIrrf: 0 }))) ??
+            [...comissaoPorContrato.keys()].sort((a, b) => Number(b) - Number(a))[0];
+        const contratoRepresentativo = contratos.get(idContratoRepresentativo)!.contrato;
+        const primeiroImovel = grupo.imovel[0];
+
+        return {
+            ano,
+            idGrupo,
+            idLocador,
+            grupo: { nome: grupo.nome },
+            imovel: {
+                endereco: grupo.imovel.map((imovel) => formatarEnderecoDoImovel(imovel.endereco)).join(' e '),
+                bairro: primeiroImovel?.endereco?.bairro ?? null,
+                uf: primeiroImovel?.endereco?.estado ?? null,
+                municipio: primeiroImovel?.endereco?.cidade ?? null,
+                cep: primeiroImovel?.endereco?.cep ?? null,
+                tipo: grupo.imovel.some((imovel: any) => imovel.classificacao === 'RURAL') ? 'Rural' : 'Urbano',
+            },
+            contrato: {
+                id: contratoRepresentativo.id,
+                numero: contratoRepresentativo.id,
+                dataInicio: new Date(contratoRepresentativo.dataInicio).toISOString().slice(0, 10),
+                idLocatario: contratoRepresentativo.idLocatario,
+            },
+            linhas,
+            totais,
+        };
+    }
+
+    async gerarPdfDoGrupo(idGrupo: number, idLocador: number, ano: number, exibicao: DadosExibicaoInforme): Promise<{ buffer: Buffer; nomeArquivo: string }> {
+        const informe = await this.montarInformeDoGrupo(idGrupo, idLocador, ano);
+
+        const dadosPdf: DadosPdfInforme = {
+            ano,
+            locador: exibicao.locador,
+            locatario: exibicao.locatario ?? null,
+            administradora: exibicao.administradora ?? null,
+            imovel: informe.imovel as DadosPdfInforme['imovel'],
+            contrato: { numero: String(informe.contrato.numero), dataInicio: informe.contrato.dataInicio },
+            grupo: informe.grupo,
+            linhas: informe.linhas,
+            totais: informe.totais,
+        };
+
+        const buffer = await gerarPdfInformeRendimentos(dadosPdf);
+        const nomeArquivo = `Informe de Rendimentos ${ano} - ${informe.grupo.nome} - ${exibicao.locador.nome}.pdf`;
+
+        return { buffer, nomeArquivo };
     }
 
     async gerarPdf(idImovel: number, idLocador: number, ano: number, exibicao: DadosExibicaoInforme): Promise<{ buffer: Buffer; nomeArquivo: string }> {

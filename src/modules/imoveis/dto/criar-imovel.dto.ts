@@ -29,6 +29,11 @@ class EnderecoDto {
     @IsOptional()
     numero?: string;
 
+    @ApiPropertyOptional({example: 'LOJA 1C', description: 'Complemento (apto, loja, bloco...). Nulo quando não há.', nullable: true})
+    @IsString()
+    @IsOptional()
+    complemento?: string | null;
+
     @ApiProperty ({example: 'Centro'})
     @IsString()
     @IsNotEmpty()
@@ -51,15 +56,21 @@ class EnderecoDto {
 }
 
 export class CriarImovelDto {
-    @ApiPropertyOptional({example: 'IPTU-999888'})
-    @IsString()
+    // Listas em vez de um campo único: alguns imóveis têm mais de uma inscrição de IPTU/Bombeiro
+    // (ex. lote desmembrado que a prefeitura ainda não unificou).
+    @ApiPropertyOptional({type: [String], example: ['IPTU-999888'], description: 'Inscrições de IPTU vinculadas ao imóvel'})
     @IsOptional()
-    inscricaoIPTU?: string;
+    @IsArray()
+    @IsString({each: true})
+    @IsNotEmpty({each: true})
+    inscricoesIPTU?: string[];
 
-    @ApiPropertyOptional({example: 'BOMB-123'})
-    @IsString()
+    @ApiPropertyOptional({type: [String], example: ['BOMB-123'], description: 'Inscrições de Bombeiro vinculadas ao imóvel'})
     @IsOptional()
-    inscricaoBombeiro?: string;
+    @IsArray()
+    @IsString({each: true})
+    @IsNotEmpty({each: true})
+    inscricoesBombeiro?: string[];
 
     @ApiPropertyOptional({example: '150m2'})
     @IsString()

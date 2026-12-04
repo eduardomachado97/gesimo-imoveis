@@ -5,6 +5,9 @@ import { RecibosLocadorService } from './services/recibos-locador.service';
 import { ImoveisModule } from '../imoveis/imoveis.module';
 import { ContratosModule } from '../contratos/contratos.module';
 import { DespesasModule } from '../despesas/despesas.module';
+import { MemoriaCalculoModule } from '../memoria-calculo/memoria-calculo.module';
+import { RecibosGrupoLocadorController } from './controllers/recibos-grupo-locador.controller';
+import { RecibosGrupoLocadorService } from './services/recibos-grupo-locador.service';
 
 //Recibo de Aluguel ENDEREÇADO AO LOCADOR (comprova o repasse líquido feito a ele). Ver
 //RecibosLocatarioModule para o recibo endereçado ao locatário (comprova o pagamento dele) — os dois
@@ -17,8 +20,8 @@ import { DespesasModule } from '../despesas/despesas.module';
 //locador/locatário/administradora continuam vindo resolvidos do front, mesma decisão já tomada na
 //Memória de Cálculo e no Informe de Rendimentos.
 @Module({
-    imports: [ImoveisModule, ContratosModule, DespesasModule, HttpResilienteModule],
-    controllers: [RecibosLocadorController],
-    providers: [RecibosLocadorService],
+    imports: [ImoveisModule, ContratosModule, DespesasModule, HttpResilienteModule, MemoriaCalculoModule],
+    controllers: [RecibosLocadorController, RecibosGrupoLocadorController],
+    providers: [RecibosLocadorService, RecibosGrupoLocadorService],
 })
 export class RecibosLocadorModule {}

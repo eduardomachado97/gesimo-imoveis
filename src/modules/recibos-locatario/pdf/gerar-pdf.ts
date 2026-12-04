@@ -23,6 +23,8 @@ export interface DadosPdfReciboLocatario {
     imovel: { endereco: string };
     quitacao: QuitacaoReciboPdf;
     dataPagamento: string | null; // "AAAA-MM-DD" ou null se ainda pendente
+    //Demais despesas PAGAS do mês (condomínio, fundo de reserva...), uma linha cada; valor negativo = desconto
+    outrosPagamentos: { descricao: string; dataPagamento: string | null; valor: number }[];
     //Proprietário(s) do imóvel alugado — exibidos no recibo só para transparência de quem é o dono do
     //imóvel; não entram em nenhum cálculo deste recibo (o locatário deve o valor cheio, sem rateio).
     locadores: LocadorReciboPdf[];
@@ -58,7 +60,7 @@ export async function gerarPdfReciboAluguelLocatario(dados: DadosPdfReciboLocata
 function desenharHistorico(doc: PDFKit.PDFDocument, x0: number, y: number, largura: number, dados: DadosPdfReciboLocatario): number {
     const tabela = iniciarTabelaHistorico(doc, x0, y, largura);
 
-    //Um único bloco: o imóvel alugado e o pagamento do aluguel do mês. Sem bloco de comissão/repasse —
+    //Um único bloco: o imóvel alugado, o pagamento do aluguel do mês e as demais despesas pagas no mês. Sem bloco de comissão/repasse —
     //isso é assunto entre o corretor e o locador, não pertence ao recibo do locatário.
     tabela.linhaTexto(`(${dados.idImovel}) ${dados.imovel.endereco}`, { negrito: true });
 
@@ -69,6 +71,10 @@ function desenharHistorico(doc: PDFKit.PDFDocument, x0: number, y: number, largu
         dados.quitacao.pendente ? null : dados.quitacao.valorPago,
         'pagamentos',
     );
+
+    for (const pagamento of dados.outrosPagamentos) {
+        tabela.linhaLancamento(pagamento.dataPagamento, pagamento.descricao.toLocaleUpperCase('pt-BR'), pagamento.valor, 'pagamentos');
+    }
 
     if (dados.quitacao.pendente) {
         tabela.linhaAviso('O aluguel deste mês ainda não foi confirmado como pago — nenhum valor foi quitado.');

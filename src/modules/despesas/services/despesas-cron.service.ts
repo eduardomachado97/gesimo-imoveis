@@ -1,30 +1,42 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../../database/prisma.service';
 
 @Injectable()
-export class DespesasCronService {
+export class DespesasCronService implements OnApplicationBootstrap {
     //Esse Logger é usado só pra conseguirmos ver as mensagens coloridas no terminal
     //e saber que o robô acordou sem precisar olhar o banco de dados
-    //ou seja, é só pra debug
     private readonly logger = new Logger(DespesasCronService.name);
 
     //Aqui é onde eu vou injetar o prisma porque o robô vai precisar
     //ler os contratos e salvar as despesas no banco de dados
     constructor(private prisma: PrismaService) {}
 
-    //O @Cron é que faz o robô acordar todo dia 1 do mês às 00:00
-    //porém, para a apresentação, vou colocar a cada 30 segundos,
-    //pra gente ver o robô acordando e salvando as despesas no banco de dados
-    @Cron(CronExpression.EVERY_30_MINUTES)
+    //O robô roda UMA vez por dia (de manhã) e também uma vez quando o serviço sobe. A varredura é
+    //idempotente (só cria o aluguel do mês que ainda não existe), então rodar mais vezes não adiciona
+    //nada — só gasta consulta. Antes rodava a cada 30 minutos, valor deixado da apresentação.
+    //
+    //Por que não só "dia 1 às 00:00"? O servidor do GesImo é um programa de desktop: pode estar
+    //desligado nesse horário. Rodar todo dia e ao iniciar garante que o aluguel do mês seja lançado
+    //assim que o servidor estiver no ar, mesmo que o dia 1 tenha passado com ele desligado.
+    @Cron(CronExpression.EVERY_DAY_AT_6AM)
     async gerarAlugueisMensais() {
         this.logger.log('O robô acordou e vai gerar as despesas de aluguel do mês...');
 
         try{
-            //O primeiro passo é pedir para o Prisma buscar na tabela de contratos
-            //somente os contratos que estão valendo (status ATIVO)
+            //Aqui é pra descobrir o dia e mês que estamos hoje
+            const dataAtual = new Date();
+            const primeiroDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 1);
+            const primeiroDiaDoProximoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth() + 1, 1);
+
+            //O primeiro passo é pedir para o Prisma buscar na tabela de contratos somente os contratos
+            //que estão valendo (status ATIVO) e que já começaram: um contrato ATIVO cuja data de início
+            //é de um mês futuro ainda não deve nenhum aluguel.
             const contratosAtivos = await this.prisma.contratolocacao.findMany({
-                where: {status: 'ATIVO'}
+                where: {
+                    status: 'ATIVO',
+                    dataInicio: { lt: primeiroDiaDoProximoMes },
+                }
             });
 
             //Se não tiver nenhum, o robô avisa e volta a dormir
@@ -32,10 +44,6 @@ export class DespesasCronService {
                 this.logger.log('Não há contratos ativos no momento');
                 return;
             }
-
-            //Aqui é pra descobrir o dia e mês que estamos hoje
-            const dataAtual = new Date();
-            const primeiroDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 1);
 
             //Achado real (prática confirmada com o usuário): o aluguel USADO neste mês só é pago no
             //mês SEGUINTE (dia 10) — vencimento e competência (mês a que a despesa se refere) deixam
@@ -47,16 +55,20 @@ export class DespesasCronService {
             //Agora o robô vai percorrer os contratos ativos, um de cada vez
             for (const contrato of contratosAtivos){
 
-                //TRAVA DE SEGURANÇA: pra evitar que o robô crie dois aluguéis no mesmo mês por engano
-                //se o servidor reiniciar, ele verifica se já existe uma despesa de aluguel para o
-                //contrato e para a competência atual. Precisa ser por competência, não mais por
-                //vencimento: o vencimento agora cai no mês seguinte, então "vencimento >= início do
-                //mês atual" nunca mais seria verdade pra uma despesa recém-criada por este robô.
+                //TRAVA DE SEGURANÇA: antes de lançar, confere se já existe uma despesa de ALUGUEL deste
+                //contrato com a competência do mês atual — lançada pelo robô OU à mão. Precisa ser por
+                //competência, não por vencimento: o vencimento cai no mês seguinte. Despesas antigas,
+                //de antes do campo competência existir, não têm competência (null) e valem pelo mês do
+                //vencimento (mesma regra de mesDeCompetencia, em despesas/utils); sem esse ramo, um
+                //aluguel já lançado assim passaria despercebido e o robô criaria outro em cima dele.
                 const despesaExistente = await this.prisma.despesa.findFirst({
                     where: {
                         idContratoLocacao: contrato.id,
                         tipo: 'ALUGUEL',
-                        competencia: primeiroDiaDoMes,
+                        OR: [
+                            { competencia: primeiroDiaDoMes },
+                            { competencia: null, dataVencimento: { gte: primeiroDiaDoMes, lt: primeiroDiaDoProximoMes } },
+                        ],
                     }
                 });
 
@@ -83,5 +95,11 @@ export class DespesasCronService {
             //Se o banco cair, o robô não vai travar a aplicação toda
             this.logger.error('Erro ao gerar despesas de aluguel:', error);
         }
+    }
+
+    //Varredura de recuperação ao subir o serviço (ver a nota em gerarAlugueisMensais). Não espera nem
+    //trava a inicialização: o método já captura os próprios erros.
+    onApplicationBootstrap() {
+        void this.gerarAlugueisMensais();
     }
 }

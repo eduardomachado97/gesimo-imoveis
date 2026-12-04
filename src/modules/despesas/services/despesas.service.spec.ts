@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { DespesasService } from './despesas.service';
 
 describe('DespesasService - buscarPorId e listarPorImovel', () => {
@@ -44,9 +44,16 @@ describe('DespesasService - buscarPorId e listarPorImovel', () => {
 
         const resultado = await service.listarPorImovel(1);
 
-        expect(prisma.contratolocacao.findMany).toHaveBeenCalledWith({ where: { idImovel: 1 }, select: { id: true } });
+        // contrato de um imóvel só OU contrato compartilhado em que o imóvel entra como adicional
+        expect(prisma.contratolocacao.findMany).toHaveBeenCalledWith({
+            where: { status: { not: 'INATIVO' }, OR: [{ idImovel: 1 }, { contratoimoveladicional: { some: { idImovel: 1 } } }] },
+            select: { id: true },
+        });
+        // despesa de OUTRO imóvel do mesmo contrato compartilhado não entra; a sem imóvel (aluguel) entra
         expect(prisma.despesa.findMany).toHaveBeenCalledWith(
-            expect.objectContaining({ where: { idContratoLocacao: { in: [BigInt(10), BigInt(11)] } } }),
+            expect.objectContaining({
+                where: { idContratoLocacao: { in: [BigInt(10), BigInt(11)] }, AND: [{ OR: [{ idImovel: null }, { idImovel: 1 }] }] },
+            }),
         );
         expect(resultado).toHaveLength(1);
     });
@@ -70,20 +77,23 @@ describe('DespesasService - buscarPorId e listarPorImovel', () => {
             expect.objectContaining({
                 where: {
                     idContratoLocacao: { in: [BigInt(10)] },
-                    OR: [{ status: 'EM_ABERTO' }, { status: 'PAGA', comprovantePagamento: null }],
+                    AND: [
+                        { OR: [{ idImovel: null }, { idImovel: 1 }] },
+                        { OR: [{ status: 'EM_ABERTO' }, { status: 'PAGA', comprovantePagamento: null }] },
+                    ],
                 },
             }),
         );
     });
 
-    it('emAberto ausente/false não aplica o filtro OR', async () => {
+    it('emAberto ausente/false não aplica o filtro de status', async () => {
         prisma.contratolocacao.findMany.mockResolvedValue([{ id: BigInt(10) }]);
         prisma.despesa.findMany.mockResolvedValue([]);
 
         await service.listarPorImovel(1);
 
         const args = prisma.despesa.findMany.mock.calls[0][0];
-        expect(args.where.OR).toBeUndefined();
+        expect(args.where.AND).toHaveLength(1); // só o filtro de imóvel
     });
 
     // Achado real: o badge "Quitada"/"Paga, falta comprovante" do front lê despesa.temComprovante —
@@ -276,5 +286,189 @@ describe('DespesasService - atualizarCompetencia', () => {
             expect.objectContaining({ where: { id: BigInt(1) }, data: { competencia: new Date('2026-11-01') } }),
         );
         expect(resultado.competencia).toEqual(new Date('2026-11-01'));
+    });
+});
+
+describe('DespesasService - atualizarDados', () => {
+    let service: DespesasService;
+    let prisma: any;
+
+    beforeEach(() => {
+        prisma = {
+            despesa: {
+                findUnique: jest.fn(),
+                update: jest.fn((args: any) => Promise.resolve({ id: BigInt(1), idContratoLocacao: BigInt(10), valor: 1000, ...args.data })),
+            },
+        };
+        service = new DespesasService(prisma);
+    });
+
+    it('404 quando a despesa não existe', async () => {
+        prisma.despesa.findUnique.mockResolvedValue(null);
+
+        await expect(service.atualizarDados(99, { descricao: 'X' })).rejects.toThrow(NotFoundException);
+    });
+
+    it('altera só o que foi enviado e tira os espaços da descrição', async () => {
+        prisma.despesa.findUnique.mockResolvedValue({ id: BigInt(1), status: 'EM_ABERTO' });
+
+        await service.atualizarDados(1, { descricao: '  ALUGUEL DEZEMBRO ', valor: 1500 });
+
+        expect(prisma.despesa.update).toHaveBeenCalledWith(
+            expect.objectContaining({ data: { descricao: 'ALUGUEL DEZEMBRO', valor: 1500 } }),
+        );
+    });
+
+    it('despesa PAGA aceita corrigir a descrição, mas trava valor, tipo e vencimento', async () => {
+        prisma.despesa.findUnique.mockResolvedValue({ id: BigInt(1), status: 'PAGA' });
+
+        await expect(service.atualizarDados(1, { valor: 2000 })).rejects.toThrow('só permite corrigir a descrição');
+        await expect(service.atualizarDados(1, { tipo: 'IPTU' as any })).rejects.toThrow(BadRequestException);
+
+        await service.atualizarDados(1, { descricao: 'CORRIGIDA' });
+        expect(prisma.despesa.update).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('DespesasService - despesa de um imóvel de contrato compartilhado e despesa de grupo', () => {
+    let service: DespesasService;
+    let prisma: any;
+
+    const dadosBase: any = { descricao: 'Rateio', valor: 350, tipo: 'OUTRA', dataVencimento: new Date('2026-12-10') };
+
+    beforeEach(() => {
+        prisma = {
+            despesa: {
+                create: jest.fn((args: any) => Promise.resolve({ id: BigInt(1), valor: args.data.valor, ...args.data })),
+            },
+            contratolocacao: { findUnique: jest.fn(), findFirst: jest.fn() },
+            grupoimovel: { findUnique: jest.fn() },
+            $transaction: jest.fn((promessas: any[]) => Promise.all(promessas)),
+        };
+        service = new DespesasService(prisma);
+    });
+
+    describe('criarAvulsa com idImovel', () => {
+        it('aceita o imóvel quando ele é um dos que o contrato cobre', async () => {
+            prisma.contratolocacao.findUnique.mockResolvedValue({ id: BigInt(5), idImovel: 1, contratoimoveladicional: [{ idImovel: 2 }] });
+
+            await service.criarAvulsa({ ...dadosBase, idContratoLocacao: 5, idImovel: 2 });
+
+            expect(prisma.despesa.create).toHaveBeenCalledWith({ data: expect.objectContaining({ idImovel: 2 }) });
+        });
+
+        it('recusa um imóvel que não faz parte do contrato', async () => {
+            prisma.contratolocacao.findUnique.mockResolvedValue({ id: BigInt(5), idImovel: 1, contratoimoveladicional: [] });
+
+            await expect(service.criarAvulsa({ ...dadosBase, idContratoLocacao: 5, idImovel: 9 })).rejects.toThrow('não faz parte do contrato');
+            expect(prisma.despesa.create).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('criarParaGrupo', () => {
+        const grupo = { id: 1, nome: 'Lojas Centro', imovel: [{ id: 1 }, { id: 2 }, { id: 3 }] };
+
+        beforeEach(() => {
+            prisma.grupoimovel.findUnique.mockResolvedValue(grupo);
+            // lojas 1 e 2 dividem o contrato 10; a loja 3 tem o seu próprio (11)
+            prisma.contratolocacao.findFirst.mockImplementation(async ({ where }: any) => {
+                const idImovel = where.OR[0].idImovel;
+                return { id: BigInt(idImovel === 3 ? 11 : 10) };
+            });
+        });
+
+        it('cria uma despesa por loja com o MESMO valor, no contrato de cada uma, ligadas pelo mesmo vínculo', async () => {
+            const resultado = await service.criarParaGrupo({ ...dadosBase, idGrupo: 1 });
+
+            expect(resultado).toHaveLength(3);
+            const gravacoes = prisma.despesa.create.mock.calls.map((chamada: any[]) => chamada[0].data);
+            expect(gravacoes.map((g: any) => [g.idImovel, Number(g.idContratoLocacao), g.valor])).toEqual([
+                [1, 10, 350],
+                [2, 10, 350],
+                [3, 11, 350],
+            ]);
+            expect(new Set(gravacoes.map((g: any) => g.grupoReplicacao)).size).toBe(1);
+            expect(gravacoes[0].grupoReplicacao).toBeTruthy();
+        });
+
+        it('lança só nas lojas escolhidas', async () => {
+            await service.criarParaGrupo({ ...dadosBase, idGrupo: 1, idsImoveis: [2] });
+
+            expect(prisma.despesa.create).toHaveBeenCalledTimes(1);
+        });
+
+        it('recusa loja que não é do grupo', async () => {
+            await expect(service.criarParaGrupo({ ...dadosBase, idGrupo: 1, idsImoveis: [99] })).rejects.toThrow('não faz parte do grupo');
+        });
+
+        it('recusa tudo (não cria nada) se alguma loja não tem contrato ativo, dizendo qual', async () => {
+            prisma.contratolocacao.findFirst.mockImplementation(async ({ where }: any) =>
+                where.OR[0].idImovel === 2 ? null : { id: BigInt(10) },
+            );
+
+            await expect(service.criarParaGrupo({ ...dadosBase, idGrupo: 1 })).rejects.toThrow('não têm contrato ativo para receber a despesa: 2');
+            expect(prisma.despesa.create).not.toHaveBeenCalled();
+        });
+
+        it('404 para grupo inexistente', async () => {
+            prisma.grupoimovel.findUnique.mockResolvedValue(null);
+
+            await expect(service.criarParaGrupo({ ...dadosBase, idGrupo: 9 })).rejects.toThrow(NotFoundException);
+        });
+    });
+});
+
+describe('DespesasService - proprietário responsável pela despesa', () => {
+    let service: DespesasService;
+    let prisma: any;
+
+    const despesaPaga = { id: BigInt(1), status: 'PAGA', tipo: 'MANUTENCAO', valor: 100, idLocadorDestino: null, idContratoLocacao: BigInt(10), idImovel: null };
+
+    beforeEach(() => {
+        prisma = {
+            despesa: {
+                findUnique: jest.fn().mockResolvedValue(despesaPaga),
+                create: jest.fn().mockImplementation(({ data }: any) => ({ id: BigInt(2), ...data })),
+                update: jest.fn().mockImplementation(({ data }: any) => ({ ...despesaPaga, ...data })),
+            },
+            contratolocacao: { findUnique: jest.fn().mockResolvedValue({ id: BigInt(10), idImovel: 1, status: 'ATIVO', contratoimoveladicional: [] }) },
+            propriedadeimovel: { findFirst: jest.fn().mockResolvedValue({ idImovel: 1 }) },
+        };
+        service = new DespesasService(prisma);
+    });
+
+    const nova: any = { idContratoLocacao: 10, descricao: 'Conserto', valor: 100, tipo: 'MANUTENCAO', dataVencimento: new Date('2026-12-10') };
+
+    it('sem informar, a despesa não tem responsável (dividida pela posse)', async () => {
+        await service.criarAvulsa(nova);
+
+        expect(prisma.despesa.create.mock.calls[0][0].data).toMatchObject({ idLocadorDestino: null });
+    });
+
+    it('aceita um proprietário do imóvel como responsável', async () => {
+        const criada: any = await service.criarAvulsa({ ...nova, idLocadorDestino: 3 });
+
+        expect(criada.idLocadorDestino).toBe('3');
+    });
+
+    it('recusa responsável em aluguel ou acréscimo, e quem não é dono', async () => {
+        await expect(service.criarAvulsa({ ...nova, tipo: 'ACRESCIMO', idLocadorDestino: 3 })).rejects.toThrow('não abatem do locador');
+        prisma.propriedadeimovel.findFirst.mockResolvedValue(null);
+        await expect(service.criarAvulsa({ ...nova, idLocadorDestino: 99 })).rejects.toThrow('não é proprietário');
+        expect(prisma.despesa.create).not.toHaveBeenCalled();
+    });
+
+    it('permite trocar o responsável mesmo numa despesa PAGA', async () => {
+        await service.atualizarDados(1, { idLocadorDestino: 3 } as any);
+
+        expect(prisma.despesa.update.mock.calls[0][0].data).toMatchObject({ idLocadorDestino: BigInt(3) });
+    });
+
+    it('trocar o tipo para acréscimo limpa o responsável', async () => {
+        prisma.despesa.findUnique.mockResolvedValue({ ...despesaPaga, status: 'EM_ABERTO', idLocadorDestino: BigInt(3) });
+
+        await service.atualizarDados(1, { tipo: 'ACRESCIMO' } as any);
+
+        expect(prisma.despesa.update.mock.calls[0][0].data).toMatchObject({ idLocadorDestino: null });
     });
 });

@@ -124,6 +124,7 @@ exports.Prisma.EnderecoScalarFieldEnum = {
   id: 'id',
   rua: 'rua',
   numero: 'numero',
+  complemento: 'complemento',
   bairro: 'bairro',
   cidade: 'cidade',
   estado: 'estado',
@@ -133,13 +134,30 @@ exports.Prisma.EnderecoScalarFieldEnum = {
 exports.Prisma.ImovelScalarFieldEnum = {
   id: 'id',
   idEndereco: 'idEndereco',
-  inscricaoIPTU: 'inscricaoIPTU',
-  inscricaoBombeiro: 'inscricaoBombeiro',
+  idGrupo: 'idGrupo',
   metragem: 'metragem',
   dataCadastro: 'dataCadastro',
   classificacao: 'classificacao',
   tipologia: 'tipologia',
   status: 'status'
+};
+
+exports.Prisma.GrupoimovelScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.InscricaoiptuScalarFieldEnum = {
+  id: 'id',
+  idImovel: 'idImovel',
+  numero: 'numero'
+};
+
+exports.Prisma.InscricaobombeiroScalarFieldEnum = {
+  id: 'id',
+  idImovel: 'idImovel',
+  numero: 'numero'
 };
 
 exports.Prisma.PropriedadeimovelScalarFieldEnum = {
@@ -157,12 +175,39 @@ exports.Prisma.ContratolocacaoScalarFieldEnum = {
   idLocatario: 'idLocatario',
   dataInicio: 'dataInicio',
   dataFim: 'dataFim',
+  dataFimOriginal: 'dataFimOriginal',
+  statusAnteriorInativacao: 'statusAnteriorInativacao',
   dataReajuste: 'dataReajuste',
   periodicidade: 'periodicidade',
   valorAluguel: 'valorAluguel',
   status: 'status',
   contratoDigitalizado: 'contratoDigitalizado',
   comissao: 'comissao'
+};
+
+exports.Prisma.ContratoimoveladicionalScalarFieldEnum = {
+  id: 'id',
+  idContrato: 'idContrato',
+  idImovel: 'idImovel',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.LocatarioadicionalScalarFieldEnum = {
+  id: 'id',
+  idContrato: 'idContrato',
+  idLocatario: 'idLocatario',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.AditivocontratoScalarFieldEnum = {
+  id: 'id',
+  idContrato: 'idContrato',
+  dataInicio: 'dataInicio',
+  dataFim: 'dataFim',
+  prorrogacao: 'prorrogacao',
+  status: 'status',
+  arquivo: 'arquivo',
+  criadoEm: 'criadoEm'
 };
 
 exports.Prisma.ReajustecontratoScalarFieldEnum = {
@@ -183,6 +228,7 @@ exports.Prisma.MemoriacalculoScalarFieldEnum = {
   idImovel: 'idImovel',
   competencia: 'competencia',
   valorAluguelBase: 'valorAluguelBase',
+  descricaoAluguel: 'descricaoAluguel',
   idContaBancaria: 'idContaBancaria',
   contaDescricao: 'contaDescricao',
   contaBanco: 'contaBanco',
@@ -196,6 +242,8 @@ exports.Prisma.MemoriacalculoScalarFieldEnum = {
   reajustePercentual: 'reajustePercentual',
   reajusteValorAnterior: 'reajusteValorAnterior',
   totalAPagar: 'totalAPagar',
+  locatarioPessoaJuridica: 'locatarioPessoaJuridica',
+  valorIrrfRetido: 'valorIrrfRetido',
   geradoPorUsuarioId: 'geradoPorUsuarioId',
   criadoEm: 'criadoEm'
 };
@@ -207,6 +255,42 @@ exports.Prisma.MemoriacalculoitemScalarFieldEnum = {
   nomeLocador: 'nomeLocador',
   documentoLocador: 'documentoLocador',
   percentualParticipacao: 'percentualParticipacao',
+  valorAluguel: 'valorAluguel',
+  valorReembolsos: 'valorReembolsos',
+  valorDescontos: 'valorDescontos',
+  baseCalculoIrrf: 'baseCalculoIrrf',
+  valorIrrf: 'valorIrrf',
+  valorAPagar: 'valorAPagar',
+  detalhesExtras: 'detalhesExtras'
+};
+
+exports.Prisma.MemoriagrupoScalarFieldEnum = {
+  id: 'id',
+  idGrupo: 'idGrupo',
+  nomeGrupo: 'nomeGrupo',
+  competencia: 'competencia',
+  totalAPagar: 'totalAPagar',
+  locatarioPessoaJuridica: 'locatarioPessoaJuridica',
+  valorIrrfRetido: 'valorIrrfRetido',
+  detalhamento: 'detalhamento',
+  contaDescricao: 'contaDescricao',
+  contaBanco: 'contaBanco',
+  contaAgencia: 'contaAgencia',
+  contaNumero: 'contaNumero',
+  contaTipoChavePix: 'contaTipoChavePix',
+  contaChavePix: 'contaChavePix',
+  contaTitular: 'contaTitular',
+  contaDocumentoTitular: 'contaDocumentoTitular',
+  geradoPorUsuarioId: 'geradoPorUsuarioId',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.MemoriagrupoitemScalarFieldEnum = {
+  id: 'id',
+  idMemoriaGrupo: 'idMemoriaGrupo',
+  idLocador: 'idLocador',
+  nomeLocador: 'nomeLocador',
+  documentoLocador: 'documentoLocador',
   valorAluguel: 'valorAluguel',
   valorReembolsos: 'valorReembolsos',
   valorDescontos: 'valorDescontos',
@@ -229,7 +313,10 @@ exports.Prisma.DespesaScalarFieldEnum = {
   comprovantePagamento: 'comprovantePagamento',
   grupoParcelamento: 'grupoParcelamento',
   numeroParcela: 'numeroParcela',
-  totalParcelas: 'totalParcelas'
+  totalParcelas: 'totalParcelas',
+  idImovel: 'idImovel',
+  grupoReplicacao: 'grupoReplicacao',
+  idLocadorDestino: 'idLocadorDestino'
 };
 
 exports.Prisma.TabelairrfScalarFieldEnum = {
@@ -276,6 +363,10 @@ exports.Prisma.NullableJsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
@@ -284,6 +375,7 @@ exports.Prisma.NullsOrder = {
 exports.Prisma.enderecoOrderByRelevanceFieldEnum = {
   rua: 'rua',
   numero: 'numero',
+  complemento: 'complemento',
   bairro: 'bairro',
   cidade: 'cidade',
   estado: 'estado',
@@ -291,9 +383,19 @@ exports.Prisma.enderecoOrderByRelevanceFieldEnum = {
 };
 
 exports.Prisma.imovelOrderByRelevanceFieldEnum = {
-  inscricaoIPTU: 'inscricaoIPTU',
-  inscricaoBombeiro: 'inscricaoBombeiro',
   metragem: 'metragem'
+};
+
+exports.Prisma.grupoimovelOrderByRelevanceFieldEnum = {
+  nome: 'nome'
+};
+
+exports.Prisma.inscricaoiptuOrderByRelevanceFieldEnum = {
+  numero: 'numero'
+};
+
+exports.Prisma.inscricaobombeiroOrderByRelevanceFieldEnum = {
+  numero: 'numero'
 };
 
 exports.Prisma.contratolocacaoOrderByRelevanceFieldEnum = {
@@ -305,6 +407,7 @@ exports.Prisma.reajustecontratoOrderByRelevanceFieldEnum = {
 };
 
 exports.Prisma.memoriacalculoOrderByRelevanceFieldEnum = {
+  descricaoAluguel: 'descricaoAluguel',
   contaDescricao: 'contaDescricao',
   contaBanco: 'contaBanco',
   contaAgencia: 'contaAgencia',
@@ -331,9 +434,27 @@ exports.Prisma.memoriacalculoitemOrderByRelevanceFieldEnum = {
   documentoLocador: 'documentoLocador'
 };
 
+exports.Prisma.memoriagrupoOrderByRelevanceFieldEnum = {
+  nomeGrupo: 'nomeGrupo',
+  contaDescricao: 'contaDescricao',
+  contaBanco: 'contaBanco',
+  contaAgencia: 'contaAgencia',
+  contaNumero: 'contaNumero',
+  contaTipoChavePix: 'contaTipoChavePix',
+  contaChavePix: 'contaChavePix',
+  contaTitular: 'contaTitular',
+  contaDocumentoTitular: 'contaDocumentoTitular'
+};
+
+exports.Prisma.memoriagrupoitemOrderByRelevanceFieldEnum = {
+  nomeLocador: 'nomeLocador',
+  documentoLocador: 'documentoLocador'
+};
+
 exports.Prisma.despesaOrderByRelevanceFieldEnum = {
   descricao: 'descricao',
-  grupoParcelamento: 'grupoParcelamento'
+  grupoParcelamento: 'grupoParcelamento',
+  grupoReplicacao: 'grupoReplicacao'
 };
 
 exports.Prisma.tabelairrfOrderByRelevanceFieldEnum = {
@@ -362,16 +483,22 @@ exports.status_imovel_enum = exports.$Enums.status_imovel_enum = {
   INATIVO: 'INATIVO'
 };
 
+exports.status_contrato_enum = exports.$Enums.status_contrato_enum = {
+  ATIVO: 'ATIVO',
+  ENCERRADO: 'ENCERRADO',
+  CANCELADO: 'CANCELADO',
+  INATIVO: 'INATIVO'
+};
+
 exports.periodicidade_reajuste_enum = exports.$Enums.periodicidade_reajuste_enum = {
   MENSAL: 'MENSAL',
   SEMESTRAL: 'SEMESTRAL',
   ANUAL: 'ANUAL'
 };
 
-exports.status_contrato_enum = exports.$Enums.status_contrato_enum = {
+exports.status_aditivo_enum = exports.$Enums.status_aditivo_enum = {
   ATIVO: 'ATIVO',
-  ENCERRADO: 'ENCERRADO',
-  CANCELADO: 'CANCELADO'
+  INATIVO: 'INATIVO'
 };
 
 exports.indice_reajuste_enum = exports.$Enums.indice_reajuste_enum = {
@@ -388,7 +515,9 @@ exports.tipo_despesa_enum = exports.$Enums.tipo_despesa_enum = {
   TAXA_BOMBEIRO: 'TAXA_BOMBEIRO',
   SEGURO_INCENDIO: 'SEGURO_INCENDIO',
   MANUTENCAO: 'MANUTENCAO',
-  OUTRA: 'OUTRA'
+  OUTRA: 'OUTRA',
+  ACRESCIMO: 'ACRESCIMO',
+  DESCONTO: 'DESCONTO'
 };
 
 exports.status_despesa_enum = exports.$Enums.status_despesa_enum = {
@@ -414,11 +543,19 @@ exports.origem_indice_enum = exports.$Enums.origem_indice_enum = {
 exports.Prisma.ModelName = {
   endereco: 'endereco',
   imovel: 'imovel',
+  grupoimovel: 'grupoimovel',
+  inscricaoiptu: 'inscricaoiptu',
+  inscricaobombeiro: 'inscricaobombeiro',
   propriedadeimovel: 'propriedadeimovel',
   contratolocacao: 'contratolocacao',
+  contratoimoveladicional: 'contratoimoveladicional',
+  locatarioadicional: 'locatarioadicional',
+  aditivocontrato: 'aditivocontrato',
   reajustecontrato: 'reajustecontrato',
   memoriacalculo: 'memoriacalculo',
   memoriacalculoitem: 'memoriacalculoitem',
+  memoriagrupo: 'memoriagrupo',
+  memoriagrupoitem: 'memoriagrupoitem',
   despesa: 'despesa',
   tabelairrf: 'tabelairrf',
   faixairrf: 'faixairrf',

@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ConflictException } from '@nestjs/common';
 import { ImoveisService } from './imoveis.service';
 
 describe('ImoveisService - regras de partilha de posse', () => {
@@ -18,6 +18,15 @@ describe('ImoveisService - regras de partilha de posse', () => {
                 createMany: jest.fn(),
                 findMany: jest.fn().mockResolvedValue([]),
             },
+            inscricaoiptu: {
+                deleteMany: jest.fn(),
+                createMany: jest.fn(),
+                findFirst: jest.fn().mockResolvedValue(null), // nenhuma inscrição de IPTU duplicada
+            },
+            inscricaobombeiro: {
+                deleteMany: jest.fn(),
+                createMany: jest.fn(),
+            },
             // Usado por reatribuirRepresentanteSeNecessario (chamado dentro de atualizar()) — sem
             // nenhum contrato ATIVO mockado aqui, ele só confirma "nada a reatribuir" e retorna cedo.
             contratolocacao: {
@@ -31,7 +40,7 @@ describe('ImoveisService - regras de partilha de posse', () => {
         service = new ImoveisService(prisma, {} as any);
     });
 
-    const dadosBase: any = { inscricaoIPTU: '1', metragem: 10, endereco: {} };
+    const dadosBase: any = { inscricoesIPTU: ['1'], metragem: 10, endereco: {} };
 
     it('aceita soma exatamente 100', async () => {
         await expect(
@@ -104,6 +113,66 @@ describe('ImoveisService - regras de partilha de posse', () => {
     it('não valida nada quando proprietarios não é enviado no PATCH', async () => {
         await service.atualizar(1, { metragem: 20 } as any);
         expect(prisma.propriedadeimovel.deleteMany).not.toHaveBeenCalled();
+    });
+
+    it('cria mais de uma inscrição de IPTU e de Bombeiro junto com o imóvel', async () => {
+        await service.criar({
+            ...dadosBase,
+            inscricoesIPTU: ['IPTU-1', 'IPTU-2'],
+            inscricoesBombeiro: ['BOMB-1', 'BOMB-2'],
+        });
+
+        expect(prisma.imovel.create).toHaveBeenCalledWith(
+            expect.objectContaining({
+                data: expect.objectContaining({
+                    inscricaoiptu: { create: [{ numero: 'IPTU-1' }, { numero: 'IPTU-2' }] },
+                    inscricaobombeiro: { create: [{ numero: 'BOMB-1' }, { numero: 'BOMB-2' }] },
+                }),
+            }),
+        );
+    });
+
+    it('recusa (409) uma inscrição de IPTU que já está cadastrada em outro imóvel, dizendo onde', async () => {
+        prisma.inscricaoiptu.findFirst.mockResolvedValue({
+            numero: 'IPTU-1',
+            idImovel: 7,
+            imovel: { endereco: { rua: 'Rua das Flores', numero: '12' } },
+        });
+
+        const tentativa = service.criar({ ...dadosBase, inscricoesIPTU: ['IPTU-1'] });
+
+        await expect(tentativa).rejects.toThrow(ConflictException);
+        await expect(tentativa).rejects.toThrow('imóvel #7 (Rua das Flores, 12)');
+        expect(prisma.imovel.create).not.toHaveBeenCalled();
+    });
+
+    it('recusa a mesma inscrição de IPTU informada duas vezes no mesmo cadastro', async () => {
+        await expect(service.criar({ ...dadosBase, inscricoesIPTU: ['IPTU-1', 'IPTU-1'] })).rejects.toThrow(BadRequestException);
+        expect(prisma.inscricaoiptu.findFirst).not.toHaveBeenCalled();
+    });
+
+    it('na edição, ignora as inscrições do próprio imóvel ao procurar duplicatas', async () => {
+        await service.atualizar(1, { inscricoesIPTU: ['IPTU-1'] } as any);
+
+        expect(prisma.inscricaoiptu.findFirst).toHaveBeenCalledWith(
+            expect.objectContaining({ where: { numero: { in: ['IPTU-1'] }, idImovel: { not: 1 } } }),
+        );
+    });
+
+    it('substitui as inscrições de IPTU no PATCH, permitindo excluir uma delas', async () => {
+        await service.atualizar(1, { inscricoesIPTU: ['IPTU-1'] } as any);
+
+        expect(prisma.inscricaoiptu.deleteMany).toHaveBeenCalledWith({ where: { idImovel: 1 } });
+        expect(prisma.inscricaoiptu.createMany).toHaveBeenCalledWith({
+            data: [{ idImovel: 1, numero: 'IPTU-1' }],
+        });
+    });
+
+    it('esvazia as inscrições de Bombeiro no PATCH quando a lista enviada é vazia', async () => {
+        await service.atualizar(1, { inscricoesBombeiro: [] } as any);
+
+        expect(prisma.inscricaobombeiro.deleteMany).toHaveBeenCalledWith({ where: { idImovel: 1 } });
+        expect(prisma.inscricaobombeiro.createMany).not.toHaveBeenCalled();
     });
 
     it('listarPorLocador filtra pelos vínculos do locador e serializa o BigInt', async () => {

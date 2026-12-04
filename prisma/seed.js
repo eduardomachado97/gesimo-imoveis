@@ -77,7 +77,7 @@ async function main() {
   const casa = await prisma.imovel.create({
     data: {
       idEndereco: enderecoCasa.id,
-      inscricaoIPTU: 'IPTU-0001',
+      inscricaoiptu: { create: [{ numero: 'IPTU-0001' }] },
       metragem: '120',
       classificacao: 'RESIDENCIAL',
       tipologia: 'CASA',
@@ -91,7 +91,7 @@ async function main() {
   const apartamento = await prisma.imovel.create({
     data: {
       idEndereco: enderecoApto.id,
-      inscricaoIPTU: 'IPTU-0002',
+      inscricaoiptu: { create: [{ numero: 'IPTU-0002' }] },
       metragem: '85',
       classificacao: 'RESIDENCIAL',
       tipologia: 'APARTAMENTO',
@@ -109,7 +109,7 @@ async function main() {
   const salaComercial = await prisma.imovel.create({
     data: {
       idEndereco: enderecoSala.id,
-      inscricaoIPTU: 'IPTU-0003',
+      inscricaoiptu: { create: [{ numero: 'IPTU-0003' }] },
       metragem: '45',
       classificacao: 'COMERCIAL',
       tipologia: 'SALA_COMERCIAL',
@@ -123,7 +123,7 @@ async function main() {
   await prisma.imovel.create({
     data: {
       idEndereco: enderecoTerreno.id,
-      inscricaoIPTU: 'IPTU-0004',
+      inscricaoiptu: { create: [{ numero: 'IPTU-0004' }] },
       metragem: '5000',
       classificacao: 'RURAL',
       tipologia: 'TERRENO',
@@ -137,7 +137,7 @@ async function main() {
   await prisma.imovel.create({
     data: {
       idEndereco: enderecoGalpao.id,
-      inscricaoIPTU: 'IPTU-0005',
+      inscricaoiptu: { create: [{ numero: 'IPTU-0005' }] },
       metragem: '800',
       classificacao: 'INDUSTRIAL',
       tipologia: 'GALPAO',

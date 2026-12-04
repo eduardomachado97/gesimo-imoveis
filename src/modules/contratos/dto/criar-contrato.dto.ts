@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional, ApiPropertyOptions } from "@nestjs/swagger";
 import { Type } from 'class-transformer';
-import { IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, Max, MaxLength, Min } from 'class-validator';
+import { IsArray, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, Max, MaxLength, Min } from 'class-validator';
 import { inspect } from "util";
 
 export enum PeriodicidadeReajuste {
@@ -14,6 +14,12 @@ export class CriarContratoDto {
     @IsNumber()
     @IsNotEmpty()
     idImovel: number;
+
+    @ApiPropertyOptional({ type: [Number], example: [8], description: 'Outros imóveis cobertos pelo MESMO contrato (contrato compartilhado, ex.: Loja X e Loja Y). O valor do aluguel é um só para todos.' })
+    @IsOptional()
+    @IsArray()
+    @IsNumber({}, { each: true })
+    idsImoveisAdicionais?: number[];
 
     @ApiProperty({ example: 'Contrato Rua Buenos Aires, 113', description: 'Nome amigável do contrato, para identificá-lo em telas como o lançamento de despesas (sugestão: "Contrato <endereço/nome do imóvel>")' })
     @IsString()

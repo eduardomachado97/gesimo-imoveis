@@ -2,6 +2,7 @@ import { BadRequestException, Controller, Get, Headers, Query, Res, UseGuards } 
 import { ApiBearerAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { RecibosLocadorService } from '../services/recibos-locador.service';
+import { lerSelecaoDaConsulta } from '../calculo/itens-do-locador';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
@@ -44,9 +45,12 @@ export class RecibosLocadorController {
         @Query('idLocador') idLocador: string,
         @Query('competencia') competencia: string,
         @Headers('authorization') authorization?: string,
+        @Query('idsDespesas') idsDespesas?: string,
+        @Query('incluirAluguel') incluirAluguel?: string,
+        @Query('incluirComissao') incluirComissao?: string,
     ) {
         const { idImovelNum, idLocadorNum, competenciaData } = this.lerFiltros(idImovel, idLocador, competencia);
-        return await this.recibosLocadorService.montarRecibo(idImovelNum, idLocadorNum, competenciaData, authorization);
+        return await this.recibosLocadorService.montarRecibo(idImovelNum, idLocadorNum, competenciaData, authorization, lerSelecaoDaConsulta({ idsDespesas, incluirAluguel, incluirComissao }));
     }
 
     @Get('aluguel/pdf')
@@ -77,6 +81,9 @@ export class RecibosLocadorController {
         @Query('documentoAdministradora') documentoAdministradora: string | undefined,
         @Res() res: Response,
         @Headers('authorization') authorization?: string,
+        @Query('idsDespesas') idsDespesas?: string,
+        @Query('incluirAluguel') incluirAluguel?: string,
+        @Query('incluirComissao') incluirComissao?: string,
     ) {
         const { idImovelNum, idLocadorNum, competenciaData } = this.lerFiltros(idImovel, idLocador, competencia);
         if (!nomeLocador) throw new BadRequestException('Informe o "nomeLocador".');
@@ -91,6 +98,7 @@ export class RecibosLocadorController {
                 administradora: nomeAdministradora ? { nome: nomeAdministradora, documento: documentoAdministradora } : null,
             },
             authorization,
+            lerSelecaoDaConsulta({ idsDespesas, incluirAluguel, incluirComissao }),
         );
 
         //Mesma estratégia de nome de arquivo com acento da Memória de Cálculo (RFC 5987): "filename"

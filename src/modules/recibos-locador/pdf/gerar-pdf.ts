@@ -25,7 +25,9 @@ export interface DadosPdfReciboLocador {
     locatario: PessoaReciboPdf | null;
     administradora?: PessoaReciboPdf | null;
     imovel: { endereco: string };
-    repasse: RepasseReciboPdf;
+    repasse: RepasseReciboPdf & { incluirAluguel?: boolean; incluirComissao?: boolean };
+    //Despesas escolhidas, que abatem do repasse (valores positivos)
+    itens?: { descricao: string; valor: number; dataPagamento: string | null }[];
     dataPagamento: string | null; // "AAAA-MM-DD" ou null se ainda pendente
     //Data em que o repasse foi de fato feito ao locador, vinda da API de Repasses (microsservico
     //api-repasses) — null quando o repasse ainda não foi registrado lá; nesse caso a linha "PAGO /
@@ -66,21 +68,30 @@ function desenharHistorico(doc: PDFKit.PDFDocument, x0: number, y: number, largu
     tabela.linhaTexto(`(${dados.idImovel}) ${dados.imovel.endereco}`, { negrito: true });
     if (dados.locatario) tabela.linhaTexto(dados.locatario.nome, { negrito: true, recuo: 18 });
 
+    const itens = dados.itens ?? [];
+
     tabela.linhaTexto('Recebimentos', { recuo: 12 });
-    tabela.linhaLancamento(
-        dados.dataPagamento,
-        `ALUGUEL   ${mesAnoCurto(dados.competencia)}`,
-        dados.repasse.pendente ? null : dados.repasse.valorBruto,
-        'recebimentos',
-    );
+    if (dados.repasse.incluirAluguel ?? true) {
+        tabela.linhaLancamento(
+            dados.dataPagamento,
+            `ALUGUEL   ${mesAnoCurto(dados.competencia)}`,
+            dados.repasse.pendente ? null : dados.repasse.valorBruto,
+            'recebimentos',
+        );
+    }
 
     tabela.linhaTexto('Pagamentos', { recuo: 12 });
-    tabela.linhaLancamento(
-        dados.dataPagamento,
-        `N/COMISSÃO   ${mesAnoCurto(dados.competencia)}`,
-        dados.repasse.pendente ? null : dados.repasse.valorComissao,
-        'pagamentos',
-    );
+    if (dados.repasse.incluirComissao ?? true) {
+        tabela.linhaLancamento(
+            dados.dataPagamento,
+            `N/COMISSÃO   ${mesAnoCurto(dados.competencia)}`,
+            dados.repasse.pendente ? null : dados.repasse.valorComissao,
+            'pagamentos',
+        );
+    }
+    for (const despesa of itens) {
+        tabela.linhaLancamento(despesa.dataPagamento, despesa.descricao.toLocaleUpperCase('pt-BR'), despesa.valor, 'pagamentos');
+    }
 
     tabela.espacar();
 

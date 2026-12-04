@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
 import { ImoveisService } from '../../imoveis/services/imoveis.service';
@@ -6,7 +6,9 @@ import { ContratosService } from '../../contratos/services/contratos.service';
 import { DespesasService } from '../../despesas/services/despesas.service';
 import { mesDeCompetencia } from '../../despesas/utils/competencia-despesa';
 import { calcularRepasse } from '../calculo/calcular-repasse';
+import { aplicarSelecao, listarItensDoLocador, selecionarItens, ItemDoLocador, SelecaoDaPrestacao } from '../calculo/itens-do-locador';
 import { gerarPdfReciboAluguelLocador, DadosPdfReciboLocador } from '../pdf/gerar-pdf';
+import { formatarEnderecoDoImovel } from '../../../common/utils/formatar-endereco';
 
 export interface PessoaExibicao {
     nome: string;
@@ -62,7 +64,7 @@ export class RecibosLocadorService {
     //Este recibo é endereçado ao LOCADOR: comprova que o corretor recebeu o aluguel do locatário e está
     //repassando o valor líquido (descontada a comissão) a ESTE locador especificamente. Em posse
     //partilhada, cada locador vê só a sua fatia — nunca o total do imóvel.
-    async montarRecibo(idImovel: number, idLocador: number, competencia: Date, authorization?: string) {
+    async montarRecibo(idImovel: number, idLocador: number, competencia: Date, authorization?: string, selecao: SelecaoDaPrestacao = {}) {
         const imovel = await this.imoveisService.buscarPorId(idImovel);
         const idLocadorStr = String(idLocador);
 
@@ -79,18 +81,45 @@ export class RecibosLocadorService {
             throw new NotFoundException(`Este imóvel não tem um contrato de locação ATIVO. Não é possível gerar o recibo.`);
         }
 
+        //Contrato que cobre mais de um imóvel tem um aluguel só: o recibo por imóvel mostraria o aluguel inteiro do
+        //contrato em cada loja. O documento certo é a prestação de contas do grupo, que soma sem repetir.
+        if ((contratoAtivo.imoveisAdicionais ?? []).length > 0) {
+            throw new BadRequestException(
+                'Este imóvel está num contrato compartilhado por mais de um imóvel. Gere a prestação de contas do grupo, que soma as lojas sem repetir o aluguel.',
+            );
+        }
+
         const anoMesAlvo = competencia.toISOString().slice(0, 7);
         const despesas = await this.despesasService.listarDespesas(Number(contratoAtivo.id));
         const despesaAluguel = despesas.find(
             (d: any) => d.tipo === 'ALUGUEL' && mesDeCompetencia(d) === anoMesAlvo,
         );
 
-        const repasse = calcularRepasse({
+        const repasseDoAluguel = calcularRepasse({
             valorAluguel: despesaAluguel ? Number(despesaAluguel.valor) : 0,
             aluguelPago: despesaAluguel?.status === 'PAGA',
             percentualParticipacao: Number(proprietario.percentualParticipacao),
             comissaoFracao: Number(contratoAtivo.comissao),
         });
+
+        //Quanto o aluguel lançado no mês representa para este locador, pago ou não: é o que o registro de repasse
+        //preenche sozinho (o documento continua mostrando PENDENTE enquanto não estiver pago)
+        const aluguelLancado = calcularRepasse({
+            valorAluguel: despesaAluguel ? Number(despesaAluguel.valor) : 0,
+            aluguelPago: true,
+            percentualParticipacao: Number(proprietario.percentualParticipacao),
+            comissaoFracao: Number(contratoAtivo.comissao),
+        });
+
+        //Despesas que abatem do repasse: as disponíveis (para o modal) e as escolhidas
+        const itensDisponiveis = listarItensDoLocador(despesas as any[], idLocadorStr, Number(proprietario.percentualParticipacao), anoMesAlvo);
+        let itens: ItemDoLocador[];
+        try {
+            itens = selecionarItens(itensDisponiveis, selecao.idsDespesas);
+        } catch (erro: any) {
+            throw new BadRequestException(erro.message);
+        }
+        const repasse = aplicarSelecao(repasseDoAluguel, itens, selecao);
 
         const dataPagamento = despesaAluguel?.dataPagamento ? new Date(despesaAluguel.dataPagamento).toISOString().slice(0, 10) : null;
         const competenciaIso = competencia.toISOString().slice(0, 10);
@@ -101,17 +130,21 @@ export class RecibosLocadorService {
             idLocador,
             competencia: competenciaIso,
             imovel: {
-                endereco: imovel.endereco ? `${imovel.endereco.rua}, ${imovel.endereco.numero ?? 'S/N'}` : `Imóvel ${idImovel}`,
+                endereco: imovel.endereco ? formatarEnderecoDoImovel(imovel.endereco) : `Imóvel ${idImovel}`,
             },
             contrato: { id: contratoAtivo.id, idLocatario: contratoAtivo.idLocatario },
             repasse,
+            //Valores do aluguel e da comissão mesmo que desmarcados, para o modal mostrar quanto entrariam
+            aluguel: { valorBruto: aluguelLancado.valorBruto, valorComissao: aluguelLancado.valorComissao, pendente: repasseDoAluguel.pendente },
+            itens,
+            itensDisponiveis,
             dataPagamento,
             dataRepasse,
         };
     }
 
-    async gerarPdf(idImovel: number, idLocador: number, competencia: Date, exibicao: DadosExibicaoRecibo, authorization?: string): Promise<{ buffer: Buffer; nomeArquivo: string }> {
-        const recibo = await this.montarRecibo(idImovel, idLocador, competencia, authorization);
+    async gerarPdf(idImovel: number, idLocador: number, competencia: Date, exibicao: DadosExibicaoRecibo, authorization?: string, selecao: SelecaoDaPrestacao = {}): Promise<{ buffer: Buffer; nomeArquivo: string }> {
+        const recibo = await this.montarRecibo(idImovel, idLocador, competencia, authorization, selecao);
 
         const dadosPdf: DadosPdfReciboLocador = {
             idImovel,
@@ -122,6 +155,7 @@ export class RecibosLocadorService {
             administradora: exibicao.administradora ?? null,
             imovel: recibo.imovel,
             repasse: recibo.repasse,
+            itens: recibo.itens,
             dataPagamento: recibo.dataPagamento,
             dataRepasse: recibo.dataRepasse,
         };

@@ -50,7 +50,7 @@ describe('DespesasCronService.gerarAlugueisMensais', () => {
         });
     });
 
-    it('a trava de duplicata verifica pela COMPETÊNCIA, não pelo vencimento', async () => {
+    it('a trava de duplicata verifica pela COMPETÊNCIA e também pelo vencimento das despesas antigas sem competência', async () => {
         jest.useFakeTimers().setSystemTime(new Date(2026, 5, 15));
         prisma.contratolocacao.findMany.mockResolvedValue([{ id: BigInt(1), valorAluguel: 1000 }]);
         prisma.despesa.findFirst.mockResolvedValue(null);
@@ -61,9 +61,31 @@ describe('DespesasCronService.gerarAlugueisMensais', () => {
             where: {
                 idContratoLocacao: BigInt(1),
                 tipo: 'ALUGUEL',
-                competencia: new Date(2026, 5, 1),
+                OR: [
+                    { competencia: new Date(2026, 5, 1) },
+                    { competencia: null, dataVencimento: { gte: new Date(2026, 5, 1), lt: new Date(2026, 6, 1) } },
+                ],
             },
         });
+    });
+
+    it('só considera contratos ATIVOS que já começaram (início até o mês atual)', async () => {
+        jest.useFakeTimers().setSystemTime(new Date(2026, 5, 15));
+        prisma.contratolocacao.findMany.mockResolvedValue([]);
+
+        await service.gerarAlugueisMensais();
+
+        expect(prisma.contratolocacao.findMany).toHaveBeenCalledWith({
+            where: { status: 'ATIVO', dataInicio: { lt: new Date(2026, 6, 1) } },
+        });
+    });
+
+    it('ao subir o serviço faz uma varredura de recuperação', async () => {
+        const varredura = jest.spyOn(service, 'gerarAlugueisMensais').mockResolvedValue();
+
+        service.onApplicationBootstrap();
+
+        expect(varredura).toHaveBeenCalledTimes(1);
     });
 
     it('não cria uma segunda despesa quando já existe uma para a competência atual', async () => {

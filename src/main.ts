@@ -1,11 +1,16 @@
 import 'dotenv/config'; //Garante o carregamento das variáveis de ambiente na inicialização
-import { NestFactory } from '@nestjs/core';
+import { HttpAdapterHost, NestFactory } from '@nestjs/core';
+import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  //Erros conhecidos do banco (valor único duplicado etc.) viram 409/404 com mensagem clara, não 500
+  const { httpAdapter } = app.get(HttpAdapterHost);
+  app.useGlobalFilters(new PrismaExceptionFilter(httpAdapter));
 
   //Aqui é onde eu ativo a validação global
   //Se o Gateway mandar um dado errado, o NestJS vai retornar um erro 400 (Bad Request) automaticamente

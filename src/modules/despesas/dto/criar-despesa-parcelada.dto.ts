@@ -1,19 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import {
-    ArrayMaxSize,
-    ArrayMinSize,
-    IsArray,
-    IsDate,
-    IsEnum,
-    IsNotEmpty,
-    IsNumber,
-    IsOptional,
-    IsPositive,
-    IsString,
-    MaxLength,
-    ValidateNested,
-} from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { tipo_despesa_enum } from '../../../generated/prisma';
 
 // Uma parcela do lançamento: o front já sugere valor e vencimento (dividindo o total em partes
@@ -78,4 +65,10 @@ export class CriarDespesaParceladaDto {
     @ValidateNested({ each: true })
     @Type(() => ParcelaLancamentoDto)
     parcelas: ParcelaLancamentoDto[];
+
+    @ApiPropertyOptional({ example: 3, nullable: true, description: 'Proprietário responsável (imóvel com vários donos): a despesa abate cheia só dele. Omitido/null = dividida pela posse.' })
+    @IsOptional()
+    @IsNumber()
+    @IsPositive()
+    idLocadorDestino?: number | null;
 }

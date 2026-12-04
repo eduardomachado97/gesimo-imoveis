@@ -50,12 +50,12 @@ describe('InformeRendimentosService', () => {
 
     beforeEach(() => {
         imoveisService = { buscarPorId: jest.fn().mockResolvedValue(imovel) };
-        contratosService = { buscarPorId: jest.fn().mockResolvedValue(contrato) };
+        contratosService = { buscarPorId: jest.fn().mockResolvedValue(contrato), listarTodos: jest.fn().mockResolvedValue([]) };
         despesasService = { listarPorImovel: jest.fn().mockResolvedValue([]) };
         memoriaCalculoService = { listarPorImovel: jest.fn().mockResolvedValue([]) };
         irrfService = { calcular: jest.fn().mockResolvedValue({ valorIrrf: 0 }) };
 
-        service = new InformeRendimentosService(imoveisService, contratosService, despesasService, memoriaCalculoService, irrfService);
+        service = new InformeRendimentosService(imoveisService, contratosService, despesasService, memoriaCalculoService, irrfService, {} as any);
     });
 
     it('não bloqueia quando não há nenhuma memória nem despesa confirmada naquele ano — sai tudo zerado (decisão do usuário)', async () => {
@@ -212,5 +212,98 @@ describe('InformeRendimentosService', () => {
         expect(resultado.buffer.length).toBeGreaterThan(0);
         //Assinatura de um PDF válido: todo arquivo PDF começa com "%PDF-"
         expect(resultado.buffer.subarray(0, 5).toString()).toBe('%PDF-');
+    });
+});
+
+describe('InformeRendimentosService - grupo de imóveis', () => {
+    let service: InformeRendimentosService;
+    let contratosService: any;
+    let despesasService: any;
+    let irrfService: any;
+    let memoriaGrupoService: any;
+
+    const donos = [
+        { idLocador: '10', percentualParticipacao: 50 },
+        { idLocador: '20', percentualParticipacao: 50 },
+    ];
+    const imovel = (id: number, rua: string) => ({
+        id, classificacao: 'COMERCIAL', endereco: { rua, numero: String(id), complemento: null, bairro: 'Centro', cidade: 'Rio', estado: 'RJ', cep: '20000-000' },
+    });
+    // contrato 10 (5%) cobre as lojas 1 e 2; contrato 11 (10%) cobre a loja 3
+    const contrato10 = { id: '10', comissao: 0.05, dataInicio: new Date('2026-01-01'), idLocatario: '99', imoveisAdicionais: [2] };
+    const contrato11 = { id: '11', comissao: 0.1, dataInicio: new Date('2026-02-01'), idLocatario: '99', imoveisAdicionais: [] };
+
+    const aluguelPago = (mes: string, valor: number, status = 'PAGA') => ({ tipo: 'ALUGUEL', status, valor, dataVencimento: new Date(`2026-${mes}-10`) });
+
+    beforeEach(() => {
+        contratosService = {
+            listarTodos: jest.fn(async ({ idImovel }: any) => (idImovel === 3 ? [contrato11] : [contrato10])),
+            buscarPorId: jest.fn(),
+        };
+        despesasService = {
+            listarDespesas: jest.fn(async (idContrato: number) =>
+                idContrato === 10 ? [aluguelPago('03', 5000), aluguelPago('04', 5000, 'EM_ABERTO')] : [aluguelPago('03', 2000)],
+            ),
+        };
+        irrfService = { calcular: jest.fn().mockResolvedValue({ valorIrrf: 120 }) };
+        memoriaGrupoService = {
+            carregarGrupo: jest.fn().mockResolvedValue({ id: 1, nome: 'Lojas Centro', imovel: [imovel(1, 'Rua A'), imovel(2, 'Rua B'), imovel(3, 'Rua C')] }),
+            proprietariosDoBloco: jest.fn().mockReturnValue(donos),
+        };
+
+        service = new InformeRendimentosService({} as any, contratosService, despesasService, {} as any, irrfService, memoriaGrupoService);
+    });
+
+    it('soma os contratos do grupo no mês, com a comissão de cada um, e só conta aluguel PAGO', async () => {
+        const informe = await service.montarInformeDoGrupo(1, 10, 2026);
+
+        // março: 2.500 (contrato 10) + 1.000 (contrato 11); abril não foi pago
+        expect(informe.linhas[2]).toMatchObject({ mes: 3, rendimentoBruto: 3500, valorComissao: 225 }); // 125 + 100
+        expect(informe.linhas[3].rendimentoBruto).toBe(0);
+        expect(informe.totais.rendimentoBruto).toBe(3500);
+    });
+
+    it('o IRRF do mês é calculado UMA vez, sobre a soma das lojas', async () => {
+        const informe = await service.montarInformeDoGrupo(1, 10, 2026);
+
+        expect(irrfService.calcular).toHaveBeenCalledTimes(1);
+        expect(irrfService.calcular).toHaveBeenCalledWith(expect.objectContaining({ baseCalculo: 3500 }));
+        expect(informe.linhas[2].impostoRetido).toBe(120);
+    });
+
+    it('identifica o grupo, soma os endereços e usa o contrato mais recente no cabeçalho', async () => {
+        const informe = await service.montarInformeDoGrupo(1, 10, 2026);
+
+        expect(informe.grupo).toEqual({ nome: 'Lojas Centro' });
+        expect(informe.imovel.endereco).toBe('Rua A, 1 e Rua B, 2 e Rua C, 3');
+        expect(informe.contrato.numero).toBe('10'); // ambos em março: o primeiro encontrado fica
+    });
+
+    it('sem tabela de IR para a competência, não bloqueia: o mês entra com imposto zero', async () => {
+        irrfService.calcular.mockRejectedValue(new Error('sem tabela'));
+
+        const informe = await service.montarInformeDoGrupo(1, 10, 2026);
+
+        expect(informe.linhas[2].rendimentoBruto).toBe(3500);
+        expect(informe.linhas[2].impostoRetido).toBe(0);
+    });
+
+    it('404 para um locador que não é dono de nada no grupo', async () => {
+        memoriaGrupoService.proprietariosDoBloco.mockReturnValue([{ idLocador: '77', percentualParticipacao: 100 }]);
+
+        await expect(service.montarInformeDoGrupo(1, 10, 2026)).rejects.toThrow('não é proprietário');
+    });
+
+    it('gera o PDF do grupo com a linha "Referente ao grupo" e um nome de arquivo que o identifica', async () => {
+        const { buffer, nomeArquivo } = await service.gerarPdfDoGrupo(1, 10, 2026, { locador: { nome: 'Maria', documento: '123' } });
+
+        expect(buffer.subarray(0, 4).toString()).toBe('%PDF');
+        expect(nomeArquivo).toBe('Informe de Rendimentos 2026 - Lojas Centro - Maria.pdf');
+    });
+
+    it('o informe POR IMÓVEL recusa um imóvel de contrato compartilhado (contaria o aluguel em cada loja)', async () => {
+        const porImovel = new InformeRendimentosService({} as any, contratosService, despesasService, {} as any, irrfService, memoriaGrupoService);
+
+        await expect(porImovel.montarInforme(1, 10, 2026)).rejects.toThrow('informe de rendimentos do grupo');
     });
 });

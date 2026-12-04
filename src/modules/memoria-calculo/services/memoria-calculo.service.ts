@@ -6,8 +6,13 @@ import { DespesasService } from '../../despesas/services/despesas.service';
 import { IrrfService } from '../../irrf/services/irrf.service';
 import { TipoPessoaIrrf } from '../../irrf/dto/criar-tabela-irrf.dto';
 import { CriarMemoriaCalculoDto } from '../dto/criar-memoria-calculo.dto';
-import { montarRateio, DespesaExtraParaRateio, AjusteManualParaRateio } from '../calculo/montar-rateio';
+import { montarRateio, calcularTotalDoDeposito, DespesaExtraParaRateio, AjusteManualParaRateio } from '../calculo/montar-rateio';
+import { aplicarRetencaoDoLocatarioPj } from '../calculo/retencao-irrf-pj';
+import { mesDeCompetencia } from '../../despesas/utils/competencia-despesa';
 import { gerarPlanilhaMemoriaCalculo } from '../excel/gerar-planilha';
+import { escolherAluguelDoMes, AluguelDoMes } from '../calculo/escolher-aluguel-do-mes';
+import { formatarEnderecoDoImovel } from '../../../common/utils/formatar-endereco';
+import { descricaoDeDespesaComTipo } from '../../../common/utils/descricao-de-despesa';
 
 //Primeiro dia do mês da competência informada, em UTC (a coluna no banco é DATE, sem horário)
 function primeiroDiaDoMes(data: Date): Date {
@@ -37,6 +42,7 @@ export class MemoriaCalculoService {
             idImovel: memoria.idImovel,
             competencia: memoria.competencia.toISOString().slice(0, 10),
             valorAluguelBase: Number(memoria.valorAluguelBase),
+            descricaoAluguel: memoria.descricaoAluguel ?? null,
             contaBancaria: memoria.contaDescricao || memoria.contaBanco
                 ? {
                       descricao: memoria.contaDescricao,
@@ -57,6 +63,11 @@ export class MemoriaCalculoService {
                   }
                 : null,
             totalAPagar: Number(memoria.totalAPagar),
+            //Locatário Pessoa Jurídica: ela retém o IRRF e deposita só o total já abatido ("totalAPagar"); o valor
+            //cheio, antes do IRRF, é "totalAntesDoIrrf" (para o documento mostrar o abatimento)
+            locatarioPessoaJuridica: Boolean(memoria.locatarioPessoaJuridica),
+            valorIrrfRetido: Number(memoria.valorIrrfRetido ?? 0),
+            totalAntesDoIrrf: Math.round((Number(memoria.totalAPagar) + Number(memoria.valorIrrfRetido ?? 0)) * 100) / 100,
             geradoPorUsuarioId: memoria.geradoPorUsuarioId,
             criadoEm: memoria.criadoEm,
             //Reflete sempre o estado real dos itens (não um flag congelado na criação) — vale tanto para
@@ -118,7 +129,7 @@ export class MemoriaCalculoService {
         return memorias.map((m: any) => ({
             ...this.formatar(m),
             imovelEndereco: m.imovel?.endereco
-                ? `${m.imovel.endereco.rua}, ${m.imovel.endereco.numero ?? 'S/N'} — ${m.imovel.endereco.bairro}`
+                ? `${formatarEnderecoDoImovel(m.imovel.endereco)} — ${m.imovel.endereco.bairro}`
                 : `Imóvel ${m.idImovel}`,
         }));
     }
@@ -156,11 +167,26 @@ export class MemoriaCalculoService {
                       valorAluguel: Number(contratoAtivo.valorAluguel),
                       dataReajuste: contratoAtivo.dataReajuste,
                       idLocatario: contratoAtivo.idLocatario,
+                      //O front avisa e manda para a memória do grupo em vez de abrir o formulário
+                      compartilhado: (contratoAtivo.imoveisAdicionais ?? []).length > 0,
                   }
                 : null,
             despesasEmAberto,
             memoriaExistente,
         };
+    }
+
+    //A regra de qual aluguel vale (despesa do mês x contrato x reajuste) mora em escolherAluguelDoMes, que o
+    //grupo também usa
+    private async resolverAluguelDoMes(
+        idContrato: number,
+        mesDaMemoria: string,
+        valorDoContrato: number,
+        reajusteAplicadoNestaGeracao: boolean,
+    ): Promise<AluguelDoMes> {
+        const despesasDoContrato = await this.despesasService.listarDespesas(idContrato);
+
+        return escolherAluguelDoMes(despesasDoContrato as any[], mesDaMemoria, valorDoContrato, reajusteAplicadoNestaGeracao);
     }
 
     async gerar(dados: CriarMemoriaCalculoDto, usuarioId: number) {
@@ -170,6 +196,14 @@ export class MemoriaCalculoService {
 
         if (!contratoAtivo) {
             throw new BadRequestException('Este imóvel não tem um contrato de locação ATIVO. Não é possível gerar a memória de cálculo.');
+        }
+
+        //Contrato que cobre mais de um imóvel tem um aluguel só: gerar a memória por imóvel cobraria esse
+        //aluguel uma vez em cada loja. O documento certo é o do grupo, que cobra o contrato uma única vez.
+        if ((contratoAtivo.imoveisAdicionais ?? []).length > 0) {
+            throw new BadRequestException(
+                'Este imóvel está num contrato compartilhado por mais de um imóvel. Gere a memória de cálculo do grupo, que cobra o aluguel uma única vez.',
+            );
         }
 
         const idContrato = Number(contratoAtivo.id);
@@ -201,6 +235,10 @@ export class MemoriaCalculoService {
         //Resolve as despesas extras: busca as existentes (e confere que pertencem a este imóvel) ou lança as novas
         const idsContratosDoImovel = new Set(contratos.map((c: any) => c.id));
         const despesasParaRateio: DespesaExtraParaRateio[] = [];
+        //Despesa do tipo DESCONTO é um abatimento (reduz o depósito e a base do IRRF), não uma cobrança a mais
+        const descontosLancadosComoDespesa: AjusteManualParaRateio[] = [];
+
+        const mesDaMemoria = competencia.toISOString().slice(0, 7);
 
         for (const extra of dados.despesasExtras ?? []) {
             let despesa: any;
@@ -210,7 +248,18 @@ export class MemoriaCalculoService {
                 if (!idsContratosDoImovel.has(despesa.idContratoLocacao)) {
                     throw new BadRequestException(`A despesa ${extra.idDespesa} não pertence a este imóvel.`);
                 }
+
+                //O aluguel do mês da memória já é a base do cálculo (resolvida mais abaixo a partir desta
+                //mesma despesa): somá-la também como extra cobraria o aluguel duas vezes. Já um aluguel de
+                //OUTRO mês (ex.: mês anterior em atraso) é uma cobrança legítima e segue como extra.
+                if (despesa.tipo === 'ALUGUEL' && mesDeCompetencia(despesa) === mesDaMemoria) {
+                    continue;
+                }
             } else {
+                if (extra.tipo === 'ALUGUEL') {
+                    throw new BadRequestException('O aluguel do mês já é incluído automaticamente na memória; não é uma despesa extra.');
+                }
+
                 despesa = await this.despesasService.criarAvulsa({
                     idContratoLocacao: idContrato,
                     tipo: extra.tipo!,
@@ -220,24 +269,38 @@ export class MemoriaCalculoService {
                 });
             }
 
+            if (despesa.tipo === 'DESCONTO') {
+                descontosLancadosComoDespesa.push({
+                    tipo: 'DESCONTO',
+                    descricao: descricaoDeDespesaComTipo(despesa.descricao, despesa.tipo),
+                    valor: despesa.valor,
+                });
+                continue;
+            }
+
             despesasParaRateio.push({
                 idDespesa: despesa.id,
                 tipo: despesa.tipo,
-                descricao: despesa.descricao,
+                descricao: descricaoDeDespesaComTipo(despesa.descricao, despesa.tipo),
                 valor: despesa.valor,
-                aplicacao: extra.aplicacao,
-                idLocadorEspecifico: extra.idLocadorEspecifico ? String(extra.idLocadorEspecifico) : undefined,
             });
         }
 
-        const ajustesParaRateio: AjusteManualParaRateio[] = (dados.ajustesManuais ?? []).map((a) => ({
-            idLocador: String(a.idLocador),
-            tipo: a.tipo,
-            descricao: a.descricao,
-            valor: a.valor,
-        }));
+        const ajustesParaRateio: AjusteManualParaRateio[] = [
+            ...descontosLancadosComoDespesa,
+            ...(dados.ajustesManuais ?? []).map((a) => ({
+                tipo: a.tipo,
+                descricao: a.descricao,
+                valor: a.valor,
+            })),
+        ];
 
-        const valorAluguelBase = Number(contratoAtivo.valorAluguel);
+        const { valorAluguelBase, descricaoAluguel } = await this.resolverAluguelDoMes(
+            idContrato,
+            mesDaMemoria,
+            Number(contratoAtivo.valorAluguel),
+            Boolean(dados.reajuste),
+        );
         let itensRateio;
         try {
             itensRateio = montarRateio(
@@ -251,12 +314,12 @@ export class MemoriaCalculoService {
         }
 
         //IRRF por proprietário (a competência decide qual versão da tabela vale — nunca a data de hoje).
-        //IMPORTANTE: esta Memória de Cálculo é o aviso de cobrança que vai para o LOCATÁRIO — o valor que
-        //ele deve depositar não pode ser reduzido pelo IRRF de cada locador, porque essa retenção só ocorre
-        //depois, no REPASSE da imobiliária ao locador (que ainda não tem um documento próprio no sistema).
-        //Por isso "valorIrrf" é calculado e persistido aqui (é a competência correta para decidir a tabela
-        //e o dado fica disponível para auditoria e para o futuro recibo de repasse), mas "valorAPagar" —
-        //o valor cobrado do locatário — NÃO o subtrai.
+        //IMPORTANTE: esta Memória de Cálculo é o aviso de cobrança que vai para o LOCATÁRIO. Com locatário
+        //Pessoa FÍSICA, o valor que ele deposita NÃO é reduzido pelo IRRF dos locadores: essa retenção só ocorre
+        //depois, no REPASSE da imobiliária ao locador. Então "valorIrrf" é só informativo/auditoria e
+        //"valorAPagar" não o subtrai. Com locatário Pessoa JURÍDICA (dados.locatarioPessoaJuridica) é diferente:
+        //ela é a fonte pagadora, recolhe o IRRF e deposita só o total já abatido (ver aplicarRetencaoDoLocatarioPj,
+        //logo abaixo).
         const itensComIrrf = await Promise.all(
             itensRateio.map(async (item) => {
                 const info = infoPorLocador.get(item.idLocador)!;
@@ -298,14 +361,32 @@ export class MemoriaCalculoService {
             }),
         );
 
-        //Total bruto cobrado do locatário (soma dos valorAPagar, já sem IRRF — ver o comentário acima)
-        const totalAPagar = Math.round(itensComIrrf.reduce((soma, item) => soma + item.valorAPagar, 0) * 100) / 100;
+        //Total do depósito único do locatário, sem IRRF (ver o comentário acima) e calculado dos valores
+        //cheios — NÃO somando as partes rateadas: o rateio entre os locadores é só demonstrativo e
+        //arredondamentos de centavos por proprietário jamais podem alterar o valor depositado.
+        const totalCheio = calcularTotalDoDeposito(valorAluguelBase, despesasParaRateio, ajustesParaRateio);
+
+        let itensFinais = itensComIrrf;
+        let totalAPagar = totalCheio;
+        let valorIrrfRetido = 0;
+
+        if (dados.locatarioPessoaJuridica) {
+            try {
+                const retencao = aplicarRetencaoDoLocatarioPj(totalCheio, itensComIrrf);
+                itensFinais = retencao.itens;
+                totalAPagar = retencao.totalAPagar;
+                valorIrrfRetido = retencao.valorIrrfRetido;
+            } catch (erro: any) {
+                throw new BadRequestException(erro.message);
+            }
+        }
 
         const dadosMemoria = {
             idContrato: BigInt(idContrato),
             idImovel: dados.idImovel,
             competencia,
             valorAluguelBase,
+            descricaoAluguel,
             contaDescricao: dados.contaBancaria?.descricao,
             contaBanco: dados.contaBancaria?.banco,
             contaAgencia: dados.contaBancaria?.agencia,
@@ -318,6 +399,8 @@ export class MemoriaCalculoService {
             reajustePercentual: dados.reajuste?.percentual,
             reajusteValorAnterior: dados.reajuste?.valorAnterior,
             totalAPagar,
+            locatarioPessoaJuridica: Boolean(dados.locatarioPessoaJuridica),
+            valorIrrfRetido,
             geradoPorUsuarioId: usuarioId,
         };
 
@@ -328,7 +411,7 @@ export class MemoriaCalculoService {
             }
 
             return tx.memoriacalculo.create({
-                data: { ...dadosMemoria, itens: { create: itensComIrrf } },
+                data: { ...dadosMemoria, itens: { create: itensFinais } },
                 include: { itens: true },
             });
         });
@@ -340,7 +423,7 @@ export class MemoriaCalculoService {
         const memoria = await this.buscarPorId(id);
         const imovel = await this.imoveisService.buscarPorId(memoria.idImovel);
         const endereco = imovel.endereco
-            ? `${imovel.endereco.rua}, ${imovel.endereco.numero ?? 'S/N'} — ${imovel.endereco.bairro}`
+            ? `${formatarEnderecoDoImovel(imovel.endereco)} — ${imovel.endereco.bairro}`
             : `Imóvel ${memoria.idImovel}`;
 
         const buffer = await gerarPlanilhaMemoriaCalculo({ ...memoria, imovelEndereco: endereco });

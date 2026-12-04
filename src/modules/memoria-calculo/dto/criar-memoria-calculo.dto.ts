@@ -57,7 +57,8 @@ export class ProprietarioMemoriaDto {
 
 //Uma despesa extra a incluir nesta memória: ou referencia uma despesa EM_ABERTO já cadastrada
 //("EXISTENTE"), ou pede para lançar uma despesa nova na hora ("NOVA", vira um registro real na
-//tabela de despesas, com status EM_ABERTO, igual a qualquer outra).
+//tabela de despesas, com status EM_ABERTO, igual a qualquer outra). Toda despesa extra é cobrada inteira
+//do locatário no depósito único e rateada entre os proprietários só para exibição.
 export class DespesaExtraMemoriaDto {
     @ApiProperty({enum: ['EXISTENTE', 'NOVA']})
     @IsIn(['EXISTENTE', 'NOVA'])
@@ -92,26 +93,13 @@ export class DespesaExtraMemoriaDto {
     @IsDate()
     dataVencimento?: Date;
 
-    @ApiProperty({enum: ['RATEIO', 'LOCADOR_ESPECIFICO'], description: 'RATEIO divide entre todos os proprietários pelo percentual de posse; LOCADOR_ESPECIFICO reembolsa o valor cheio a um só proprietário (ex.: quem pagou o IPTU adiantado)'})
-    @IsIn(['RATEIO', 'LOCADOR_ESPECIFICO'])
-    aplicacao: 'RATEIO' | 'LOCADOR_ESPECIFICO';
-
-    @ApiPropertyOptional({example: 12, description: 'Obrigatório quando aplicacao = LOCADOR_ESPECIFICO'})
-    @ValidateIf((dto) => dto.aplicacao === 'LOCADOR_ESPECIFICO')
-    @IsInt()
-    @IsPositive()
-    idLocadorEspecifico?: number;
 }
 
-//Ajuste pontual só para esta memória (não vira despesa, não fica em nenhuma outra tela): um acréscimo
-//ou desconto manual no valor a pagar de UM proprietário específico (ex.: adiantamento já recebido).
+//Abatimento (DESCONTO) ou acréscimo pontual no total a depositar, só para esta memória (não vira
+//despesa, não fica em nenhuma outra tela). Não pertence a um proprietário: vale para o depósito inteiro
+//e é rateado entre os locadores apenas para exibição.
 export class AjusteManualMemoriaDto {
-    @ApiProperty({example: 12})
-    @IsInt()
-    @IsPositive()
-    idLocador: number;
-
-    @ApiProperty({enum: ['ACRESCIMO', 'DESCONTO']})
+    @ApiProperty({enum: ['ACRESCIMO', 'DESCONTO'], description: 'DESCONTO é o abatimento (reduz o total a depositar); ACRESCIMO aumenta'})
     @IsIn(['ACRESCIMO', 'DESCONTO'])
     tipo: 'ACRESCIMO' | 'DESCONTO';
 
@@ -243,4 +231,9 @@ export class CriarMemoriaCalculoDto {
     @IsOptional()
     @IsBoolean()
     regerar?: boolean;
+
+    @ApiPropertyOptional({default: false, description: 'O LOCATÁRIO é Pessoa Jurídica: ela retém o I.R.R.F. dos locadores e deposita só o total já abatido. Resolvido pelo front a partir do cadastro do locatário. Exige tabela de IR vigente para a competência (senão 400).'})
+    @IsOptional()
+    @IsBoolean()
+    locatarioPessoaJuridica?: boolean;
 }
